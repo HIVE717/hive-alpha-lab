@@ -4,3 +4,18 @@ DSX-TURTLE-DONCHIAN,R5,dev,BTC/USD,1d,2021-2024,22,9,13,217.2,36.5,0.40% (+0.80%
 DSX-TURTLE-DONCHIAN,R5,dev,ETH/USD,1d,2021-2024,21,10,11,403.2,28.1,0.40% (+0.80% stops),2xATR stop; realistic stop fills (R6)
 DSX-TURTLE-DONCHIAN,R5,dev,SOL/USD,1d,2021-08..2024,19,6,13,152.2,39.4,0.40% (+0.80% stops),2xATR stop; realistic stop fills (R6)
 DSX-TURTLE-DONCHIAN,R5,dev,BTC/USD,1d,2014-2020,34,15,19,3298.7,31.4,0.40% (+0.80% stops),stop worse than R1 here (R1 +5618.6%)
+DSX-TURTLE-DONCHIAN,R9 SHORT,dev,BTC/USD,1d,2021-2024,18,8,10,-21.2,41.8,0.40% (+0.80% stops),mirrored short; dropped
+DSX-TURTLE-DONCHIAN,R9 SHORT,dev,ETH/USD,1d,2021-2024,19,5,14,-59.0,66.4,0.40% (+0.80% stops),mirrored short; dropped
+DSX-TURTLE-DONCHIAN,R9 SHORT,dev,SOL/USD,1d,2021-08..2024,15,6,9,-15.1,53.0,0.40% (+0.80% stops),mirrored short; dropped
+DSX-TURTLE-DONCHIAN,R9 SHORT,dev,BTC/USD,1d,2014-2020,29,13,16,-2.1,57.1,0.40% (+0.80% stops),mirrored short; dropped
+DSX-TURTLE-DONCHIAN,R10 4h,dev,BTC/USD,4h,2021-2024,127,36,91,-13.3,59.6,0.40% (+0.80% stops),R5 rules on 4h; dropped
+DSX-TURTLE-DONCHIAN,R10 4h,dev,ETH/USD,4h,2021-2024,143,33,110,-73.9,85.5,0.40% (+0.80% stops),R5 rules on 4h; dropped
+DSX-TURTLE-DONCHIAN,R10 4h,dev,SOL/USD,4h,2021-08..2024,117,41,76,103.8,71.2,0.40% (+0.80% stops),R5 rules on 4h; dropped
+DSX-TURTLE-DONCHIAN,R10 4h,dev,BTC/USD,4h,2014-2020,205,72,133,108.2,72.6,0.40% (+0.80% stops),R5 rules on 4h; dropped
+DSX-TURTLE-DONCHIAN,R11 sizing,dev,BTC/USD,1d,2021-2024,22,9,13,62.1,11.5,0.40% (+0.80% stops),2% risk/trade; not adopted
+DSX-TURTLE-DONCHIAN,R11 sizing,dev,ETH/USD,1d,2021-2024,21,10,11,50.2,7.7,0.40% (+0.80% stops),2% risk/trade; not adopted
+DSX-TURTLE-DONCHIAN,R11 sizing,dev,SOL/USD,1d,2021-08..2024,19,6,13,42.8,8.2,0.40% (+0.80% stops),2% risk/trade; not adopted
+DSX-TURTLE-DONCHIAN,R11 sizing,dev,BTC/USD,1d,2014-2020,34,15,19,369.6,11.4,0.40% (+0.80% stops),2% risk/trade; not adopted
+DSX-TURTLE-DONCHIAN,R5 frozen,validation,BTC/USD,1d,2025,6,2,4,-14.0,15.8,0.40% (+0.80% stops),NOT PASSED; R1 -28.0%
+DSX-TURTLE-DONCHIAN,R5 frozen,validation,ETH/USD,1d,2025,6,3,3,2.3,18.9,0.40% (+0.80% stops),R1 -17.6%
+DSX-TURTLE-DONCHIAN,R5 frozen,validation,SOL/USD,1d,2025,5,2,3,-14.7,16.4,0.40% (+0.80% stops),R1 -4.5%

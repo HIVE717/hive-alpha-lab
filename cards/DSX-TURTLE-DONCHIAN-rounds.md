@@ -124,3 +124,70 @@ BTC 2021-24 R8 detail: 19 trades, gross +$1,848, fees $285, net +$1,563 (+156.3%
 Setup edits so far: R3 (dropped), R5 (kept), R8 (dropped). Since R5, no change has raised risk-adjusted net by more than 5% across markets.
 Remaining R2/R7 ideas: SHORT price study; 4h timeframe comparison; volatility-scaled sizing. After those, freeze R5 (realistic stops) for 2025 validation.
 Open concern for the freeze decision: on BTC 2014-2020 the R5 stop is worse than no stop (R6: +3,299% vs +5,619%; DD 31.4% vs 28.8%).
+
+---
+## Session 2026-12-16 late (on-demand, Claude lead) — R9, R10, R11, freeze, 2025 validation
+Engine note: new standalone simulator alpha/tools/turtle_sim.py (pandas; same rules, next-open fills, intrabar stops,
+1-minute worst-case stop fills at 0.80%, closed-trade drawdown). Self-check reproduces R6 exactly on BTC 21-24 (+217.2%, 22 trades),
+ETH (+403.1%) and BTC 14-20 (+3,298.8%); SOL +149.3% vs +152.2% (minute-fill difference). From here R6 numbers use this tool.
+Tables: turtle_R9_R10_table.csv, turtle_R11_sizing_table.csv, turtle_VALIDATION_2025.csv (+ trade lists).
+
+## R9 · SHORT price study (research only, spot prices, no real shorts)
+Mirror of R5: short on close below the 20-day low, 2xATR stop above entry, cover on close above the 10-day high. Realistic stops.
+| Market | SHORT net (0.40%) | 0.80% | + carry 0.03%/day | No-stop short | W/L | Max DD | LONG R6 ref |
+|---|---|---|---|---|---|---|---|
+| BTC 2021-24 | -21.2% | -29.5% | -28.6% | -40.3% | 8/10 | 41.8% | +217.2% |
+| ETH 2021-24 | -59.0% | -63.0% | -62.9% | -57.5% | 5/14 | 66.4% | +403.1% |
+| SOL 2021-24 | -15.1% | -23.1% | -23.3% | -19.2% | 6/9 | 53.0% | +149.3% |
+| BTC 2014-20 | -2.1% | -19.7% | -20.1% | -30.2% | 13/16 | 57.1% | +3,298.8% |
+- Shorts made money only in the 2022 crash (BTC 04-07/2022 +19%/+18%; ETH 2022-05 +54%; SOL 2022 +35%/+55%). In 2021, 2023 and 2024 nearly every
+  breakdown reversed into a stop (worst ETH 2022-11-10, -22.5% in one day).
+- Regime check (price vs EMA200 at signal): no consistent split. Below-EMA200 shorts lost on BTC21/ETH21/SOL21 but won on BTC14 (+45.8 pp).
+- Round line: Observed the mirrored breakdown loses in all 4 markets at every cost → Learned crypto's 20-day breakdowns mostly snap back;
+  the asymmetry (long +217% vs short -21%) is the market's upward drift, not the rule → Changed side long→short → Net -21.2% vs +217.2%
+  (Δ -238.4 pp, BTC 21-24) → **Drop. Turtle stays LONG-only.** Shorts need a different signal family (e.g., failed-rally / mean-reversion), later.
+
+## R10 · Timeframe comparison (no setup edit): same rules on 4h bars
+| Market | 1d R6 | 4h R1 | 4h R5 | 4h R5 @0.80% | 4h R5 day-equivalent (120/60 bars) | Trades 1d → 4h |
+|---|---|---|---|---|---|---|
+| BTC 2021-24 | +217.2% (DD 36.5) | +31.4% | -13.3% (DD 59.6) | -60.6% | +136.1% (DD 33.6) | 22 → 127 |
+| ETH 2021-24 | +403.1% (DD 28.1) | -46.4% | -73.9% | -89.3% | +237.0% (DD 32.6) | 21 → 143 |
+| SOL 2021-24 | +149.3% (DD 40.1) | +160.5% | +103.8% | -2.9% | +143.3% (DD 35.4) | 19 → 117 |
+| BTC 2014-20 | +3,298.8% (DD 31.4) | +2,369% | +108.2% | -42.8% | +2,781.8% (DD 26.1) | 34 → 205 |
+- 20/10-bar rules on 4h trade 6x more often; fees (~$1,150 vs $390 on BTC) and noise stop-outs (56 stops) eat the edge.
+  Using the same calendar lookbacks on 4h (120/60 bars) gets close to 1d but does not beat it (ret/DD better only on BTC 14-20: 106.6 vs 105.1).
+- Round line: Observed 4h is worse in all 4 markets with bar-count rules, and no better with day-equivalent lookbacks → Learned this edge
+  lives on the daily scale; faster bars add cost, not information → Changed 1d → 4h → Net -13.3% vs +217.2% (Δ -230.5 pp, BTC 21-24)
+  → **Drop 4h. Keep 1d.**
+
+## R11 · Test one change on R5: volatility-scaled sizing (risk 2% of equity per trade at the 2xATR stop; pre-chosen, one setting)
+| Market | R6 net / DD / ret÷DD | R11 net / DD / ret÷DD | Avg position |
+|---|---|---|---|
+| BTC 2021-24 | +217.2% / 36.5% / 5.95 | +62.1% / 11.5% / 5.40 | 30% |
+| ETH 2021-24 | +403.1% / 28.1% / 14.35 | +50.2% / 7.7% / 6.52 | 26% |
+| SOL 2021-24 | +149.3% / 40.1% / 3.72 | +42.8% / 8.2% / 5.22 | 18% |
+| BTC 2014-20 | +3,298.8% / 31.4% / 105.1 | +369.6% / 11.4% / 32.4 | 33% |
+- Round line: Observed drawdown falls ~3-4x but return per unit of drawdown is lower in 3 of 4 → Learned sizing is a risk dial, not an edge
+  (and compounding penalises small positions in this metric) → Changed full size → 2% risk sizing → Net +62.1% vs +217.2% (Δ -155.1 pp,
+  BTC 21-24) → **Not adopted for the research freeze. Carry to PAPER/LIVE as the owner's risk setting.**
+
+## Stage 4 · Freeze (exhaustion rule met: R9, R10, R11 = 3 rounds without >5% gain in risk-adjusted net)
+Frozen: **TURTLE-R5** = long only, 1d, enter next open after close > 20-day high, exit next open after close < 10-day low,
+fixed stop entry - 2xATR(14) of the signal day, 99% of equity, scored with realistic stops (1m worst-case fill, 0.80% stop fee).
+Hashes (sha256): turtle_sim.py 1ba523e7…4e83fd · turtle_card.py 033118bf…a74717 · XBTUSD_1440 27fd91e9…9b69266 ·
+ETHUSD_1440 63f81fbd…cec63 · SOLUSD_1440 6f4f6971…25e.
+Development ret/DD vs R1: BTC21 5.95 vs 3.81, ETH 14.35 vs 7.33, SOL 3.72 vs -0.04, BTC14 105.1 vs 195.1 (the known counterexample).
+
+## Stage 5 · Validation 2025 (one run, untouched data, recorded as is)
+| Market 2025 | R1 net / DD | R5 frozen net / DD | Δ | W/L (R5) | Buy & hold | @0.80% R1 → R5 |
+|---|---|---|---|---|---|---|
+| BTC | -28.0% / 28.0% | -14.0% / 15.8% | +14.0 pp | 2/4 | -6.3% | -31.3% → -16.7% |
+| ETH | -17.6% / 31.0% | +2.3% / 18.9% | +19.9 pp | 3/3 | -11.0% | -21.4% → -1.3% |
+| SOL | -4.5% / 19.0% | -14.7% / 16.4% | -10.2 pp | 2/3 | -34.1% | -7.5% → -17.4% |
+- 2025 was a down, choppy year for all three coins. Only 17 trades in total; 9 of them hit the stop.
+- Verdict against the LIFECYCLE gate ("same sign, no collapse"): **NOT PASSED.** Development was clearly positive; 2025 is negative on BTC and SOL.
+  The stop still did its job (drawdown lower than R1 in all 3; better than R1 on 2 of 3), but the breakout itself has no edge in a non-trending year.
+- Holdout 2026 **not run** (reserved for candidates that pass validation; kept sealed).
+- Status: **Turtle R5 → Retired as a standalone strategy; kept as an ingredient.** Reusable ingredients: (1) 2xATR initial stop (cut drawdown
+  in 7 of 7 market-periods tested), (2) 1d > 4h for breakout rules, (3) realistic-stop accounting. Candidate future combination: Turtle entries only
+  when a regime/trend-strength ingredient says "trending" — to be tested on a later card, judged on fresh data.

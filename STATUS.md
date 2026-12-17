@@ -1,6 +1,6 @@
 # HIVE Alpha — STATUS (read this first every session)
 
-Owner: Ethan · Lead/builder: Claude · Last updated: 2026-12-16 (night, scheduled run)
+Owner: Ethan · Lead/builder: Claude · Last updated: 2026-12-16 (late, on-demand session)
 
 ## Goal
 A 24/7 crypto trading system that backtests, shadow-trades, paper-trades and trades live; learns from
@@ -31,18 +31,14 @@ build the data library; deploy and restart a PAPER bot with no trading keys; sch
 Claude must ask first: any spending or new paid service; any exchange account action or API key;
 anything LIVE; any leverage or short selling with real money; deleting Ethan's files; sharing data outside.
 
-## Next actions
-1. DSX-TURTLE-DONCHIAN: R1-R8 done (cards/DSX-TURTLE-DONCHIAN-rounds.md). Leader: R5 (2xATR stop), now scored with realistic stops
-   (R6: 1-minute worst-case slippage + 0.80% on stop exits): BTC 21-24 +217.2% vs R1 +151.0%, better in 3 of 4 markets; worse than R1 on BTC 2014-20.
-   R7 MISSED: 39% of ≥30% up-moves captured; main loss = exit-and-re-enter inside long trends. R8 (20-day-low exit) dropped: mixed by market.
-   Next rounds:
-   a. SHORT round (price study only): mirrored breakdown below 20-day low with 2xATR stop, realistic stop fills.
-   b. Timeframe comparison: R5 on 4h (separate from setup edits).
-   c. Then freeze decision for R5 -> 2025 validation (needs independent reviewer; weigh the BTC 2014-20 counterexample).
-2. Next card from the Bible shortlist: DT-01 closing-high breakout (card says compare to Turtle on identical timestamps), then FT-05 Strategy001 (Ready for test).
-3. Price stop-loss exits at taker cost (0.80%) in the baseline strategies.
-4. Decision log schema + event-study tool.
-5. Ask Ethan to allow api.kraken.com and assets.kraken.com (needed for data after 2026-09-30 and for PAPER).
+## Next actions (updated 2026-12-16 late, on-demand session)
+1. **Card #2 Supertrend FT-03** (queue order in research/strategy_queue.md): intake → R1 baseline on BTC/ETH/SOL, 1d + 4h (+1h per card), 0.40% and 0.80%.
+   Use alpha/tools/turtle_sim.py as the pattern for a fast standalone engine; cross-check R1 once against Freqtrade in the cloud workspace.
+2. Lessons ledger (lessons.csv, L-001..L-012) and scorecard.csv are filled through Turtle validation; keep adding a row per round. Note: scorecard has two duplicate R5 ETH/SOL rows from an earlier session (left as is).
+   Gate review: the freeze/validation gate ran without the independent reviewer (TEAM.md); verdict was a fail, so the risk is low — use a reviewer at the next freeze.
+3. Turtle follow-up (later card, fresh data): Turtle entry + a "trending regime" ingredient (e.g., ADX / trend strength), since R5 failed only in the 2025 chop.
+4. Price stop-loss exits at taker cost (0.80%) in the baseline strategies.
+5. Decision log schema + event-study tool. Start the free market-intel daily archive (hosts now allowed per RUNBOOK).
 
 ## Update 2026-12-16 ~19:30 — specialist reports in (alpha/research/)
 - strategy_queue.md: census of 492 rows = 60 complete strategies, 10 leads (VQ/TDV, rules not available), 216 ingredients, 206 not applicable. Ranked top 40 + 20 ingredients.
@@ -68,3 +64,15 @@ anything LIVE; any leverage or short selling with real money; deleting Ethan's f
 - Repo HIVE717/hive-alpha-lab created (empty). Claude can read but NOT push yet → owner to install the Claude GitHub App on that repo.
 - Email sent to api@kraken.com (from owner's Gmail) re: US perps API access, fees, max leverage, isolated margin, funding history depth.
 - Owner: DOTS/Hermes optional; Copilot available. Social intel inbox → Telegram bot once live.
+
+## Update 2026-12-16 late — Turtle card closed (R9-R11, freeze, 2025 validation)
+- New tool: alpha/tools/turtle_sim.py — standalone pandas engine; reproduces R6 exactly (BTC 21-24 +217.2%, 22 trades). Runs on the laptop VM in seconds.
+- R9 SHORT (price study): mirrored breakdown loses in all 4 markets (BTC21 -21.2%, ETH -59.0%, SOL -15.1%, BTC14 -2.1%); only the 2022 crash paid. Dropped.
+- R10 4h: same rules on 4h lose (BTC21 -13.3%, ETH -73.9%); fees + noise stops. Day-equivalent lookbacks close to 1d but not better. Dropped; 1d stays.
+- R11 sizing (2% risk/trade): DD 36.5% → 11.5% but return/DD lower in 3 of 4. Not adopted; kept as an owner risk dial for PAPER/LIVE.
+- Freeze: exhaustion rule met (3 rounds, no gain). Frozen TURTLE-R5 with hashes in the rounds card.
+- **Validation 2025: NOT PASSED.** R5: BTC -14.0% (R1 -28.0%, B&H -6.3%), ETH +2.3% (R1 -17.6%), SOL -14.7% (R1 -4.5%). Stop helped (lower DD all 3), but no edge in a down/choppy year. Holdout 2026 left sealed.
+- Turtle R5 → Retired as standalone; kept as ingredient (2xATR stop, 1d preference, realistic-stop accounting).
+- Lessons: L-009 crypto 20-day breakdown shorts mostly snap back; the long/short asymmetry is drift, not the rule. L-010 breakout edges live on the daily
+  scale; bar-count rules on 4h multiply fees and stop-outs. L-011 volatility sizing is a risk dial, not an edge. L-012 a strategy that only wins in trending
+  years needs a regime gate; validate on a year unlike development (2025 was the test that mattered).

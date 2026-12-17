@@ -8,3 +8,12 @@ Bear regime required for shorts,DSX-TURTLE R12,breakdown shorts,—,fixed rule f
 Fixed take-profit (sell all at +10/20/30%),—,—,DSX-TURTLE R13 Exit Lab,hurt 3-4 of 4,BTC21 +294% -> +14% (+10%),L-027
 Partial take-profit 50% at +15% + breakeven,—,—,DSX-TURTLE R13 Exit Lab,hurt 4 of 4,BTC21 +294% -> +108%,L-027
 Stop 1.5xATR (vs 2.0),DSX-TURTLE Exit Lab,daily breakout entries 2021-24,—,helped 3 of 4 (not BTC 2014-20),ETH21 +509% -> +559%,L-028
+ADX(14)>=20 entry gate,—,—,DSX-TURTLE R13 Chop Lab,hurt 4/4 ret/DD,BTC14 +2426%->+1279%,L-030
+Breakout margin close>=H20+0.5ATR,—,—,DSX-TURTLE R13 Chop Lab,hurt 4/4 (anti-ingredient),ETH21 +509%->+4%,L-031
+2-close breakout confirmation,—,—,DSX-TURTLE R13 Chop Lab,hurt 4/4 (anti-ingredient),BTC21 +294%->+1%,L-031
+ATR rising (ATR14>ATR14 10d ago),—,—,DSX-TURTLE R13 Chop Lab,helped sideways 3/4 + BTC21; hurt bull capture,BTC21 +294%->+394%; ETH21 -171 pp,L-032
+Skip-bear regime gate,DSX-TURTLE R13,1d breakout longs,FT-VOLSYS R3,hurt return 3/3 timeframes (DD lower 11/12),ETH 1h(3h) +1089% -> +532%,L-035
+2xATR(14) initial stop,DSX-TURTLE R5,1d breakout entries (not stretched),FT-VOLSYS R4 (1d),hurt 3/4,BTC 1d +210.8% -> +6.8%,L-036
+Let winners run (no ROI cap),FT-03 R3,all,FT-VOLSYS intake,already in source -> R1 12/12 positive,—,L-034
+Daily > 4h for breakout rules,DSX-TURTLE R10,bar-count breakouts,FT-VOLSYS R1,did not transfer (1d too few trades; native 3h best),—,L-037
+Hold exits while regime bull (new),FT-VOLSYS R5,3h volatility entries 2021-24,—,net up 3-4/4; DD up 9/12; worse crash starts,BTC 4h +140% -> +184%,L-038

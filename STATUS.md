@@ -162,3 +162,27 @@ anything LIVE; any leverage or short selling with real money; deleting Ethan's f
 - Core + satellite (research/core_satellite.md, pre-registered; cards/core_satellite_table.csv): plain B&H core = big bear-year losses; **G50 = 50% gated core
   (hold coin only when not bear) + 50% R13** passes the pre-stated bull/bear rule on 4 of 4 (BTC 21-24 +391%, DD 36.7%, 2022 -8%; BTC 2018 -31%). Lesson L-029.
 - Next: independent review of G50 → add G50 to PAPER as a second forward test; chop/false-breakout entry filter; X3b follow-up; Move Hunter by regime; Supertrend R7.
+
+## Update 2026-12-17 ~08:15 — Chop Lab (parallel analyst) — no filter passed
+- research/chop_filter.md (pre-registered), tools/chop_filter.py, cards/chop_filter_table.csv (+ trades, charts). 6 entry filters vs R13, development only.
+  All fail the pre-registered rule (best 1 of 4 markets). They remove mostly losers but buy the big winners later. Strong-close and 2-close
+  confirmation are anti-ingredients (ETH +509% → +4%; BTC +294% → +1%). ATR-rising (F6) is promising on BTC21 (+394%, 0 stops, DD 25%) and sideways
+  days 3/4, but cuts bull capture → follow-up: apply F6 ONLY on chop-labelled signal days (new pre-registration).
+- Key process lesson L-033: 2021-24 had only ~4 R13 stop-outs per market vs 13 in 2025 — development data barely contains the failure mode.
+  Lessons L-030..L-033; R13 unchanged.
+
+## Update 2026-12-17 ~08:30 — Card #3 VolatilitySystem opened (parallel analyst), R1-R6
+- cards/FT-VOLSYS-rounds.md, tools/volsys_sim.py (signals cross-checked 393/393 entries, 328/328 exits vs technical+TA-Lib), cards/volsys_*.
+  Spot long leg only (dropped shorts, 2x leverage, position add-on). Lead spot-check: BTC 1h(3h) R1 +257.4%, 68 trades — reproduces.
+- **R1 is the strongest raw baseline so far:** positive 12/12 cases at both costs; native 3h signal beats B&H on all 3 dev coins (BTC +257% vs +222%,
+  ETH +1,089% vs +352%, SOL +973% vs +370%) with MTM DD 46-56% vs 77-96%. Weak: BTC 2014-20 (+836% vs +3,829%), bull days, BTC at 0.80% only +108%.
+- Recipe book: 0/3 ingredients helped as changes (gate, 2xATR stop, daily>4h) but 2 transferred as knowledge (no-cap screen; L-007 diagnosis led to R5).
+  Lessons L-034..L-038 (renumbered by lead; chop lab took L-030..L-033).
+- Next for VolSys: R7 (pre-register: R5 but still exit on sell signal below SMA50), maker-fee study (fees $1,127 on BTC), position add-on round,
+  market-type scoring standard check, then independent review before any freeze.
+
+## Update 2026-12-17 ~08:45 — G50 review (approve w/ conditions, PAPER only); G100 + G50 PAPER live
+- REVIEW-G50: no lookahead, reproduces exactly; "passes 4/4" withdrawn (circular; C50/G70/G100 also pass). Reframed: 200-day filter + R13 for lower DD.
+  First legs not avoided; bear years still lose. Lesson L-039. Card: strategies/final/G50-GATED-CORE.md.
+- PAPER now runs 4 shadows daily (16:47 PT task renamed "HIVE Alpha PAPER: R13 + gated core/G50 + research short (daily)"): R13, G100, G50, research short.
+  tools/shadow_gated.py replay = backtest ±0.4 pp. Day 1: all coins bear → everything in cash.

@@ -43,3 +43,35 @@ FT-03-SUPERTREND,R1,dev,SOL/USD,1h,2021-06..2024,463,242,135,-86.0,96.1,0.40% (+
 DSX-TURTLE-DONCHIAN,R13 frozen,holdout,BTC/USD,1d,2026-01..09,2,1,1,3.6,4.2,0.40% (+0.80% stops),B&H -5.2%; R6 -10.0%; known-bear window: gate check not edge; MTM DD 11.0%
 DSX-TURTLE-DONCHIAN,R13 frozen,holdout,ETH/USD,1d,2026-01..09,4,1,3,-12.4,13.5,0.40% (+0.80% stops),B&H -10.2%; R6 -26.1%; MTM DD 15.0%
 DSX-TURTLE-DONCHIAN,R13 frozen,holdout,SOL/USD,1d,2026-01..09,2,2,0,16.8,0.0,0.40% (+0.80% stops),B&H -5.8%; R6 -9.3%; MTM DD 13.2%
+DSX-TURTLE-DONCHIAN,CHOP-F1,dev,BTC/USD,1d,2021-2024,15,9,6,268.5,38.0,0.40% (+0.80% stops),F1 ADX14>=20; MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F2,dev,BTC/USD,1d,2021-2024,13,5,8,166.6,33.3,0.40% (+0.80% stops),F2 ER20>=0.30; MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F3,dev,BTC/USD,1d,2021-2024,17,8,9,45.8,37.5,0.40% (+0.80% stops),F3 close>=H20+0.5ATR; MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F4,dev,BTC/USD,1d,2021-2024,13,6,7,0.7,30.3,0.40% (+0.80% stops),F4 2 closes above H20; MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F5,dev,BTC/USD,1d,2021-2024,13,6,7,167.2,33.4,0.40% (+0.80% stops),F5 55-day high; MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F6,dev,BTC/USD,1d,2021-2024,10,8,2,393.8,25.0,0.40% (+0.80% stops),F6 ATR rising (10d); MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F1,dev,ETH/USD,1d,2021-2024,12,7,5,400.3,33.8,0.40% (+0.80% stops),F1 ADX14>=20; MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F2,dev,ETH/USD,1d,2021-2024,12,8,4,299.4,27.2,0.40% (+0.80% stops),F2 ER20>=0.30; MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F3,dev,ETH/USD,1d,2021-2024,13,4,9,4.1,61.8,0.40% (+0.80% stops),F3 close>=H20+0.5ATR; MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F4,dev,ETH/USD,1d,2021-2024,10,6,4,74.8,61.8,0.40% (+0.80% stops),F4 2 closes above H20; MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F5,dev,ETH/USD,1d,2021-2024,11,9,2,432.4,29.4,0.40% (+0.80% stops),F5 55-day high; MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F6,dev,ETH/USD,1d,2021-2024,11,8,3,337.9,28.9,0.40% (+0.80% stops),F6 ATR rising (10d); MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F1,dev,SOL/USD,1d,2021-08..2024,11,3,8,114.2,48.9,0.40% (+0.80% stops),F1 ADX14>=20; MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F2,dev,SOL/USD,1d,2021-08..2024,11,4,7,119.2,47.1,0.40% (+0.80% stops),F2 ER20>=0.30; MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F3,dev,SOL/USD,1d,2021-08..2024,11,3,8,59.1,55.3,0.40% (+0.80% stops),F3 close>=H20+0.5ATR; MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F4,dev,SOL/USD,1d,2021-08..2024,12,2,10,29.7,59.0,0.40% (+0.80% stops),F4 2 closes above H20; MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F5,dev,SOL/USD,1d,2021-08..2024,8,3,5,187.0,45.6,0.40% (+0.80% stops),F5 55-day high; MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F6,dev,SOL/USD,1d,2021-08..2024,13,5,8,107.1,47.5,0.40% (+0.80% stops),F6 ATR rising (10d); MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F1,dev,BTC/USD,1d,2014-2020,26,11,15,1279.1,48.4,0.40% (+0.80% stops),F1 ADX14>=20; MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F2,dev,BTC/USD,1d,2014-2020,22,12,10,2313.0,42.5,0.40% (+0.80% stops),F2 ER20>=0.30; MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F3,dev,BTC/USD,1d,2014-2020,25,12,13,1695.0,55.0,0.40% (+0.80% stops),F3 close>=H20+0.5ATR; MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F4,dev,BTC/USD,1d,2014-2020,18,8,10,992.6,41.8,0.40% (+0.80% stops),F4 2 closes above H20; MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F5,dev,BTC/USD,1d,2014-2020,23,11,12,801.2,44.7,0.40% (+0.80% stops),F5 55-day high; MTM DD; dropped (pre-registered rule)
+DSX-TURTLE-DONCHIAN,CHOP-F6,dev,BTC/USD,1d,2014-2020,24,11,13,1033.6,43.1,0.40% (+0.80% stops),F6 ATR rising (10d); MTM DD; dropped (pre-registered rule)
+FT-VOLSYS,R1,dev,BTC/USD,1h(3h),2021-2024,68,30,38,257.4,,0.40%,reference; B&H +222.4%; MTM DD ~46-56% range across coins
+FT-VOLSYS,R1,dev,ETH/USD,1h(3h),2021-2024,,,,1088.7,,0.40%,B&H +352%
+FT-VOLSYS,R1,dev,SOL/USD,1h(3h),2021-2024,,,,973.2,,0.40%,B&H +370%
+FT-VOLSYS,R1,dev,BTC/USD,1h(3h),2014-2020,,,,836.4,,0.40%,B&H +3828.5% (trails)
+FT-VOLSYS,R3 skip-bear,dev,BTC/USD,1h(3h),2021-2024,,,,238.0,,0.40%,drop (risk dial)
+FT-VOLSYS,R4 2xATR stop,dev,BTC/USD,1d,2021-2024,,,,6.8,,0.40%,drop (R1 1d +210.8%)
+FT-VOLSYS,R5 hold-in-bull,dev,BTC/USD,1h(3h),2021-2024,,,,305.7,,0.40%,candidate; DD up 9/12
+FT-VOLSYS,R6 R5+skip-bear,dev,BTC/USD,1h(3h),2021-2024,,,,283.7,,0.40%,drop

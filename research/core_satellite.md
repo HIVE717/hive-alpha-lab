@@ -27,3 +27,13 @@ Pass idea: a mix is interesting if it keeps ≥70% of buy & hold's bull-day gain
 - Round line: Observed plain buy & hold as a core adds big bear-year losses, while a gated core keeps most of the bull run and avoids most of the bear →
   Learned the "core" must itself sit out bear markets → Changed core = gated buy & hold, 50/50 with R13 → Net +391% vs B&H +222% / R13 +294% (BTC 21-24),
   2022 -8% vs -64% → **Candidate. Next: independent review, then add to PAPER as a second forward test.**
+
+## Independent review (2026-12-17): APPROVE WITH CONDITIONS, PAPER only — research/reviews/REVIEW-G50-2026-12-17.md
+RESTATEMENT (lead): "G50 passes 4 of 4" is withdrawn as evidence. The bear-day test is close to circular (bear days are defined by the same label that
+switches gated sleeves off), and C50, G70 and G100 also pass 4 of 4 under the same rule. Accepted framing: **G50 = a 200-day trend filter on the coin
+(G100 supplies most of the return) + R13 to lower drawdown** (net ÷ DD better than G100 in 3 of 4).
+Front-page facts: first legs of crashes are NOT avoided (peak → first bear label: BTC 21-22 G50 -30% vs B&H -34%; SOL -47% vs -63%; BTC 2018 -50% vs -66%;
+BTC 2019-20 G50 -48% vs B&H -39% — worse). Bear years still lose (2018 -31%). Drawdowns 37-66%. Short bear flags miss rebounds (ETH Mar-Apr 2022 +34% missed).
+Robustness: G50 beats B&H in 31/36 and R13-only in 33/36 settings; weight 30/50/70 all similar (50% not special); 1-day extra label lag ETH 535% → 449%.
+Conditions met today: G100 runs beside G50 in PAPER; PAPER spec written in tools/shadow_gated.py (fill timing + logged open-vs-close slippage, mid-trade
+rebalance approximation, same-coin exposure); PAPER = mechanics only; no LIVE without a fresh unseen non-bear window. Replay: shadow G100 = backtest ±0.4 pp.

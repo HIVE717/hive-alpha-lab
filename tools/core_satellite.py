@@ -24,15 +24,16 @@ def portfolio(S, w):   # w: dict sleeve->weight, quarterly rebalance
 MIX = {'S100 R13 only': {'r13': 1}, 'C30 30% B&H + 70% R13': {'bh': .3, 'r13': .7}, 'C50 50/50': {'bh': .5, 'r13': .5},
        'C70 70% B&H + 30% R13': {'bh': .7, 'r13': .3}, 'B100 buy & hold': {'bh': 1}, 'G50 gated core 50 + R13 50': {'gate': .5, 'r13': .5},
        'G100 gated core only': {'gate': 1}}
-rows = []
-for m in ['BTC21', 'ETH21', 'SOL21', 'BTC14']:
-    c, a, b = MARKETS[m]; S = sleeves(c, a, b)
-    for name, w in MIX.items():
-        P = portfolio(S, w); r = P.pct_change(); r.iloc[0] = P.iloc[0]/1000 - 1
-        yr = pd.to_datetime(P.index, unit='s').year
-        row = dict(market=m, mix=name, net=round(100*(P.iloc[-1]/1000 - 1)), mtm_dd=round(100*(1 - P/P.cummax()).max(), 1))
-        for g in ['bull', 'chop', 'bear']: row[g] = round(100*(np.prod(1 + r[S.regime.values == g]) - 1))
-        for y in [2014, 2018, 2022]:
-            if (yr == y).any(): row[str(y)] = round(100*(np.prod(1 + r[yr == y]) - 1))
-        rows.append(row)
-D = pd.DataFrame(rows); D.to_csv('../cards/core_satellite_table.csv', index=False); pd.set_option('display.width', 250); print(D.to_string())
+if __name__ == '__main__':
+    rows = []
+    for m in ['BTC21', 'ETH21', 'SOL21', 'BTC14']:
+        c, a, b = MARKETS[m]; S = sleeves(c, a, b)
+        for name, w in MIX.items():
+            P = portfolio(S, w); r = P.pct_change(); r.iloc[0] = P.iloc[0]/1000 - 1
+            yr = pd.to_datetime(P.index, unit='s').year
+            row = dict(market=m, mix=name, net=round(100*(P.iloc[-1]/1000 - 1)), mtm_dd=round(100*(1 - P/P.cummax()).max(), 1))
+            for g in ['bull', 'chop', 'bear']: row[g] = round(100*(np.prod(1 + r[S.regime.values == g]) - 1))
+            for y in [2014, 2018, 2022]:
+                if (yr == y).any(): row[str(y)] = round(100*(np.prod(1 + r[yr == y]) - 1))
+            rows.append(row)
+    D = pd.DataFrame(rows); D.to_csv('../cards/core_satellite_table.csv', index=False); pd.set_option('display.width', 250); print(D.to_string())

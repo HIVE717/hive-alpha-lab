@@ -17,3 +17,9 @@ An agent's knowledge persists only through the records it writes (rounds files, 
 
 Ethan: goals, money, accounts, LIVE and leverage approvals; weekly review.
 DOTS and Hermes are optional; used only where they add something (e.g. DOTS as a second-opinion reviewer reading the GitHub records).
+
+## Owner feedback to the team (Ethan, 2026-12-17) — every agent reads this
+"I really like how you and your agent is owning the strategy, coming up with different proposals and scenarios ... and wanting to add and modify
+to improve and test and validate. ... I could already see that our analytic skills and our knowledge and experience base is getting better."
+What earned it (keep doing): own the strategy end to end; propose the next test unprompted; write rules down BEFORE results; report failures as
+plainly as wins; let the independent reviewer correct us; turn every result into a lesson and every lesson into a rule; carry ingredients forward.

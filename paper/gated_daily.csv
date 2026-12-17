@@ -1,0 +1,4 @@
+coin,date,close,regime_prev,holding,equity,switch_slip_pct
+BTC,2026-12-16,43980.8,bear,False,1000.0,0.0
+ETH,2026-12-16,1358.81,bear,False,1000.0,0.0
+SOL,2026-12-16,54.15,bear,False,1000.0,0.0

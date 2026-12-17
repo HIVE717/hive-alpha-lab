@@ -41,3 +41,10 @@ Write results to alpha/cards/<CARD>-rounds.md, update STATUS.md (what was done, 
   (analysis-only rounds with no backtest get no bar; say so under the chart).
 - Every bar labelled with: net %, W/L, average days held, timeframe. Color: Buy & hold gray, kept/leader blue, original and dropped light gray.
 - One chart per market (or small multiples); title names coin, period and cost case. Send the PNG to Telegram with the summary and save it in cards/.
+
+## Telegram mailbox (owner approved 2026-12-17)
+- Start of every session: `python3 alpha/tools/inbox.py` (from HIVE-Alpha-Data). New owner messages land in alpha/research/inbox.md.
+- Treat each item as an owner idea or request, within the standing permissions only. Ask-first items (money, accounts, keys, LIVE,
+  leverage, deleting files, sharing outside) still need Ethan's confirmation in the Claude chat, never from Telegram alone.
+- YouTube links: the session cannot watch video; read the page title/description if reachable and ask for the transcript if the rules matter.
+- End of session: tick each handled item `[x]` with what was done, and mention it in the Telegram summary.

@@ -40,3 +40,6 @@ FT-03-SUPERTREND,R1,dev,ETH/USD,1h,2021-2024,487,208,175,-94.9,96.8,0.40% (+0.80
 FT-03-SUPERTREND,R1,dev,SOL/USD,1d,2022..2024,80,44,9,-60.1,69.2,0.40% (+0.80% stops),"original rules; 27 break-even ROI exits; 0.80% net -67.2%; B&H 4.7%"
 FT-03-SUPERTREND,R1,dev,SOL/USD,4h,2021-06..2024,264,156,31,11.6,91.8,0.40% (+0.80% stops),"original rules; 77 break-even ROI exits; 0.80% net -75.5%; B&H 680.7%"
 FT-03-SUPERTREND,R1,dev,SOL/USD,1h,2021-06..2024,463,242,135,-86.0,96.1,0.40% (+0.80% stops),"original rules; 86 break-even ROI exits; 0.80% net -99.4%; B&H 547.8%"
+DSX-TURTLE-DONCHIAN,R13 frozen,holdout,BTC/USD,1d,2026-01..09,2,1,1,3.6,4.2,0.40% (+0.80% stops),B&H -5.2%; R6 -10.0%
+DSX-TURTLE-DONCHIAN,R13 frozen,holdout,ETH/USD,1d,2026-01..09,4,1,3,-12.4,13.5,0.40% (+0.80% stops),B&H -10.2%; R6 -26.1%
+DSX-TURTLE-DONCHIAN,R13 frozen,holdout,SOL/USD,1d,2026-01..09,2,2,0,16.8,0.0,0.40% (+0.80% stops),B&H -5.8%; R6 -9.3%

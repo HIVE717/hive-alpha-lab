@@ -103,3 +103,19 @@ anything LIVE; any leverage or short selling with real money; deleting Ethan's f
 3. Dedicated bear SHORT idea (failed rally to SMA20/50 inside bear regime) as a later card; bear regime required by rule (L-014).
 4. Move Hunter track (from 2026-12-16 list) still open.
 5. Access fix: add repo HIVE717/HIVE-alpha-claude-benchmark (read) to the scheduled task so future runs can read the Strategy Bible cards.
+
+## Update 2026-12-17 morning (on-demand) — Supertrend R3-R6, recipe book
+- R3 no ROI: 9/9 cases better (BTC 1d -26.5% → +168.7%, 16W/8L, DD 27.9%). Keep, new base.
+- R4 Turtle 2xATR stop: worse 6/9 → drop (ingredient proven on daily breakouts; Supertrend enters late). R5 stacked on R4 → drop.
+- R6 skip-bear gate on R3: better 6/9 (SOL 4h +298.8%, SOL 1h +112.4%), BTC 1d -14.4 pp → candidate with R3.
+- New: research/ingredients.csv (recipe book, transfer log); LIFECYCLE "baking principle" + head-start step; lessons L-019..L-021.
+- Next: Supertrend R7 MISSED vs Turtle R13 on the same moves; exit study (26.5% trail is now the main exit); pre-stated rule for per-coin timeframe.
+
+## Update 2026-12-17 ~07:15 — Turtle R13 holdout, Telegram mailbox, Kraken
+- **Turtle R13 frozen → sealed 2026 holdout (owner approved): passed as designed.** In a ~80% bear Jan-Sep 2026: BTC +3.6% (DD 4.2) vs B&H -5.2% (DD 39);
+  SOL +16.8% (DD 0) vs -5.8%; ETH -12.4% (DD 13.5) vs -10.2% (DD 53). Beat R6 on all 3. Only 8 trades total → low sample. Lesson L-022.
+  Next for Turtle: independent reviewer (fresh agent) → Final Strategy Card (strategies/final/) → PAPER/shadow 30+ days, no keys (pre-approved).
+- **Telegram mailbox live:** tools/inbox.py files owner messages into research/inbox.md (offset in state/). RUNBOOK updated: run it at the start of every session.
+- Kraken: api@kraken.com bounced; owner emailed support@kraken.com on 2026-12-17. Waiting for reply.
+- Owner request on test windows (2026-12-17): stop judging on bull-flattered windows. Plan: keep 2021-24 for building, but report every result per year
+  and per regime (bull/bear/chop), with 2022 (bear) and 2024 as headline columns; shorts developed on all bear stretches (2014-15, 2018, 2022).

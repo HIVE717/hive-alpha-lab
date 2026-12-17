@@ -38,3 +38,13 @@ Every strategy moves through the same stages. Nothing is thrown away: failures k
 - **Shorts:** master LONG for a few weeks first. After several consistent strong long strategies, start SHORT futures
   with small capital for learning (guardrails approved 2026-12-16: isolated, ≤2x, liq buffer, no-withdraw key, kill switches).
 - Report format to owner: casual, plain words, visuals, end with NEXT / HELP / HOLD.
+
+## Owner definition of "smarter" (2026-12-17) — the baking principle
+Ethan: get better round after round on one cookie, then carry those learnings into the next cookie (head start), become a cookie expert,
+then carry it into bread, and so on. In practice:
+- **Recipe book** = lessons.csv + research/ingredients.csv. Every ingredient records WHERE it was proven (card, coin, timeframe, entry type).
+- **Head-start step (new, right after R2 on every card):** check the card against the recipe book: (1) profit caps / ROI tables (L-019),
+  (2) realistic cost and stop accounting (L-006), (3) regime gate (L-021), (4) proven stops only if the entry type matches (L-020).
+  Test each as its own one-change round; log every transfer result (helped / hurt / where) in ingredients.csv.
+- **Learning scoreboard:** rounds needed per card to beat its R1 by a clear margin; share of transferred ingredients that helped; fair-test pass rate.
+  First data point: Supertrend reached +195 pp over R1 in its first test round (R3) thanks to R2 + L-017; Turtle needed 4 rounds (R5).

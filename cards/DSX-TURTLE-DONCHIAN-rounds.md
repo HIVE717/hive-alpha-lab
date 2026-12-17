@@ -253,3 +253,21 @@ R13 is a new leader on development data, but 2025 was already used once to valid
 (we know 2025 was choppy/down and that BTC was mostly "bull"-labelled in 2025). Options: (a) accept a "semi-blind" 2025 check, recorded as such;
 (b) skip 2025 and go straight to the sealed Jan-Sep 2026 holdout once (2026 is mostly bear-labelled → a real test of the gate); (c) hold until fresh
 data after 2026-09-30 exists. Claude's suggestion: (b), one run, recorded whatever the result.
+
+---
+## Stage 4b/6 · R13 frozen → sealed holdout Jan-Sep 2026 (owner approved 2026-12-17; one run, recorded as is)
+Why 2026 and not 2025: 2025 was already used to validate R5, so it is not untouched for R13. Owner chose option (b).
+Frozen TURTLE-R13 = R5 rules + realistic stops + no new long entries when the signal day's regime is bear (SMA200 rule, research/regime_map.md).
+Hashes: cards/turtle_R13_FREEZE_hashes.txt (regime_sim.py 71cfd468…, regime.py 48df20fa…, turtle_sim.py 1ba523e7…, same 1d data files as R5 freeze).
+Regime mix of the holdout: BTC 84% bear, ETH 72% bear (+18% chop), SOL 84% bear — a hard, mostly bear test of the gate.
+| Coin 2026 Jan-Sep | Buy & hold | R1 original | R6 (R5 realistic) | **R13 frozen** | R13 @0.80% |
+|---|---|---|---|---|---|
+| BTC | -5.2% (DD 39.3) | +2.0% (5 tr) | -10.0% (DD 21.7) | **+3.6%** (1W/1L, DD 4.2) | +1.9% |
+| ETH | -10.2% (DD 52.9) | -27.1% | -26.1% (DD 27.1) | **-12.4%** (1W/3L, DD 13.5) | -14.5% |
+| SOL | -5.8% (DD 57.1) | -12.3% | -9.3% (DD 22.4) | **+16.8%** (2W/0L, DD 0.0) | +14.9% |
+- R13 beat R6 on all 3 coins and cut drawdown to a quarter of buy & hold or less; net positive on 2 of 3. All R13 profits came from the Aug-Sep 2026 recovery
+  (entries in chop/bull after the bear). Last trades were closed by the window end (2026-10-01).
+- Caveat: only 2-4 trades per coin (8 total). This is a "behaves as designed" result, not statistical proof of edge. Also no clean 2025 validation for R13.
+- Round line: Observed in a mostly-bear 2026 the regime gate kept R13 flat-to-positive while buy & hold and R6 lost → Learned the skip-bear gate is the
+  piece that makes Turtle survive bad years (the gap R5 showed in 2025) → Changed nothing (holdout) → Net +3.6% vs R6 -10.0% (Δ +13.6 pp, BTC) → **Holdout
+  recorded: PASSED as designed (low sample).** Next: independent review, then Final Strategy Card and PAPER/shadow 30+ days (no keys).

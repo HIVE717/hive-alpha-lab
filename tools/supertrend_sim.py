@@ -56,10 +56,12 @@ def signals(coin, tf, start, end, pre=400):
     first = max(int(np.searchsorted(d.ts.values, s)), 199)
     return d, first
 
-def run(coin, tf, start, end, fee=0.004, stop_fee=0.008, realistic=True, long_ok=None, start_eq=1000.0, ratio=0.99):
+def run(coin, tf, start, end, fee=0.004, stop_fee=0.008, realistic=True, long_ok=None, start_eq=1000.0, ratio=0.99, use_roi=True, atr_k=None):
+    """use_roi=False removes the ROI table (R3). atr_k sets the initial stop at entry - atr_k*ATR14 of the signal bar (Turtle ingredient, R4)."""
     d, first = signals(coin, tf, start, end)
     O,H,L,C,TS = (d[x].values for x in ['o','h','l','c','ts']); EN, EX, RG = d.enter.values, d.exit.values, d.regime.values
     gate = np.ones(len(d), bool) if long_ok is None else np.isin(np.where(RG == 'warmup', 'chop', RG), list(long_ok))
+    pc = np.r_[np.nan, C[:-1]]; ATR = pd.Series(np.nanmax(np.vstack([H-L, np.abs(H-pc), np.abs(L-pc)]), axis=0)).rolling(14).mean().to_numpy()
     sec = tf*60; trades = []; pos = None; pend_in = pend_out = False
     ow = lambda p: p*(1+fee); pr = lambda p, op: (p*(1-fee))/(op*(1+fee)) - 1    # Freqtrade profit ratio incl. fees
     for i in range(first, len(d)):
@@ -67,7 +69,8 @@ def run(coin, tf, start, end, fee=0.004, stop_fee=0.008, realistic=True, long_ok
             trades.append(dict(pos, exit=O[i], t_out=TS[i], reason='exit_signal', fx=fee)); pos = None
         pend_out = False
         if pend_in:
-            pos = dict(entry=O[i], t_in=TS[i], i_in=i, maxp=O[i], stop=O[i]*(1-SL), reg=RG[i-1]); pend_in = False
+            s0 = O[i]*(1-SL) if atr_k is None else O[i]-atr_k*ATR[i-1]
+            pos = dict(entry=O[i], t_in=TS[i], i_in=i, maxp=O[i], stop=s0, stop0=s0, reg=RG[i-1]); pend_in = False
         if pos:
             op = pos['entry']
             if not realistic:   # Freqtrade-like: ratchet trailing with this bar's high before checking the low
@@ -81,9 +84,9 @@ def run(coin, tf, start, end, fee=0.004, stop_fee=0.008, realistic=True, long_ok
                 if realistic:
                     if px == st: px = worst_fill(coin, TS[i], TS[i]+sec, st, 'long')
                     fx = stop_fee
-                kind = 'stop_loss' if st <= op*(1-SL)+1e-9 else 'trailing_stop'
+                kind = 'stop_loss' if st <= pos['stop0']+1e-9 else 'trailing_stop'
                 done = dict(pos, exit=px, t_out=TS[i]+sec, reason=kind, fx=fx)
-            else:
+            elif use_roi:
                 k, r = roi_at((TS[i]-pos['t_in'])/60)
                 rp = op*(1+fee)*(1+r)/(1-fee)
                 if H[i] >= rp:

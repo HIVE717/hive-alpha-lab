@@ -69,3 +69,41 @@ Table: supertrend_R1_table.csv · trades: supertrend_R1_trades.csv · charts: su
 - Round line: Observed winners capped at a few %, losers -6% to -28%, and the strategy in the market during big trends but selling early → Learned the ROI
   table is the leak; entry timing is acceptable; regime is a secondary factor → Changed nothing (analysis) → Δ N/A → **Test next (R3): remove the ROI table
   (exit only on the source's Supertrend exit signal + stop), one change vs R1, same dates/costs, all 9 cases.** R4 candidate: Turtle's 2xATR stop in place of -26.5%.
+
+---
+## Session 2026-12-17 morning (on-demand, Claude lead) — R3, R4, R5, R6
+Engine: supertrend_sim.py gained `use_roi` and `atr_k` switches (R1 still reproduces: BTC 1d 121 trades, -26.5%). Script: tools/st_r3_r5.py.
+Tables: supertrend_R3_R5_table.csv, supertrend_R6_table.csv (+ trades). Development 2021-2024 only; realistic stops; 0.40% (0.80% in tables).
+
+| Market | R1 original | R3 no ROI | R4 R3+2xATR stop | R5 R4+skip-bear | R6 R3+skip-bear | Buy & hold |
+|---|---|---|---|---|---|---|
+| BTC 1d | -26.5% | **+168.7%** (16W/8L, 32d, DD 27.9) | +8.1% | +2.3% | +154.3% (DD 27.9) | +217.6% |
+| BTC 4h | -61.1% | -3.2% | -46.6% | -29.8% | +1.3% | |
+| BTC 1h | -91.1% | -14.2% | -95.0% | -90.5% | +16.9% | |
+| ETH 1d | -85.3% | -52.7% | -23.1% | -27.8% | -36.6% | +345.0% |
+| ETH 4h | -68.1% | -17.1% | -36.2% | -40.3% | -22.8% | |
+| ETH 1h | -94.9% | -65.1% | -98.0% | -95.8% | -71.2% | |
+| SOL 1d | -60.1% | -33.1% | -15.6% | -22.6% | -31.5% | |
+| SOL 4h | +11.6% | +132.6% (DD 88) | -61.6% | -32.5% | **+298.8%** (39W/22L, 7d, DD 74) | +680.7% |
+| SOL 1h | -86.0% | +9.0% | -84.6% | -73.8% | +112.4% (DD 74) | |
+
+## R3 · One change vs R1: remove the ROI table (exit on the source's Supertrend exit signal or the source's stop/trail)
+- Observed better in **9 of 9** cases at 0.40% (and 9/9 at 0.80%); trades fall 3-5x (BTC 1d 121 → 24), average hold 6 → 32 days on BTC 1d, drawdown lower in 9/9.
+- Round line: Observed every case improves once winners can run → Learned the R2 diagnosis was right: the fast ROI table was the leak, the entry is fine
+  → Changed ROI table removed → Net +168.7% vs -26.5% (Δ +195.2 pp, BTC 1d) → **Keep. New base.** Still below buy & hold on every coin except relative DD.
+
+## R4 · One change vs R3: Turtle's 2xATR(14) initial stop instead of the -26.5% stop (ingredient transfer test)
+- Observed worse in 6 of 9 (better only ETH/SOL 1d). Intraday ATR is tiny, so 2xATR on 1h/4h sits inside normal noise: BTC 1h 227 stop-outs.
+  Even on BTC 1d it cut +168.7% to +8.1% (19 stop-outs): Supertrend enters after the flip, when price is already extended, so a tight stop gets hit on pullbacks.
+- Round line: Observed the Turtle stop hurts Supertrend on 6/9 cases → Learned an ingredient transfers only under the conditions where it was proven
+  (daily breakout entries); entries that buy extension need room → Changed -26.5% stop → 2xATR → Net +8.1% vs +168.7% (Δ -160.6 pp, BTC 1d) → **Drop.**
+- R5 (R4 + skip-bear) stacked on a dropped base → recorded for completeness, **dropped**.
+
+## R6 · One change vs R3: skip new entries in the bear regime (Turtle R13 ingredient)
+- Observed better than R3 in 6 of 9 (big on SOL 4h +298.8% vs +132.6%, SOL 1h +112.4% vs +9.0%, BTC 1h +16.9% vs -14.2%); worse on BTC 1d (-14.4 pp),
+  ETH 4h and ETH 1h. Drawdown lower or equal in 7/9.
+- Round line: Observed the regime gate helps most cases but not the best one (BTC 1d) → Learned the regime ingredient transfers better than the stop
+  (it targets the environment, not the trade mechanics) → Changed skip-bear gate → Net +154.3% vs +168.7% (Δ -14.4 pp, BTC 1d); +298.8% vs +132.6% (SOL 4h)
+  → **Keep as candidate alongside R3**; next decide by market/timeframe, after an exit study.
+Next ideas: R7 MISSED (does R3 now ride trends? compare with Turtle R13 on the same moves); exit study (the 26.5% trail is the main exit now: 20-59 per case);
+choose the timeframe per coin only via a pre-stated rule, not by picking the best cell (9 cells = luck risk).

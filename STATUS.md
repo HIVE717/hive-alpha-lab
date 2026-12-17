@@ -155,3 +155,10 @@ anything LIVE; any leverage or short selling with real money; deleting Ethan's f
 - Next (priority): (1) chop / false-breakout ENTRY filter study for R13 (pre-registered, development only, scored by market type);
   (2) X3b 1.5xATR robustness follow-up; (3) Move Hunter per-regime cut; (4) Supertrend R7.
 - Idea to put to owner: "core + satellite" (hold part buy & hold, trade the rest) — answers "buy & hold beats us in bull windows" structurally.
+
+## Update 2026-12-17 ~08:20 — research short shadow live; core + satellite study
+- RESEARCH-ONLY short shadow live (tools/shadow_short_research.py; bear-breakdown R12 rules; replay = backtest exactly on 2022 and 2018). Runs in the daily
+  PAPER task (renamed "HIVE Alpha PAPER: Turtle R13 + research short shadow (daily)", 16:47 PT). Not a candidate (2018 BTC -19%, 2022 ETH -6%).
+- Core + satellite (research/core_satellite.md, pre-registered; cards/core_satellite_table.csv): plain B&H core = big bear-year losses; **G50 = 50% gated core
+  (hold coin only when not bear) + 50% R13** passes the pre-stated bull/bear rule on 4 of 4 (BTC 21-24 +391%, DD 36.7%, 2022 -8%; BTC 2018 -31%). Lesson L-029.
+- Next: independent review of G50 → add G50 to PAPER as a second forward test; chop/false-breakout entry filter; X3b follow-up; Move Hunter by regime; Supertrend R7.

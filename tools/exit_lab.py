@@ -44,6 +44,7 @@ def run(coin, start, end, atr_k=2.0, tp=None, tp_share=1.0, be_atr=None, trail_k
         eqs.append((TS[i], cash + (pos['qty']*C[i] if pos else 0)))
     if pos: i = n-1; sell(1.0, C[-1], fee, 'window_end')
     E = pd.Series([x[1] for x in eqs], index=[x[0] for x in eqs]); E.iloc[-1] = cash
+    global LAST_E; LAST_E = E
     r = E.pct_change().fillna(E.iloc[0]/1000-1); rg = pd.Series(E.index - 86400).map(labels(coin)).fillna('chop').replace('warmup','chop').values
     split = {g: round(100*(np.prod(1+r[rg == g])-1)) for g in ['bull','chop','bear']}
     tl = pd.DataFrame(trades); w = int((tl.net_pct > 0).sum()) if len(tl) else 0

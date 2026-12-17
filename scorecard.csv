@@ -1,0 +1,6 @@
+strategy,version,stage,coin,timeframe,period,trades,wins,losses,net_pct,max_dd_pct,fee_side,notes
+DSX-TURTLE-DONCHIAN,R1,dev,BTC/USD,1d,2021-2024,21,9,12,151.6,39.7,0.40%,original rules
+DSX-TURTLE-DONCHIAN,R5,dev,BTC/USD,1d,2021-2024,22,9,13,217.2,36.5,0.40% (+0.80% stops),2xATR stop; realistic stop fills (R6)
+DSX-TURTLE-DONCHIAN,R5,dev,ETH/USD,1d,2021-2024,21,10,11,403.2,28.1,0.40% (+0.80% stops),2xATR stop; realistic stop fills (R6)
+DSX-TURTLE-DONCHIAN,R5,dev,SOL/USD,1d,2021-08..2024,19,6,13,152.2,39.4,0.40% (+0.80% stops),2xATR stop; realistic stop fills (R6)
+DSX-TURTLE-DONCHIAN,R5,dev,BTC/USD,1d,2014-2020,34,15,19,3298.7,31.4,0.40% (+0.80% stops),stop worse than R1 here (R1 +5618.6%)

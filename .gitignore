@@ -1,0 +1,5 @@
+secrets/
+*.zip
+*.feather
+user_data/
+__pycache__/

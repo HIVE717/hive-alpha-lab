@@ -1,0 +1,29 @@
+# HIVE Alpha — session runbook (for scheduled and on-demand Claude sessions)
+
+Project files live on Ethan's laptop: Downloads/HIVE-Alpha-Data (alpha/ = code, records; kraken_ohlcvt/ = data).
+
+## Start of every session
+1. Read alpha/STATUS.md, then the newest cards/*-rounds.md and RESULTS-*.md.
+2. Set up the engine in the cloud workspace:
+   - pip install --break-system-packages freqtrade (about 1 minute)
+   - copy alpha/ft.py, offline_markets.py, config*.json, strategies/*.py into a working folder (strategies -> user_data/strategies)
+   - stage kraken_ohlcvt/{XBTUSD,ETHUSD,SOLUSD}_{5,15,60,240,1440}.csv (and _1.csv only if minute fills are needed)
+     and convert to user_data/data/kraken/{BTC,ETH,SOL}_USD-{5m,15m,1h,4h,1d}.feather
+     (columns date UTC, open, high, low, close, volume; Kraken CSV has no header: ts,o,h,l,c,v,trades)
+   - run backtests through `python3 ft.py ...` (offline Kraken market metadata; api.kraken.com is blocked)
+3. Do the next action in STATUS.md, one round at a time, using the round format below.
+
+## Round format (every round)
+R1 baseline · R2 explain (wins, losses, fair skips, misses; context at decision time; strongest explanation + counterexample) ·
+R3 test one change vs original on same dates/costs/engine · further rounds (LONG, SHORT, MISSED; coin/timeframe comparisons kept separate from setup edits) ·
+R4 freeze and confirm once on untouched data. Aim 5-10 meaningful rounds per strategy.
+Round line: Observed -> Learned -> Changed -> Net X% vs Y% (Δ Z pp) -> Keep, drop, or test next.
+
+## Rules
+- Development 2021-2024 only. Validation 2025 only for a frozen candidate. Holdout Jan-Sep 2026: one run per frozen candidate, recorded whatever the result.
+- Costs: 0.40% base, 0.80% stressed. Report gross, fees, net, trade count, max drawdown.
+- Strategy sources: the HIVE Strategy Bible (repo HIVE717/HIVE-alpha-claude-benchmark, branch docs/alpha-intelligence-source-library, folder alpha-intelligence).
+- Standing permission: see STATUS.md. Never spend money, touch exchange accounts or keys, trade live, use leverage, or delete Ethan's files.
+
+## End of every session
+Write results to alpha/cards/<CARD>-rounds.md, update STATUS.md (what was done, next action), and send Ethan a short summary.

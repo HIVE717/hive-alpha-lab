@@ -119,3 +119,30 @@ anything LIVE; any leverage or short selling with real money; deleting Ethan's f
 - Kraken: api@kraken.com bounced; owner emailed support@kraken.com on 2026-12-17. Waiting for reply.
 - Owner request on test windows (2026-12-17): stop judging on bull-flattered windows. Plan: keep 2021-24 for building, but report every result per year
   and per regime (bull/bear/chop), with 2022 (bear) and 2024 as headline columns; shorts developed on all bear stretches (2014-15, 2018, 2022).
+
+## Update 2026-12-17 ~07:30 — owner approved all recommendations; market-type scoring; PAPER started
+- **Market-type scoring live** (tools/regime_score.py; RUNBOOK standard). Results: cards/turtle_regime_scoring.csv, cards/supertrend_regime_scoring.csv.
+  Turtle R13: bear ≈0% vs B&H -27..-67% (solved); sideways is the weak spot (BTC +54% vs +221%, SOL -25% vs +218%). Supertrend R3/R6: weak in bull markets.
+  Mark-to-market DD now standard (R13 BTC 32.0%, not 18.4%).
+- **PAPER/shadow started: Turtle R13** on live Kraken prices, fake $1,000 per coin, no keys. tools/shadow_r13.py (replay matches the frozen holdout exactly),
+  state in alpha/paper/. Daily scheduled task "HIVE Alpha PAPER: Turtle R13 daily shadow" at 16:47 PT (after the UTC close); Telegram update each day.
+  Day 1 (2026-12-16 close): all three coins in BEAR regime → flat, correctly. Expect few or no trades until a regime turn.
+- Independent reviewer (fresh agent) launched on R13; verdict to be recorded in the Turtle card before the Final Strategy Card.
+
+## Next actions (2026-12-17, supersedes earlier lists)
+1. Record the independent review of R13 → if approved, write strategies/final/TURTLE-R13.md (Final Strategy Card).
+2. Supertrend R7 MISSED + exit study, scored by market type (weak in bull: why?).
+3. Turtle sideways weakness study (early-recovery lag of SMA200): candidate faster regime ingredient, tested on development only, by market type.
+4. Move Hunter track: catalog big moves 2014-2024 with pre-move snapshot + base-rate check.
+5. Shorts: bear-regime short card developed on 2014-15, 2018, 2022.
+6. Every session: run tools/inbox.py first (Telegram mailbox).
+
+## Update 2026-12-17 ~07:45 — independent review of R13: APPROVE WITH CONDITIONS (PAPER only)
+- Review: research/reviews/REVIEW-TURTLE-R13-2026-12-17.md. Accepted: holdout restated as "known-bear window, gate behaved; not evidence of edge" (lead
+  overclaimed "PASSED"); mark-to-market DD (BTC21 31.8%, SOL21 52.6%); all development gain from 2022; BTC 2014-20 counterexample 27/27 variants.
+- Conditions met: live data covers the gap and matches the archive 100% (423 days); sizing same; PAPER pass criteria pre-stated (mechanics only).
+- Strategy Card v1 written: strategies/final/TURTLE-R13.md ("PAPER candidate, NOT proven"; weaknesses on page 1). Lessons L-022 (fixed), L-025.
+- Move Hunter step 1-2-4 first pass (definitions pre-registered in research/move_hunter.md BEFORE results): 900+ big-move events; research/moves_catalog.csv,
+  research/move_base_rates.csv. First read: the popular "volatility squeeze before a big move" is ANTI-predictive on daily crypto (lift 0.55-0.84 for pumps);
+  only "close in bottom 10% of 20-day range → more dumps" passes the 2-of-3-coins rule (lift 1.42-1.54). Big moves cluster after big moves. Next: per-regime cut.
+- Owner decision open: one semi-blind 2025 run of R13 (reviewer condition 6).

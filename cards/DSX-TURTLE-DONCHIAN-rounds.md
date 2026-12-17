@@ -270,4 +270,20 @@ Regime mix of the holdout: BTC 84% bear, ETH 72% bear (+18% chop), SOL 84% bear 
 - Caveat: only 2-4 trades per coin (8 total). This is a "behaves as designed" result, not statistical proof of edge. Also no clean 2025 validation for R13.
 - Round line: Observed in a mostly-bear 2026 the regime gate kept R13 flat-to-positive while buy & hold and R6 lost → Learned the skip-bear gate is the
   piece that makes Turtle survive bad years (the gap R5 showed in 2025) → Changed nothing (holdout) → Net +3.6% vs R6 -10.0% (Δ +13.6 pp, BTC) → **Holdout
-  recorded: PASSED as designed (low sample).** Next: independent review, then Final Strategy Card and PAPER/shadow 30+ days (no keys).
+  recorded — RESTATED after independent review: "behaved as designed in a known-bear window; NOT evidence of edge".** Next: independent review, then Final Strategy Card and PAPER/shadow 30+ days (no keys).
+
+
+## Independent review (fresh agent, 2026-12-17) — APPROVE WITH CONDITIONS, PAPER only
+Full text: research/reviews/REVIEW-TURTLE-R13-2026-12-17.md. Key findings, all accepted:
+1. The 2026 holdout was not blind to the regime: 2026 labels were already in regime_map.csv, and 2026 was chosen BECAUSE it was mostly bear, where a
+   skip-bear gate sits in cash by construction. It shows the gate works, not that R13 has edge. 8 trades, mostly one correlated move; ETH lost more than B&H.
+   (Lead's error: the earlier "PASSED" wording overclaimed.)
+2. Drawdown was understated (closed-trade only). Mark-to-market: BTC21 31.8%, ETH21 32.1%, SOL21 52.6%, BTC14 51.2%; 2026 BTC 11.0%, ETH 15.0%, SOL 13.2%.
+3. The whole development gain is 2022: without it R13 trails R6 everywhere; on BTC 2014-20 R13 loses to R6 in 27 of 27 parameter variants.
+4. Robustness mixed: R13 beats R6 in 24/27 variants on BTC21, 18/27 on ETH and SOL; SMA150 wrecks SOL; SMA200/20 ranks 1st on BTC21 (mild selection).
+5. "Pre-registered" cannot be verified (same commit as results; earlier rounds already hinted EMA200 helps) → call it "chosen with prior knowledge".
+6. No lookahead found; accounting otherwise sound.
+Conditions status: (1) restated here, L-022 fixed ✔ (2) mark-to-market DD now standard (RUNBOOK, L-023) ✔ (3) counterexamples on the Strategy Card ✔
+(4) data gap: live Kraken data covers the 77 days after the archive; live vs archive agree 100% on 423 overlapping days (prices, regime, entry signals) ✔;
+sizing 99% on both sides ✔ (5) PAPER pass criteria pre-stated in strategies/final/TURTLE-R13.md ✔ (6) semi-blind 2025 check → owner decision
+(7) no LIVE before ~20 forward trades or a fresh non-bear window ✔ (on the card).

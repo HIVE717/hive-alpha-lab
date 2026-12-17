@@ -48,3 +48,11 @@ Write results to alpha/cards/<CARD>-rounds.md, update STATUS.md (what was done, 
   leverage, deleting files, sharing outside) still need Ethan's confirmation in the Claude chat, never from Telegram alone.
 - YouTube links: the session cannot watch video; read the page title/description if reachable and ask for the transcript if the rules matter.
 - End of session: tick each handled item `[x]` with what was done, and mention it in the Telegram summary.
+
+## Market-type scoring standard (owner approved 2026-12-17) — required for every result from now on
+- Build on 2021-2024 (+ BTC 2014-2020 as extra history), but never judge on the 4-year total alone. Use tools/regime_score.py:
+  report BULL / SIDEWAYS (chop) / BEAR columns (strategy vs buy & hold on the same days), plus 2022 (bear year) and 2024 as headline years.
+- A strategy passes development only if it (a) limits losses in bear days, (b) does not bleed in sideways days, (c) still captures a fair share of bull days.
+- Drawdown: report MARK-TO-MARKET max drawdown (day by day), not closed-trade drawdown (which understated R13 BTC: 18% closed vs 32% day-by-day).
+- Shorts: develop on all bear stretches (BTC 2014-15, 2018, 2022; ETH/SOL 2022), bear regime required (L-014).
+- Charts: every bar label adds worst drop (mark-to-market); add a per-market-type chart next to the totals.

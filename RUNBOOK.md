@@ -27,3 +27,11 @@ Round line: Observed -> Learned -> Changed -> Net X% vs Y% (Δ Z pp) -> Keep, dr
 
 ## End of every session
 Write results to alpha/cards/<CARD>-rounds.md, update STATUS.md (what was done, next action), and send Ethan a short summary.
+
+## End-of-session additions (2026-12-16)
+1. Push records to GitHub: the repo is HIVE717/hive-alpha-lab (branch main). Attach it with add_repo (push), clone it,
+   copy the updated alpha/ files in (never secrets/), then commit and push. The repo mirrors this alpha/ folder.
+2. Telegram summary: `python3 alpha/tools/notify.py "<summary>"` from HIVE-Alpha-Data. Keep it short and casual:
+   what ran, key results (net % vs original, W/L, drawdown), keep/drop, then NEXT / HELP / HOLD.
+3. Network: api.kraken.com, futures.kraken.com, api.alternative.me, FRED, GDELT and api.telegram.org are now allowed.
+   FRED key: secrets/Fred_Key.txt.

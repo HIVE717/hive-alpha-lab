@@ -200,3 +200,110 @@ Vs R5: 1h(3h) net 0/4 better (ret/DD 2/4); 4h 2/4; 1d 2/4. BTC 2018 1h(3h) -55.5
 - Let winners run (no ROI cap),FT-03 R3,all,FTX-VOLSYS intake,already in source -> R1 12/12 positive,—,L-030
 - Daily > 4h for breakout rules,DSX-TURTLE R10,bar-count breakouts,FTX-VOLSYS R1 TF compare,did not transfer (1d too few trades; native 3h best),—,L-033
 - Hold exits while regime bull (new),FTX-VOLSYS R5,3h volatility entries 2021-24,—,net up 3-4/4 per TF; DD up 9/12 never lower; worse crash starts,BTC 4h +140% -> +184%,L-034
+
+---
+## Session 2026-12-17 midday (parallel analyst) — R7 (fast exit override) and R8 (maker-entry execution)
+Data: development only (BTC/ETH/SOL 2021-24, BTC 2014-20). 2025 and 2026 not touched. Engine tools/volsys_sim.py unchanged (R1 must still reproduce
+BTC 1h(3h) +257.4%, 68 trades); new code only in tools/volsys_r7.py. Files cards/volsys_r7_*.
+
+### Task 1 · market-type scoring of R1 and R5 (native)
+Already done in the standard way this morning (tables above: MtM DD via regime_score.py, bull/sideways/bear vs B&H, 2022 (BTC14: 2018), 2024; chart
+cards/volsys_market_type.png). Re-run below only as the reference rows of the R7/R8 tables — no new scoring method.
+
+### PRE-REGISTRATION (written 2026-12-17 midday, BEFORE any R7/R8 result)
+**R7 = R5 + fast exit override (one change vs R5).** R5 ignores the exit signal while the regime label (SMA200) is bull. R7: same, EXCEPT the exit signal
+is still taken when the signal bar's close is below the 50-day SMA of completed daily closes (SMA50 of the last completed day, same timing as the regime label:
+no lookahead). Outside bull, exits as R1. Entries unchanged. Timeframes: native 1h(3h) = primary; 4h reported (R5 passed there). 1d not run (2-7 trades).
+- Expectation: R7 sits between R1 and R5 — exits at crash starts (BTC 2018, ETH 2022 first legs) like R1, holds through bull shakeouts above SMA50 like R5.
+- **Pass rule (can fail; both parts required, on the native TF, 4 markets, 0.40%):**
+  (A) vs R5: MtM DD lower in ≥3/4 AND bear-year (2022; BTC14: 2018) return better in ≥3/4 — i.e. it must fix R5's weakness;
+  (B) vs R1: net % higher in ≥3/4 AND MtM ret/DD ≥ R1 in ≥3/4 — i.e. it must still beat the leader risk-adjusted.
+  Fail either → drop (or "risk dial" if only A passes). 4h reported with the same tests, decision on native only.
+
+**R8 = maker-style entries (one change vs R1; chosen over a min-hold rule because R5/R7 already test "hold longer", and because the 0.40% base case
+already ASSUMES maker fills at the next open — L-004/L-005 say that must be modelled before it is trusted).**
+- Entry order: limit at the signal bar's close, posted at that close, lives ONE bar. If the next bar opens at/below the limit, the order is marketable →
+  filled at the open as TAKER. Else filled at the limit as MAKER only if the bar's low trades THROUGH it (low < limit, strict). Else cancelled = missed.
+  While the entry signal stays on (the 3h value is forward-filled over 1h candles), a new limit is posted at the next bar's close (same rule as R1, which
+  enters on any signal bar while flat). Missed signal episodes (no fill before the signal turns off) counted and listed.
+- Exits unchanged (market at next open).
+- **Cost cases:** (i) 0.40% both sides and (ii) 0.80% both sides — same flat costs as R1, isolates the fill effect; (iii) **REALISTIC Kraken Tier 1:**
+  maker 0.40% on maker-filled entries, taker 0.80% on taker entries and on all exits; compared with R1 all-taker (= R1 at 0.80%) and with R1 at 0.40%
+  (the current optimistic assumption).
+- **Pass rule (can fail):** on native 1h(3h), R8 realistic (iii) beats R1 all-taker 0.80% on net AND ret/DD in ≥3/4 markets → keep as the execution
+  model for paper. Also reported, not a pass test: how much of the R1 0.40% figure survives realistic maker execution (L-005 predicts 1/5-1/3 lost).
+  If missed fills remove the best trades (L-005), R8 fails.
+
+### Results (run after the pre-registration above; `python3 tools/volsys_r7.py`, ~6 s)
+Engine check: R1 reproduces exactly (BTC 1h(3h) +257.4%, 68 trades, 30/38, fees $1,127, MtM DD 48.1%); R5 reproduces (+305.7%, 33 trades). Scoring = regime_score.py
+method with per-trade entry/exit fees (identical numbers for R1/R5). Files: cards/volsys_r7_table.csv (all rounds × 2 TFs × 4 markets × costs, market-type columns),
+volsys_r7_trades.csv, volsys_r7_missed.csv, charts volsys_r7_BTC21/ETH21/SOL21/BTC14.png (chart standard; worst drop in labels).
+
+## R7 · R5 + still exit below SMA50 (one change vs R5) — native 1h(3h), 0.40% (0.80% column)
+| Market | Trades | W/L | Avg d | Fees | Net 0.40% | Net 0.80% | MtM DD | Ret/DD | Bull (B&H) | Sideways (B&H) | Bear (B&H) | Bear yr | 2024 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BTC 21-24 | 48 | 23/25 | 21.4 | $876 | +338.6% | +199.2% | 53.7% | 6.31 | +116/+78 | +109/+221 | -2/-44 | -26.1 | +53.3 |
+| ETH 21-24 | 41 | 17/24 | 24.2 | $2,210 | +898.3% | +620.0% | 50.4% | 17.82 | +318/+477 | +44/+7 | +68/-27 | +24.3 | +26.9 |
+| SOL 21-24 | 33 | 12/21 | 22.1 | $1,732 | +1468.8% | +1106.0% | 57.1% | 25.72 | +338/+341 | +245/+218 | +4/-67 | -31.9 | +16.0 |
+| BTC 14-20 | 80 | 33/47 | 22.1 | $5,391 | +5282.4% | +2745.0% | 76.0% | 69.51 | +5191/+4634 | -6/+37 | +10/-39 | -65.7 | — |
+Reference rows (same table): R1 BTC +257.4/DD 48.1/5.35 · ETH +1088.7/46.3/23.51 · SOL +973.2/56.0/17.38 · BTC14 +836.4/59.0/14.18 (bear yr -26.1/+24.3/-31.9/-54.1);
+R5 BTC +305.7/57.5/5.32 · ETH +1027.4/57.3/17.93 · SOL +1535.5/56.6/27.13 · BTC14 +5955.9/81.1/73.44 (bear yr -26.1/+1.0/-31.9/-73.0).
+**Pre-registered test (native):**
+- (A) vs R5 — MtM DD lower 3/4 (BTC 53.7<57.5, ETH 50.4<57.3, BTC14 76.0<81.1; SOL 57.1>56.6) ✓ · bear year better **2/4** (ETH +24.3 vs +1.0, BTC 2018 -65.7 vs -73.0;
+  BTC21 and SOL tie at R1's value — R5 had no crash-start damage there to fix) ✗ → **A fails.**
+- (B) vs R1 — net higher 3/4 (BTC, SOL, BTC14; ETH 898 < 1089) ✓ · ret/DD ≥ R1 3/4 (6.31>5.35, 25.72>17.38, 69.51>14.18; ETH 17.82<23.51) ✓ → B passes.
+- **Verdict: FAIL by the pre-registered rule (part A).** Not promoted. Honest notes: (1) part A was designed badly — it asked for bear-year gains in 3/4 when R5's
+  crash-start weakness only existed in 2/4 markets; I am NOT re-scoring with a fixed rule after seeing results (L-039). (2) R7 is still worse than R1 on MtM DD
+  in 4/4 (53.7 vs 48.1; 50.4 vs 46.3; 57.1 vs 56.0; 76.0 vs 59.0) and BTC 2018 is still -65.7% vs R1 -54.1%: SMA50 is faster than SMA200 but still lags the
+  first leg of a crash. (3) BTC 2014-20 gain is again almost all bull days (+5,191% of bull vs B&H +4,634%) — the bull-flattered pattern.
+- 4h (reported, not decided): vs R5 DD lower 2/4, bear yr better 2/4 (ETH -27.2 vs -40.8; BTC 2018 -40.0 vs -66.1); vs R1 net 3/4 and ret/DD 3/4 (BTC +318.6% vs +140.4%).
+- Round line: Observed the SMA50 override restores R1's ETH 2022 (+24.3%) and cuts BTC 2018 from -73% to -66%, keeps most of R5's bull gain (BTC +339% vs R1 +257%),
+  but DD stays above R1 in 4/4 and the bear-year test passes only 2/4 → Learned a faster trend line fixes some crash starts, not the first leg; and my pass rule
+  counted markets where the weakness did not exist → Changed exit-below-SMA50 override → Net +338.6% vs R5 +305.7% (Δ +32.9 pp) / vs R1 +257.4% (Δ +81.2 pp)
+  (BTC 1h(3h)) → **Drop as pre-registered (fail A); leader stays R1.** If the lead wants it re-tested, it needs a NEW pre-registration (e.g. a weakness-only
+  bear test) and an independent reviewer — not a re-score of this run.
+
+## R8 · maker-style limit entries (one change vs R1) — native 1h(3h)
+| Market | Trades | Maker / taker fills | Missed episodes | Net 0.40% (R1) | Net 0.80% (R1) | **Realistic 0.40/0.80** | vs R1 all-taker 0.80% | Ret/DD real (R1 taker) | MtM DD real |
+|---|---|---|---|---|---|---|---|---|---|
+| BTC 21-24 | 67 | 28 / 39 | 1 | +258.5% (+257.4) | +110.2% (+107.9) | **+135.0%** | +107.9% ✓ | 2.50 (1.92) ✓ | 53.9% |
+| ETH 21-24 | 53 | 31 / 22 | 3 | +816.1% (+1088.7) | +500.5% (+673.0) | **+579.4%** | +673.0% ✗ | 10.65 (12.13) ✗ | 54.4% |
+| SOL 21-24 | 41 | 22 / 19 | 2 | +838.2% (+973.2) | +576.7% (+674.1) | **+638.6%** | +674.1% ✗ | 10.32 (11.29) ✗ | 61.9% |
+| BTC 14-20 | 110 | 27 / 83 | 1 | +961.5% (+836.4) | +341.8% (+289.8) | **+392.0%** | +289.8% ✓ | 6.13 (4.47) ✓ | 63.9% |
+- Pre-registered test: realistic R8 beats R1 all-taker on net AND ret/DD in **2/4** (BTC21, BTC14) → **FAIL.** 4h also 2/4 (BTC21 +43.9% vs +60.1% ✗; ETH, BTC14 ✓; SOL ✗).
+- Why (L-005 confirmed, again): about half the orders fill as taker anyway (the next 1h bar opens at/below the signal close), and the misses are the runaway
+  moves: ETH 2021-01-02 limit missed → re-entered a day later at 914 vs 763 (+124% trade became +87%) = most of ETH's -273 pp; SOL 2022-10-25 and 2023-04-11
+  re-entered +11% / +5% higher; ETH 2022-08-29 winner (+4.4%) skipped. Missed fills: 6 episodes native, 9 on 4h (cards/volsys_r7_missed.csv).
+- **Key number for the owner:** under realistic Tier 1 execution, R1 native keeps only about half of its 0.40% headline: BTC +135% (vs +257%), ETH +579% (vs +1,089%),
+  SOL +639% (vs +973%), BTC14 +392% (vs +836%). Still above B&H on BTC21 (+222%) and ETH (+352%) and SOL (+370%), but BTC21's edge over B&H shrinks to ~+13 pp
+  with a 54% drawdown (B&H 77%). The 0.40% base case should no longer be quoted alone for this card.
+- Round line: Observed limit entries save fees on ~half the fills but miss the fastest moves (ETH 2021 alone ≈ -270 pp) → Learned maker entries do not pay on a
+  momentum-expansion entry: the signal is the move, and the price does not come back → Changed limit entry at signal close → Net +135.0% realistic vs +107.9% R1 all-taker
+  (Δ +27.1 pp, BTC 1h(3h)); ETH +579.4% vs +673.0% (Δ -93.6 pp) → **Drop as execution model (2/4).** Test next: cut TRADE COUNT instead (fees scale with trades; R5/R7
+  already halve trades and are the cheapest path at 0.80%: R7 BTC +199% and R5 +212% vs R1 +108% at 0.80%).
+
+### Status after this session
+- Leader unchanged: **R1 native 1h(3h)** (best ret/DD, lowest DD). R5 stays candidate (4h). R7 failed its pre-registered rule (A); R8 failed (2/4).
+- New realism caveat: R1 headline numbers assume maker fees with guaranteed fills; realistic Tier 1 ≈ half the 0.40% net. Paper/validation should be costed at
+  maker 0.40% entry fills only when filled + 0.80% exits, or at 0.80% flat.
+- Multiple-testing count: +2 versions (R7, R8) × 2 TFs × 4 markets × 2-3 cost cases → card total 15 configurations.
+- Next (proposal): (1) re-pre-register a "fewer trades" test (e.g. 3h signal must persist 2 buckets before exit) scored at the realistic cost; (2) independent review
+  of R1 vs R5/R7 at realistic cost before any freeze; (3) pyramiding round still open.
+
+## Proposed records (for the lead — no ID numbers assigned)
+### Proposed lessons
+- FT-VOLSYS · R7 · SMA50 exit override on top of hold-in-bull: ETH 2022 restored (+1% → +24%), BTC 2018 -73% → -66%, net vs R1 up 3/4, but MtM DD above R1 in 4/4 and
+  the pre-registered bear test passed 2/4 · A 50-day line is faster than the 200-day label but still lags the first leg of a crash; hold-through rules keep R1-beating
+  bull gains only by accepting higher drawdown · exits / regime
+- FT-VOLSYS · R7 · Pass rule demanded bear-year gains in ≥3/4 markets, but the weakness being fixed existed in only 2/4 (others tied by construction) · When a round
+  targets a specific weakness, pre-register the test on the markets where that weakness exists (and say so before running); do not fix the rule after the result · process / test design
+- FT-VOLSYS · R8 · Maker limit entries at the signal close: ~half fill as taker anyway, misses are the runaway moves (ETH 2021 trade +124% → +87%, ETH total -273 pp at 0.40%);
+  realistic Tier 1 beat all-taker only 2/4 · On momentum/expansion entries, limit orders do not pay; cut fees by cutting trade count instead (confirms L-005) · execution / fees
+- FT-VOLSYS · R8 · Realistic Kraken Tier 1 (maker 0.40% only when filled, taker 0.80% otherwise and on exits) leaves ~half of the 0.40% headline (BTC +257% → +135%) ·
+  Quote every card at realistic cost next to 0.40%; the 0.40% base case assumes guaranteed maker fills on both sides · costs / reporting
+### Proposed scorecard rows (round, market, TF, net, vs, decision)
+- VOLSYS R7 R5+SMA50 exit BTC21 1h(3h) +338.6% (DD 53.7) vs R5 +305.7% / R1 +257.4% → fail pre-reg (A: bear yr 2/4) → drop; ETH +898.3%; SOL +1468.8%; BTC14 +5282.4%
+- VOLSYS R8 maker entries BTC21 1h(3h) realistic +135.0% vs R1 all-taker +107.9% (R1 0.40% +257.4%) → fail (2/4) → drop; ETH +579.4% vs +673.0%; SOL +638.6% vs +674.1%; BTC14 +392.0% vs +289.8%
+### Proposed ingredients.csv rows
+- SMA50 exit override on hold-in-bull,FTX-VOLSYS R7,3h volatility entries 2021-24,—,net vs R1 up 3/4 but DD up 4/4; bear test 2/4 (fail),BTC 1h(3h) +305.7% (R5) -> +338.6%,(new lesson)
+- Maker limit entry at signal close (1-bar life),baselines L-004/L-005,EMA/Donchian 1h/4h,FTX-VOLSYS R8,hurt on expansion entries (misses runaway moves) 2/4,ETH realistic +579% vs all-taker +673%,(new lesson)

@@ -56,3 +56,8 @@ Write results to alpha/cards/<CARD>-rounds.md, update STATUS.md (what was done, 
 - Drawdown: report MARK-TO-MARKET max drawdown (day by day), not closed-trade drawdown (which understated R13 BTC: 18% closed vs 32% day-by-day).
 - Shorts: develop on all bear stretches (BTC 2014-15, 2018, 2022; ETH/SOL 2022), bear regime required (L-014).
 - Charts: every bar label adds worst drop (mark-to-market); add a per-market-type chart next to the totals.
+
+## Cost reporting standard (lead, 2026-12-17, L-052)
+Next-open and stop fills are market orders (Kraken taker 0.80%). The old "0.40% base" assumed maker fills on both sides, which is optimistic.
+Headline every result at REALISTIC cost (taker 0.80% on market fills; 0.40% only for limit orders that actually fill, with missed fills counted),
+and show 0.40% next to it as the optimistic case. Low-frequency strategies (R13: BTC21 +250% at 0.80%) are hit far less than frequent ones (VolSys BTC +108%).

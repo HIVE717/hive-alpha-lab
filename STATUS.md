@@ -186,3 +186,27 @@ anything LIVE; any leverage or short selling with real money; deleting Ethan's f
   First legs not avoided; bear years still lose. Lesson L-039. Card: strategies/final/G50-GATED-CORE.md.
 - PAPER now runs 4 shadows daily (16:47 PT task renamed "HIVE Alpha PAPER: R13 + gated core/G50 + research short (daily)"): R13, G100, G50, research short.
   tools/shadow_gated.py replay = backtest ±0.4 pp. Day 1: all coins bear → everything in cash.
+
+## Update 2026-12-17 ~09:10 — Move Hunter by regime (parallel analyst)
+- research/move_hunter_regime.md, tools/move_hunter_regime.py (reproduced by lead), research/move_hunter_regime_*.csv.
+- CORRECTION of this morning's "first read": the bottom-of-range → dumps signal is NOT a short edge. Only 1 of 36 regime cells passes, chance alone gives
+  ≥1 pass 31% of the time, and the cell raises pump odds too (BTC 5-day return after it is positive).
+- Big picture: 30/30 biggest pumps and 26/30 biggest dumps had no surviving precursor; 20/30 biggest dumps began in bull/chop → bear-gated shorts cannot
+  catch most crashes. Crash protection = long-side risk control. Robust but known effect: bull momentum (20-day ≥ +20%) continues (= what R13 trades).
+- Ideas queued (pre-register before testing): LONG-1 bull momentum hold; SHORT-1 bear bottom-of-range (expected to fail); SHORT-2 no-short-into-capitulation
+  filter for the research short shadow. Lessons L-040..L-044.
+
+## Update 2026-12-17 ~09:20 — R13 follow-ups (parallel analyst): both FAIL; R13 tuning closed
+- research/r13_followups.md, tools/r13_followups.py, cards/r13_followups_*. Study A (ATR-rising on chop days only): 1/4 → fail; the earlier F6 +394%
+  came from blocking bull-day entries, not chop. Study B (stop 1.25/1.5/1.75/2.0×ATR): 1.5 is a spike next to a cliff (1.25 collapses ETH/SOL);
+  1.5/1.75 fail the sideways test. Lessons L-045..L-047.
+- **Lead decision (L-048): R13 tuning budget exhausted** (~11 variants on the same 4 markets; verdicts rest on 1-3 trades). No more R13 rounds on
+  development data; R13 is judged only by forward PAPER trades and fresh unseen data. Research time moves to new cards (VolatilitySystem, queue #4+).
+
+## Update 2026-12-17 ~09:30 — VolatilitySystem R7/R8 (parallel analyst): both FAIL; realistic-cost standard
+- R7 (hold-in-bull + SMA50 exit): beats R1 on net 3/4 but DD higher 4/4; pre-registered bear test 2/4 → fail. R8 (maker limit entries): 2/4 → fail.
+  Leader stays R1 native 1h(3h).
+- **Key finding (L-052): realistic Kraken costs halve VolSys's headline** (BTC +257% → +135%; still beats B&H on all 3 coins, BTC by ~13 pp).
+  New RUNBOOK cost standard: headline at realistic cost (taker 0.80% on market fills), 0.40% shown as optimistic. R13 is far less affected (BTC21 +250%).
+- Next for VolSys: pre-registered "fewer trades" round scored at realistic cost (R5 at 0.80% already BTC +212% vs R1 +108%), then independent review.
+- Lessons L-049..L-052. Next card in queue: #4 Bollinger squeeze (screen with recipe book first; note Move Hunter: squeeze is anti-predictive on daily).

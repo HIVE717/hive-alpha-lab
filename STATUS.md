@@ -233,3 +233,10 @@ anything LIVE; any leverage or short selling with real money; deleting Ethan's f
 - R1 at realistic cost: BTC21 -25.8%, ETH +48.3%, SOL -69.9%, BTC14 -90.8%; 4h -91..-98%. Sideways-day edge: only 2/4. R3 (50/50 with R13) 0/4; R4 (swing-low stop) 1/4.
   Mean reversion fails on crypto at 1d too (L-060); a sleeve must earn on its own before combining (L-061); close-based stops are wider than they look (L-062).
 - Sideways/chop remains the open weak spot of the book. Next: AwesomeMACD (#3 from the queue screen), then a dedicated chop study only with a fresh hypothesis.
+
+## Update 2026-12-17 ~11:00 — Card #6 AwesomeMACD: PARKED
+- R1 loses 10/12 market×timeframe cases at realistic cost (1h -73..-99%, fees up to 17x gross). R3 (no +10% cap) improves 12/12 but passes the
+  market-type rule only on SOL; positives hinge on single trades (SOL ex-best +289% < B&H). R4 gate 1/4. 60-80% of its days are inside R13 ∪ VolSys.
+- Process note (L-068): the analyst disclosed one threshold set at write-up → that test is advisory only. Lessons L-063..L-068.
+- Day tally (cards): Turtle R13 → PAPER; G100/G50 → PAPER; research short → PAPER; VolSys R1 → leader on ETH/SOL (needs review); Supertrend paused;
+  BB squeeze retired; RSI-MR retired; AwesomeMACD parked. Open weak spot: sideways markets.

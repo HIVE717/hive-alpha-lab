@@ -376,3 +376,61 @@ SOL -71.9 vs -36.7 ✗, BTC14 -60.2 = -60.2 ✓ → **FAIL on all three parts.**
   SOL +299.8% vs +674.1%; BTC14 +196.1% vs +289.8%
 ### Proposed ingredients.csv rows
 - Minimum hold before exit (2 days),FTX-VOLSYS R9,3h volatility entries with opposite-signal exit (no stop),—,hurt 3/4 (realistic net); bear yr worse 2/3; removes the natural stop,SOL 1h(3h) realistic +674% -> +300%,(new lesson)
+
+---
+## Independent review (2026-12-17): MORE ROUNDS (max one, pre-registered) — research/reviews/REVIEW-VOLSYS-R1-2026-12-17.md
+RESTATEMENT (lead): withdraw "strongest starting point; beats buy & hold on ETH/SOL". Accepted framing: **VolatilitySystem R1 is 2022 crash protection that
+trails buy & hold in bull years** (2022 BTC -36/-64, ETH +13/-68, SOL -36/-94; 2023-24 trails B&H on every coin). Without its single best trade: ETH +250% vs B&H
++352%, SOL +164% vs +370%; without the best 3, BTC21/SOL/BTC14 lose. Knife-edge: starting the 3h buckets at 01:00 or 02:00 UTC instead of 00:00 gives BTC21 +26% / -23%
+(R1 +108% at realistic cost); no parameter plateau in 29 variants. No lookahead (independent rebuild: 0 mismatches). Realistic-cost MTM DD 55.5-64.9%; no stop
+(worst trade -25%, worst in-trade drop -43%). Source added 2023-01-08 (after 2021-22 data existed).
+Allowed next round R10 (reviewer's pre-registration, adopted as is): three 1/3-size copies on 00/01/02 UTC bucket starts, realistic cost. Pass = beats R1 on net
+AND hourly ret/DD in ≥3 of 4 markets AND stays positive ex-best-trade in ≥3 of 4. Fail → park VolSys as a bear-protection ingredient, move on.
+If pass: freeze, run 2025 once (semi-blind), and build a 1h live feed + engine before any PAPER.
+
+---
+## R10 (2026-12-17) — phase ensemble: three 1/3-size copies of R1 on 00:00 / 01:00 / 02:00 UTC 3h bucket starts (reviewer's pre-registration, adopted as is)
+### PRE-REGISTRATION (written BEFORE any R10 result; copied from the review section above / lead's task)
+- **Version:** R1 rule unchanged (2×ATR14 Wilder on 3h bars, close_change > atr.shift(1) enter, −close_change > atr.shift(1) exit, long-only, no stop, no ROI,
+  fills at next 1h open, 99% of the copy's own equity). Only change: three copies whose 3h buckets start at 00:00, 01:00 and 02:00 UTC
+  (copy 0 = R1 exactly). Bucket value visible on the 1h candle that closes at the bucket end (same timing as R1 / technical 1.5).
+- **Portfolio:** $1,000 start, each copy gets $333.33 and compounds on its own; **no rebalancing between copies**. Portfolio equity = sum of the three.
+- **Cost:** realistic **0.80% per side** on every fill = headline; 0.40% shown too (not used for the verdict).
+- **Markets:** BTC/ETH 2021-01-01→2025-01-01, SOL 2021-06-17→2025-01-01 (data start, as R1), BTC 2014-01-01→2021-01-01. Never 2025/2026.
+- **Hourly MTM:** each copy marked every 1h close (cash + qty×close, before exit fee); DD on the summed curve. R1 measured the same way.
+- **Ex-best-trade (pre-stated definition):** the "largest-contributing trade" = the one trade (across all three copies) whose removal lowers the portfolio's final
+  net the most; removal = that copy compounds as if the trade had a 0% result (no fees either). Reported for R1 the same way (its best trade).
+- **PASS rule (all three, realistic cost):** (1) portfolio net > R1 net in ≥3 of 4 markets AND (2) portfolio hourly MTM ret/DD > R1 hourly ret/DD in ≥3 of 4
+  markets AND (3) portfolio net ex-best-trade > 0 in ≥3 of 4 markets. Fail any → FAIL → park VolSys as a bear-protection ingredient, move on.
+  (Reviewer's original also had "2022 no worse than R1 by >5 pp"; the lead adopted the rule above — 2022 is reported, not tested.)
+- If pass: freeze, run 2025 once (semi-blind), build 1h live feed + engine before any PAPER. Run ONCE. No other variants.
+
+### Results (run ONCE after the pre-registration above; `python3 tools/volsys_r10.py`, ~1.4 s). Files: cards/volsys_r10_table.csv, cards/volsys_r10_trades.csv (realistic, per copy)
+Engine checks (asserted in the script): copy 00:00 signals identical to volsys_sim.signals in all 4 markets; R1 trades and net reproduce volsys_sim.run at both costs
+(BTC21 68 trades, +107.9% realistic). R1 hourly MTM DD here 55.7-65.1% (reviewer's hourly figures).
+| Market | Trades per copy 00/01/02 | **Net real R10** (R1) | Net 0.40% R10 (R1) | 1h MTM DD real R10 (R1) | **Ret/DD R10** (R1) | **Ex-best R10** (R1) | Removed trade | Bull / Side / Bear R10 (R1; B&H) | Bear yr R10 (R1; B&H) | 2023 R10 (B&H) | 2024 R10 (R1; B&H) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| BTC 21-24 | 68/82/68 | **+37.1%** (+107.9) | +144.2 (+257.4) | 58.8% (56.5) | **0.63** (1.91) | **+14.8** (+41.2) | 00:00 2021-01-29 +47.7% | +4/+87/-30 (+19/+114/-18; +78/+221/-44) | 2022 -44.3 (-35.6; -64.2) | +52.4 (+155.6) | +3.5 (+35.8; +121.0) |
+| ETH 21-24 | 54/60/59 | **+429.8%** (+673.0) | +732.5 (+1088.7) | 53.3% (55.7) | **8.06** (12.08) | **+288.7** (+249.6) | 00:00 2021-01-02 +122.3% | +224/+15/+42 (+289/+35/+47; +477/+7/-27) | 2022 -3.0 (+12.6; -67.5) | +0.1 (+91.0) | -2.2 (+20.6; +46.1) |
+| SOL 21-24 | 41/36/42 | **+1,133.8%** (+674.1) | +1604.9 (+973.2) | 63.1% (61.7) | **17.97** (10.93) | **+574.1** (+163.5) | 02:00 2021-07-21 +349.1% | +231/+304/-8 (+123/+275/-8; +341/+227/-67) | 2022 -41.1 (-36.3; -94.1) | +342.2 (+922.6) | +17.2 (+0.8; +85.5) |
+| BTC 14-20 | 110/108/114 | **+398.6%** (+289.8) | +1094.1 (+836.4) | 66.3% (65.1) | **6.01** (4.45) | **+254.4** (+105.0) | 01:00 2017-04-26 +106.1% | +962/-31/-32 (+763/-44/-20; +4634/+37/-39) | 2018 -51.2 (-59.6; -73.6) | — | — |
+Buy & hold: BTC21 +222.4% · ETH +352.1% · SOL +369.7% · BTC14 +3,828.5%. Bull/Side/Bear = compounded return on days of that regime (daily close of the 1h MTM curve).
+**Pre-registered test (realistic 0.80%):** (1) net > R1 **2/4** (SOL, BTC14) ✗ · (2) hourly ret/DD > R1 **2/4** (SOL, BTC14) ✗ · (3) ex-best > 0 **4/4** ✓ → **FAIL.**
+Same split at 0.40% (2/4, 2/4). 2022 (reported, not tested): worse than R1 on all three 2021-24 coins (-8.7 / -15.6 / -4.8 pp) — would also fail the reviewer's 5 pp rule on ETH and BTC.
+- Reading: the ensemble averages the clock lottery, as intended — it lands between the phases: BTC21 and ETH are pulled DOWN by their weak 01:00 copy, SOL and BTC14 pulled UP
+  by their strong 02:00/01:00 copy. R1 (00:00) was the lucky phase on BTC21/ETH and an unlucky one on SOL/BTC14; the "true" (phase-averaged) VolSys is
+  +37% on BTC21 (vs B&H +222%) and +430% on ETH (above B&H +352% only because of 2021; 2022-24 ETH is roughly flat at -5%). 2024 trails B&H on every coin.
+  Ex-best positive 4/4 is the one robust gain: the ensemble no longer rests on one trade in ETH/SOL (but each copy's best trade is still large).
+- Round line: Observed R1's result depends on which UTC hour the 3h buckets start (BTC21 +108/+26/-23%) → Learned averaging the three phases removes that luck, but the
+  average sits well below R1 on BTC21 and ETH; R1's headline was partly a lucky phase → Changed three 1/3-size copies on 00/01/02 UTC buckets → Net realistic
+  +37.1% vs R1 +107.9% (Δ -70.8 pp, BTC 1h(3h)); ETH +429.8% vs +673.0%; SOL +1,133.8% vs +674.1%; BTC14 +398.6% vs +289.8% → **FAIL (2/4, 2/4, 4/4)**
+  → per pre-registration: **park VolSys as a bear-protection ingredient** (2022 loss about half of B&H; trails B&H in 2023-24), no more dev tuning, move to the next card.
+- Multiple-testing count: +1 version (R10) × 4 markets × 2 costs (+3 phases inside) → card total 17 versions-configs; no 2025/2026 data touched.
+
+### Proposed lessons (for the lead — no IDs)
+- FT-VOLSYS · R10 · Phase ensemble (00/01/02 UTC 3h buckets, 1/3 each) vs R1: net 2/4 better (SOL +1,134 vs +674, BTC14 +399 vs +290), 2/4 worse (BTC21 +37 vs +108,
+  ETH +430 vs +673); ex-best-trade positive 4/4 · Report the phase-averaged result as the strategy's honest number for any resampled-signal card; a single-phase
+  headline that beats the average is luck, not edge (extends L-069) · process / robustness
+- FT-VOLSYS · R10 · Averaging phases fixed one-trade dependence (ex-best +15/+289/+574/+254) but not the core gap: 2024 trails B&H on all coins (+3.5/-2.2/+17 vs +121/+46/+86),
+  2022 slightly worse than R1 · A fast volatility-breakout long with opposite-signal exit is a bear-year shield, not a bull-year return engine; use it as a
+  portfolio component, not a standalone alpha · strategy design / regimes

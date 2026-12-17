@@ -23,3 +23,4 @@ Initial stop 1.75xATR (Turtle 20d breakout),—,—,DSX-TURTLE R13 follow-up B,h
 SMA50 exit override on hold-in-bull,FT-VOLSYS R7,3h volatility entries 2021-24,—,net vs R1 up 3/4 but DD up 4/4; bear test 2/4 (fail),BTC 1h(3h) +305.7% (R5) -> +338.6%,L-049
 Maker limit entry at signal close (1-bar life),baselines L-004/L-005,EMA/Donchian 1h/4h,FT-VOLSYS R8,hurt on expansion entries (misses runaway moves) 2/4,ETH realistic +579% vs all-taker +673%,L-051
 Volatility squeeze (BB bandwidth < 25th pct of 60d) as breakout precondition,—,—,DSX-BB-SQUEEZE R1,net <0 in 3 of 4 at 0.80%; 76% of days shared with R13,BTC21 -7.6% vs B&H +215%,L-058
+VolatilitySystem 3h expansion (averaged over bucket starts) as a bear-year sleeve,FT-VOLSYS R10,2021-24 BTC/ETH/SOL; 2018 BTC,—,parked ingredient: crash protection (2018 -51% vs -74%; ETH 2021-24 bear days +42% vs -27%) but trails B&H in bull years,BTC21 +37% vs B&H +222%,L-071

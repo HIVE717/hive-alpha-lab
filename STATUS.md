@@ -240,3 +240,23 @@ anything LIVE; any leverage or short selling with real money; deleting Ethan's f
 - Process note (L-068): the analyst disclosed one threshold set at write-up → that test is advisory only. Lessons L-063..L-068.
 - Day tally (cards): Turtle R13 → PAPER; G100/G50 → PAPER; research short → PAPER; VolSys R1 → leader on ETH/SOL (needs review); Supertrend paused;
   BB squeeze retired; RSI-MR retired; AwesomeMACD parked. Open weak spot: sideways markets.
+
+## Update 2026-12-17 ~11:20 — VolSys independent review: MORE ROUNDS (max one)
+- Third review today, third overclaim caught: VolSys R1 is 2022 crash protection that trails B&H in bull years, not a B&H-beater (one trade carries ETH/SOL;
+  3h bucket start changes BTC from +108% to -23%). Lessons L-069, L-070. One pre-registered round R10 (00/01/02 UTC thirds) allowed; analyst launched.
+
+## Update 2026-12-17 ~11:45 — VolSys R10 FAIL → card PARKED as a bear-protection ingredient
+- R10 (three 1/3 copies at 00/01/02 UTC, reviewer's pre-registration): net better 2/4, ret/DD 2/4 → FAIL. BTC21 +37% realistic (R1 +108%, B&H +222%).
+  VolSys parked; listed in ingredients.csv as a bear-year sleeve. Lesson L-071.
+- Day summary (cards): Turtle R13, G100, G50, research short in PAPER; VolSys parked (ingredient); Supertrend paused; BB squeeze, RSI-MR retired;
+  AwesomeMACD parked. Three reviews, three lead overclaims caught and corrected (L-025, L-039, L-069/L-070).
+- Next (afternoon): BREADTH test — run frozen R13, G100, G50 on new coins never used in development (top liquid Kraken USD pairs from raw/, 2021-24),
+  a genuinely fresh test with many more trades (addresses small-sample problem, L-047/L-048).
+
+## Update 2026-12-17 ~12:30 — BREADTH TEST: R13 does not generalise; the bear gate does
+- research/breadth_test.md, tools/breadth_test.py, cards/breadth_* ; 10 new coins (XRP, ADA, DOGE, LINK, LTC, ATOM, XMR, BCH, ALGO, XLM) chosen by a
+  pre-registered liquidity rule; daily files extracted to kraken_ohlcvt/. Realistic cost, lite stops.
+- R13 on unseen coins: 170 trades, win rate 31% (dev 50%), stop-outs 57% (26%), median net +3.5% vs B&H +50%, beats B&H on net 2/10. G50 beats B&H on
+  ret/DD 5/10 (fail). Only the skip-bear gate replicated (2022: smaller loss than B&H 10/10, median -18% vs -71%; R13 > ungated R6 on 8/10).
+- Consequences: R13 card updated (front page); PAPER stays BTC/ETH/SOL only; no alt deployment. The book's proven asset is a RISK ingredient
+  (the bear gate), not yet a return edge. Lessons L-072..L-075. Every future card gets a breadth test before any freeze.

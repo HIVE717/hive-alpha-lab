@@ -2,6 +2,8 @@
 Status: frozen · independent review APPROVE WITH CONDITIONS (PAPER only) · PAPER/shadow started 2026-12-17 · LIVE: not eligible.
 
 ## Read this first (known weaknesses, from the independent review)
+- **Breadth test 2026-12-17 (L-072): on 10 unseen coins R13 did NOT hold up** (median +3.5% vs B&H +50%; beats B&H on net 2/10; win rate 31%, stop-outs 57%).
+  Only the bear gate generalised (2022 better than B&H 10/10). R13's edge is limited to BTC/ETH/SOL and may partly reflect that these were the winners. PAPER: BTC/ETH/SOL only.
 - **All of its development advantage comes from one bear year (2022).** Without 2022 it trails the ungated version (R6) on BTC, ETH and SOL 2021-24.
 - **BTC 2014-2020 counterexample:** the regime gate loses to R6 (+2,426% vs +3,299%) and in 27 of 27 parameter variants. Cost: late re-entry into new bull runs.
 - **The 2026 holdout was a known-bear window:** it shows the gate keeps it in cash in a bear market, not that it makes money. 8 trades.

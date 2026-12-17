@@ -75,3 +75,11 @@ FT-VOLSYS,R3 skip-bear,dev,BTC/USD,1h(3h),2021-2024,,,,238.0,,0.40%,drop (risk d
 FT-VOLSYS,R4 2xATR stop,dev,BTC/USD,1d,2021-2024,,,,6.8,,0.40%,drop (R1 1d +210.8%)
 FT-VOLSYS,R5 hold-in-bull,dev,BTC/USD,1h(3h),2021-2024,,,,305.7,,0.40%,candidate; DD up 9/12
 FT-VOLSYS,R6 R5+skip-bear,dev,BTC/USD,1h(3h),2021-2024,,,,283.7,,0.40%,drop
+DSX-RSI-MEAN-REVERSION,R1,dev,BTC/USD,1d,2021-2024,26,14,12,-25.8,49.0,0.80% realistic,original rules; MTM DD; retired
+DSX-RSI-MEAN-REVERSION,R1,dev,ETH/USD,1d,2021-2024,16,12,4,48.3,20.4,0.80% realistic,original rules; MTM DD; retired
+DSX-RSI-MEAN-REVERSION,R1,dev,SOL/USD,1d,2021-06..2024,20,9,11,-69.9,77.3,0.80% realistic,original rules; MTM DD; retired
+DSX-RSI-MEAN-REVERSION,R1,dev,BTC/USD,1d,2014-2020,34,17,17,-90.8,91.6,0.80% realistic,original rules; MTM DD; retired
+DSX-BB-SQUEEZE,R1,dev,BTC/USD,1d,2021-2024,9,4,5,-7.6,26,0.80% realistic,retired after R2 (76% overlap with R13)
+DSX-BB-SQUEEZE,R1,dev,ETH/USD,1d,2021-2024,7,3,4,-24.8,32,0.80% realistic,retired
+DSX-BB-SQUEEZE,R1,dev,SOL/USD,1d,2021-2024,3,0,3,-29.5,34,0.80% realistic,retired
+DSX-BB-SQUEEZE,R1,dev,BTC/USD,1d,2014-2020,11,4,7,1.5,24,0.80% realistic,retired

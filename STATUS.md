@@ -210,3 +210,26 @@ anything LIVE; any leverage or short selling with real money; deleting Ethan's f
   New RUNBOOK cost standard: headline at realistic cost (taker 0.80% on market fills), 0.40% shown as optimistic. R13 is far less affected (BTC21 +250%).
 - Next for VolSys: pre-registered "fewer trades" round scored at realistic cost (R5 at 0.80% already BTC +212% vs R1 +108%), then independent review.
 - Lessons L-049..L-052. Next card in queue: #4 Bollinger squeeze (screen with recipe book first; note Move Hunter: squeeze is anti-predictive on daily).
+
+## Update 2026-12-17 ~09:50 — VolSys R9 (fewer trades via 2-day min hold): FAIL; correction on realistic cost
+- R9 failed all 3 parts (net 1/4, ret/DD 1/4, bear years worse: SOL 2022 -71.9% vs -36.7%). The early exit is VolSys's only stop (L-053). Dropped.
+- CORRECTION: at all-taker realistic cost (0.80% every fill) VolSys R1 BTC 2021-24 is +107.9% — BELOW buy & hold (+222.4%). It still beats B&H on ETH
+  (+673% vs +352%) and SOL (+674% vs +370%). The midday "+135%, beats B&H on all 3 coins" used a mixed maker/taker case. Realistic bear years:
+  BTC 2022 -36.2%, SOL 2022 -36.7%, BTC 2018 -60.2%.
+- VolSys next (only if worth it): fewer trades via ENTRY filter or smaller position size, pre-registered at realistic cost; otherwise move to the next card from the queue screen.
+
+## Update 2026-12-17 ~10:10 — Queue screen (recipe book as intake filter); next cards
+- research/queue_screen.md/.csv: 23 cards screened on paper (pinned sources). Top 3: #1 DSX-BOLLINGER-SQUEEZE (1d, 3-8 trades/yr, drop 2R target),
+  #2 DSX-RSI-MEAN-REVERSION (1d; the only card aimed at the chop weak spot; test as 50/50 with R13), #3 FTX-AWESOMEMACD (1h, remove +10% TP).
+  Red flags: profit caps in 15/18 Freqtrade cards; logic bugs (UniversalMACD, mabStra, TrendFollowing exits); TrendRider tuned on 2026 data. Lessons L-054..L-056.
+- Started (parallel analysts): Bollinger squeeze card and RSI mean-reversion card, development only, realistic-cost headline.
+
+## Update 2026-12-17 ~10:30 — Card #4 Bollinger squeeze: RETIRED after R2 (lead sign-off on frozen rule given)
+- R1 at realistic cost: BTC21 -7.6%, ETH -24.8%, SOL -29.5%, BTC14 +1.5% (B&H +157..+3,728%); bull days negative in 3/4. R2: 76% of in-market days shared
+  with R13 → pre-registered stop rule fired (duplicate). The Move Hunter prior predicted the failure (L-058): first case of our own research screening a card.
+  Lessons L-057..L-059. Lead accepts the frozen rule choice (documented in the card).
+
+## Update 2026-12-17 ~10:45 — Card #5 RSI mean reversion: RETIRED
+- R1 at realistic cost: BTC21 -25.8%, ETH +48.3%, SOL -69.9%, BTC14 -90.8%; 4h -91..-98%. Sideways-day edge: only 2/4. R3 (50/50 with R13) 0/4; R4 (swing-low stop) 1/4.
+  Mean reversion fails on crypto at 1d too (L-060); a sleeve must earn on its own before combining (L-061); close-based stops are wider than they look (L-062).
+- Sideways/chop remains the open weak spot of the book. Next: AwesomeMACD (#3 from the queue screen), then a dedicated chop study only with a fresh hypothesis.

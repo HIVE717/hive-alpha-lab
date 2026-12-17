@@ -307,3 +307,72 @@ R5 BTC +305.7/57.5/5.32 · ETH +1027.4/57.3/17.93 · SOL +1535.5/56.6/27.13 · B
 ### Proposed ingredients.csv rows
 - SMA50 exit override on hold-in-bull,FTX-VOLSYS R7,3h volatility entries 2021-24,—,net vs R1 up 3/4 but DD up 4/4; bear test 2/4 (fail),BTC 1h(3h) +305.7% (R5) -> +338.6%,(new lesson)
 - Maker limit entry at signal close (1-bar life),baselines L-004/L-005,EMA/Donchian 1h/4h,FTX-VOLSYS R8,hurt on expansion entries (misses runaway moves) 2/4,ETH realistic +579% vs all-taker +673%,(new lesson)
+
+---
+## Session 2026-12-17 afternoon (parallel analyst) — R9 "fewer trades" (minimum hold before an exit is honoured)
+Data: development only (BTC/ETH/SOL 2021-24, BTC 2014-20). 2025 and 2026 not touched. volsys_sim.py / volsys_r7.py unchanged; new code only tools/volsys_r9.py;
+files cards/volsys_r9_*. Cost standard (RUNBOOK, L-052): headline = REALISTIC = 0.80% per side on every fill (all fills are next-open market orders); 0.40% shown as optimistic.
+
+### PRE-REGISTRATION (written 2026-12-17 16:12 UTC, BEFORE any R9 result)
+**Mechanism chosen: (a) minimum hold.** R9 = R1 with ONE change: an exit signal is IGNORED (not remembered) while the open trade has been held fewer than
+**N = 48 one-hour bars (2 days = 16 three-hour buckets)** since the entry fill; the first exit signal at/after bar 48 exits at the next open as in R1. Entries, signal timing,
+sizing, no stop, no ROI: unchanged. Decision TF = native 1h(3h). 4h reported only (same N in time: 12 bars), not decided.
+- **Why (a), not (b) or (c):** (c) is already measured — R1 4h at 0.80% is worse than native on BTC (+60% vs +108%) and ETH (+195% vs +673%), so it is not a new test.
+  (b) taken literally (2 consecutive 3h exit signals) needs two back-to-back >2×ATR down buckets; that is rare by construction, so it would mostly mean "never exit"
+  = an untested hold-forever variant with no crash exit. (a) targets exactly the fee drain: fast round trips. It is exit-side only (L-030/L-031 concern entries).
+- **Disclosure (in-sample peek, before choosing N):** I looked at R1 native trade durations already in cards/volsys_rounds_trades.csv: trades shorter than 2 days are
+  30 of 273 (BTC21 12, BTC14 11, ETH 5, SOL 2) and are net losers as a group (mean -2.6% to -4.5%). N = 2 days was chosen from that; this biases R9 toward passing,
+  so it is ONE N only (no sweep) and any pass needs an independent review. Risk that can make it fail: an ignored early exit may be followed by a much worse later
+  exit (no stop), and suppressed exits re-time all later entries.
+- **Expectation:** trades down ~10-20% on BTC21/BTC14, little change on ETH/SOL; fees down; bear years roughly unchanged.
+- **Pass rule (can fail; all three required; native 1h(3h), realistic 0.80% cost):**
+  (1) net % > R1 in ≥3/4 markets; (2) MTM ret/DD > R1 in ≥3/4 markets;
+  (3) bear-year return (2022; BTC14: 2018) no worse than R1 by more than 1.0 pp in every market where R1's bear year was negative (BTC21, SOL21, BTC14 — this
+  targets only markets where the risk exists, per L-050; ETH 2022 is positive for R1 and is reported, not tested).
+  Fail any → drop. Deciding trades reported (L-047). Pass → independent review before any freeze (not a freeze candidate by itself).
+
+### Results (run after the pre-registration above; `python3 tools/volsys_r9.py`, ~3 s)
+Engine check: R1 reproduces exactly (BTC 1h(3h) 68 trades, +257.4% at 0.40%, +107.9% at 0.80%). Files: cards/volsys_r9_table.csv (R1 + R9 × 2 TFs × 4 markets × 2 costs,
+market-type columns), volsys_r9_trades.csv, volsys_r9_deciding.csv (R9 native realistic trades that held through ≥1 ignored exit). No chart made (round failed).
+Note: R1 at REALISTIC cost has bear years BTC21 2022 -36.2%, SOL 2022 -36.7%, BTC14 2018 -60.2% (the -26.1/-31.9/-54.1 above were at 0.40%).
+
+## R9 · R1 + 2-day minimum hold before an exit is honoured (one change vs R1) — native 1h(3h); REALISTIC 0.80% headline (0.40% optimistic)
+| Market | Trades (R1) | W/L | Avg d | Fees real | **Net real** (R1) | Net 0.40% (R1) | MtM DD real (R1) | Ret/DD real (R1) | Bull (B&H) | Sideways (B&H) | Bear (B&H) | Bear yr (R1) | 2024 | Exits ignored |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BTC 21-24 | 61 (68) | 29/32 | 14.2 | $1,694 ($1,674) | **+129.9%** (+107.9) | +273.9% (+257.4) | 62.6% (56.2) | 2.08 (1.92) | +52/+78 | +118/+221 | -30/-44 | 2022 -45.3 (-36.2) | +39.6 | 31 |
+| ETH 21-24 | 52 (54) | 19/33 | 15.1 | $3,731 ($5,678) | **+417.7%** (+673.0) | +683.5% (+1088.7) | 57.1% (55.5) | 7.32 (12.13) | +299/+477 | +50/+7 | -14/-27 | 2022 -34.0 (+12.2) | +13.5 | 9 |
+| SOL 21-24 | 40 (41) | 19/21 | 17.2 | $1,712 ($3,117) | **+299.8%** (+674.1) | +449.9% (+973.2) | 82.1% (59.7) | 3.65 (11.29) | +123/+341 | +277/+218 | -53/-67 | 2022 -71.9 (-36.7) | +0.3 | 7 |
+| BTC 14-20 | 102 (110) | 48/54 | 13.4 | $2,119 ($2,699) | **+196.1%** (+289.8) | +567.5% (+836.4) | 66.6% (64.9) | 2.94 (4.47) | +723/+4634 | -47/+37 | -34/-39 | 2018 -60.2 (-60.2) | — | 49 |
+Buy & hold: BTC21 +222.4% · ETH +352.1% · SOL +369.7% · BTC14 +3,828.5%. Lower fees on ETH/SOL/BTC14 are mostly smaller equity, not savings (trades fell only 2-10%).
+**Pre-registered test (native, realistic):** (1) net > R1 **1/4** (BTC21 only) ✗ · (2) ret/DD > R1 **1/4** ✗ · (3) bear year no worse than R1 −1 pp: BTC21 -45.3 vs -36.2 ✗,
+SOL -71.9 vs -36.7 ✗, BTC14 -60.2 = -60.2 ✓ → **FAIL on all three parts.** Same at 0.40% (net 1/4). 4h (reported only): net 2/4 (ETH, BTC14), BTC21 +31.6% vs +60.1%.
+- **Deciding trades (L-047):** ONE event decides it — the 2022-05-04 entry just before the LUNA crash, on all three 2021-24 coins. R1 took the exit signal the next day
+  (BTC -3.6%, ETH -5.4%, SOL -6.0%); R9 ignored it (inside 2 days) and the next exit signal came weeks later: BTC -23.8% (to 06-01), ETH -38.8% (to 05-26),
+  SOL **-58.3%** (to 06-07, MAE -64%). Second: 2022-06-06 entry before the June capitulation (BTC -12.9% vs -6.5%; ETH -16.7% vs -8.4%). BTC14: 2014-09-16
+  (-34.9% vs -25.5%) and 2017-01-05 (-26.6% vs -16.7%). BTC21 passes net only because of 2021-01-02 (+71.4% vs R1 -3.5%) and 2022-12-13 (+24.2% vs +0.3%).
+  Held-through trades sum: BTC21 +47%, ETH -72%, SOL -46%, BTC14 -63% (net % per trade, 11/5/2/15 trades).
+- Why my disclosed in-sample peek did not rescue it: R1's <2-day trades are small losers ONLY BECAUSE the fast exit cut them; removing the exit turns some of them into
+  the biggest losers of the card. The fast exit is the strategy's only stop (R2: "opposite signal acts as a natural stop").
+- Round line: Observed trades fell only 2-10% (61 vs 68 on BTC) while three ignored first-day exits became -24/-39/-58% losses in May 2022 → Learned on a no-stop
+  system the early opposite signal IS the stop; a minimum hold removes the stop exactly when the entry was wrong (crash starts), and saves little in fees →
+  Changed 2-day minimum hold before exits → Net realistic +129.9% vs R1 +107.9% (Δ +22.0 pp, BTC 1h(3h)); ETH +417.7% vs +673.0% (Δ -255 pp); SOL +299.8% vs +674.1% (Δ -374 pp)
+  → **Drop (fails 3/3 parts).** No independent review needed (not a candidate). Leader unchanged: R1 native.
+
+### Status after this session
+- Leader unchanged: **R1 native 1h(3h)**; at REALISTIC cost: BTC21 +107.9% (B&H +222.4%, so BELOW B&H), ETH +673.0%, SOL +674.1%, BTC14 +289.8%. R5 stays candidate (4h).
+- "Fewer trades" via the exit timing does not work on this card: R5/R7 cut trades by holding in bull (higher DD), R9 by a min hold (loses the stop). Remaining
+  fee levers that keep the fast exit: fewer ENTRIES (e.g. a higher ATR multiple for entry only), or position size. Not run; needs its own pre-registration.
+- Multiple-testing count: +1 version (R9) × 2 TFs × 4 markets × 2 costs → card total 16 configurations.
+
+## Proposed records (for the lead — no ID numbers assigned)
+### Proposed lessons
+- FT-VOLSYS · R9 · 2-day minimum hold before honouring an exit: trades -2 to -10% only; the 2022-05-04 (pre-LUNA) first-day exits were ignored and became BTC -24%, ETH -39%,
+  SOL -58% (R1 -4/-5/-6%); realistic net beat R1 1/4, bear year worse 2/3 · On a no-stop reversal-exit system the earliest opposite signal is the stop; do not delay
+  or filter it to save fees — cut fees on the entry side or by size instead · exits / fees / stops
+- FT-VOLSYS · R9 · The <2-day R1 trades looked like a cheap fee drain (30/273, small losers) but were small only because the fast exit cut them · A trade group's
+  outcome under the current exit says nothing about its outcome without that exit; in-sample "these trades lose" peeks are not evidence for removing the exit · process / test design
+### Proposed scorecard rows (round, market, TF, net realistic 0.80% [0.40%], vs, decision)
+- VOLSYS R9 min-hold 2d BTC21 1h(3h) +129.9% [+273.9%] vs R1 +107.9% [+257.4%] → fail pre-reg (net 1/4, ret/DD 1/4, bear yr 1/3) → drop; ETH +417.7% vs +673.0%;
+  SOL +299.8% vs +674.1%; BTC14 +196.1% vs +289.8%
+### Proposed ingredients.csv rows
+- Minimum hold before exit (2 days),FTX-VOLSYS R9,3h volatility entries with opposite-signal exit (no stop),—,hurt 3/4 (realistic net); bear yr worse 2/3; removes the natural stop,SOL 1h(3h) realistic +674% -> +300%,(new lesson)

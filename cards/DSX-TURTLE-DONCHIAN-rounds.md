@@ -191,3 +191,65 @@ Development ret/DD vs R1: BTC21 5.95 vs 3.81, ETH 14.35 vs 7.33, SOL 3.72 vs -0.
 - Status: **Turtle R5 → Retired as a standalone strategy; kept as an ingredient.** Reusable ingredients: (1) 2xATR initial stop (cut drawdown
   in 7 of 7 market-periods tested), (2) 1d > 4h for breakout rules, (3) realistic-stop accounting. Candidate future combination: Turtle entries only
   when a regime/trend-strength ingredient says "trending" — to be tested on a later card, judged on fresh data.
+
+---
+## Session 2026-12-17 overnight (scheduled, Claude lead) — macro regime rounds R12, R13, R14
+Why: Ethan — shorts depend on the macro market (R9 short lost overall but paid in 2022). New ingredient: regime map
+(alpha/research/regime_map.md; rule pre-registered before results: bull = close > SMA200 & SMA200 up vs 20 days ago, bear = mirror, else chop).
+Gate uses the label of the SIGNAL day's close (no lookahead). SOL 2021 has no label yet (warm-up) → treated as chop (pre-stated).
+Engine: alpha/tools/regime_sim.py (= turtle_sim mechanics + gate + long/short combined; ungated runs reproduce turtle_sim exactly on all 4 markets).
+Development data only (BTC 2014-20, BTC/ETH/SOL 2021-24). 2025 and 2026 not touched. Tables: turtle_R12_R14_table.csv, turtle_R12_R14_trades.csv.
+Charts (RUNBOOK standard): turtle_BTC21.png, turtle_ETH21.png, turtle_SOL21.png.
+
+## R12 · SHORT only when the regime is bear (vs R9 short in all regimes)
+| Market | R9 net | R12 net (0.40%) | Δ | 0.80% | +carry 0.03%/d | Trades W/L | Avg days | Gross / fees | Max DD | Ret/DD | Excl. 2022 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| BTC 2021-24 | -21.2% | **+24.7%** | +45.9 pp | +20.7% | +20.5% | 5 (3/2) ⚠ | 25.4 | $293 / $45 | 13.3% | 1.86 | 1 trade, -13.3% |
+| ETH 2021-24 | -59.0% | -12.9% | +46.1 pp | -15.1% | -15.5% | 5 (1/4) ⚠ | 24.4 | -$64 / $65 | 43.2% | -0.30 | 1 trade, -9.6% |
+| SOL 2021-24 | -15.1% | -14.8% | +0.3 pp | -18.5% | -19.3% | 8 (3/5) ⚠ | 24.6 | -$50 / $98 | 44.7% | -0.33 | 5 trades, -43.9% |
+| BTC 2014-20 | -2.1% | **+26.3%** | +28.4 pp | +16.3% | +14.4% | 13 (5/8) | 27.8 | $410 / $147 | 39.0% | 0.67 | (no 2022) |
+⚠ = fewer than 10 trades; not evidence on its own.
+- The gate removes most of the losing shorts (2021, 2023, 2024 snap-backs) but on 2021-24 **2022 does all the work**: outside 2022 the gated short
+  made 1-5 trades and lost on every market. SOL 2023 (labelled bear while it rallied) cost -44%. Only BTC 2014-20 (13 trades, bears of 2014-15 and 2018) is
+  positive without 2022, with a 39% drawdown.
+- Round line: Observed the bear gate improves the short in 4/4 markets (+0.3 to +46 pp) but stays negative on ETH/SOL, rests on <10 trades in 3 of 4,
+  and on 2021-24 is all 2022 → Learned the regime gate is necessary for shorts but a 20-day breakdown is still a weak short signal → Changed short: all
+  regimes → bear only → Net +24.7% vs -21.2% (Δ +45.9 pp, BTC 21-24) → **Drop as a standalone strategy; keep "bear regime required" as a fixed rule for
+  every future SHORT card.** Test next: a short signal built for bears (failed rally to SMA20/50 inside a bear regime).
+
+## R13 · LONG only in bull or chop (skip bear) (vs R6 long)
+| Market | R6 net | R13 net (0.40%) | Δ | 0.80% (R6 → R13) | Trades W/L | Avg days | Gross / fees | Max DD R6 → R13 | Ret/DD R6 → R13 | Excl. 2022 R6 → R13 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| BTC 2021-24 | +217.2% | **+294.2%** | +77.0 pp | +174.8% → +249.7% | 17 (9/8) | 34.5 | $3,299 / $358 | 36.5% → **18.4%** | 5.95 → **15.99** | +399.1% → +329.5% |
+| ETH 2021-24 | +403.1% | **+508.9%** | +105.8 pp | +339.4% → +453.3% | 14 (9/5) | 33.4 | $5,674 / $585 | 28.1% → **19.1%** | 14.35 → **26.64** | +525.9% → +508.8% |
+| SOL 2021-24 | +149.3% | +159.2% | +9.9 pp | +119.4% → +133.7% | 15 (5/10) | 23.7 | $1,821 / $228 | 40.1% → 37.7% | 3.72 → 4.22 | +263.2% → +159.3% |
+| BTC 2014-20 | +3,298.8% | +2,426.3% | -872.5 pp | +2,618.5% → +2,011.2% | 26 (12/14) | 36.0 | $25,726 / $1,463 | 31.4% → 34.1% | 105.1 → 71.2 | (no 2022) |
+Buy & hold (0.40% in/out): BTC 21-24 +217.6% (DD 76%), ETH +345.0% (79%), SOL +158.9% (96%), BTC 14-20 +3,759% (84%).
+Compounded return by entry year, R6 → R13: BTC21 2022 -36.5% → -8.2% but 2023 +52.1% → +30.8%; ETH 2022 -19.6% → 0, 2023 +30.9% → +11.4%;
+SOL 2022 -31.4% → 0, 2023 +281.9% → +172.6%; BTC14 2019 +42.4% → -2.1%, 2020 +272.4% → +136.2%.
+- Strongest explanation: the gate is crash insurance. It removes the 2022 bear-rally longs (drawdown halves on BTC/ETH) but SMA200 lags, so the first
+  leg of every new bull is still labelled bear and gets skipped (2019-03-30 BTC +86% trade, 2020-04, early 2023). Counterexample: BTC 2014-20, where those
+  turn entries carried the period, R13 is worse on return and drawdown. Excluding 2022, R13 trails R6 on all three 2021-24 markets.
+- Round line: Observed better return and much lower drawdown on 3/4 markets (ret/DD 2-3x on BTC/ETH), worse on BTC 2014-20, and the gain comes from
+  2022 while 2023 recoveries are given up → Learned a slow macro gate trades early-bull return for crash protection; it is a risk tool, not a free edge
+  → Changed long: all regimes → skip bear → Net +294.2% vs +217.2% (Δ +77.0 pp, BTC 21-24) → **Keep as new Turtle leader (R13) on development
+  evidence**, with the BTC 2014-20 counterexample on record. Not validated (see decision needed below).
+
+## R14 · Analysis: long in bull/chop + short in bear, one position at a time (vs R6 long-only and buy & hold)
+| Market | B&H net / DD | R6 net / DD | R13 net / DD | R14 net / DD | R14 trades W/L | R14 0.80% | R14 +carry | R14 excl. 2022 |
+|---|---|---|---|---|---|---|---|---|
+| BTC 2021-24 | +217.6% / 76.3% | +217.2% / 36.5% | +294.2% / 18.4% | **+391.7% / 18.4%** | 22 (12/10) | +322.1% | +375.0% | +272.5% |
+| ETH 2021-24 | +345.0% / 79.2% | +403.1% / 28.1% | +508.9% / 19.1% | +430.4% / 47.7% | 19 (10/9) | +370.0% | +414.4% | +450.2% |
+| SOL 2021-24 | +158.9% / 96.0% | +149.3% / 40.1% | +159.2% / 37.7% | +120.9% / 59.3% | 23 (8/15) | +90.5% | +109.1% | +45.4% |
+| BTC 2014-20 | +3,759% / 83.5% | +3,298.8% / 31.4% | +2,426.3% / 34.1% | +3,053.4% / 41.0% | 39 (17/22) | +2,327.4% | +2,758.8% | (no 2022) |
+- Shorts add on BTC (2022: +32% vs -8% for R13), but on ETH/SOL the bear-regime shorts in 2023 hit stops and push drawdown to 48-59%.
+  BTC-only is not a general rule (one coin, one crash year, 5 short trades).
+- Round line: Observed combined beats R13 only on BTC 2021-24, and raises drawdown on the other 3 → Learned shorts help only in a deep, persistent bear;
+  the R12 short leg is too weak to add as a default → Changed nothing (analysis) → Net +391.7% vs R6 +217.2% (Δ +174.5 pp, BTC 21-24) / ETH +430.4% vs R13 +508.9%
+  → **Do not adopt combined. Long-only R13 stays leader.** Revisit when a dedicated bear-short signal exists.
+
+## Decision needed (Ethan)
+R13 is a new leader on development data, but 2025 was already used once to validate this card's R5. Running R13 on 2025 is no longer an untouched test
+(we know 2025 was choppy/down and that BTC was mostly "bull"-labelled in 2025). Options: (a) accept a "semi-blind" 2025 check, recorded as such;
+(b) skip 2025 and go straight to the sealed Jan-Sep 2026 holdout once (2026 is mostly bear-labelled → a real test of the gate); (c) hold until fresh
+data after 2026-09-30 exists. Claude's suggestion: (b), one run, recorded whatever the result.

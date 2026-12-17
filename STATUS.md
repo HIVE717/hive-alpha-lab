@@ -1,6 +1,6 @@
 # HIVE Alpha — STATUS (read this first every session)
 
-Owner: Ethan · Lead/builder: Claude · Last updated: 2026-12-16 (late, on-demand session)
+Owner: Ethan · Lead/builder: Claude · Last updated: 2026-12-17 (overnight scheduled session — see bottom)
 
 ## Goal
 A 24/7 crypto trading system that backtests, shadow-trades, paper-trades and trades live; learns from
@@ -34,6 +34,7 @@ anything LIVE; any leverage or short selling with real money; deleting Ethan's f
 ## Next actions (updated 2026-12-16 late, on-demand session)
 1. **Card #2 Supertrend FT-03** (queue order in research/strategy_queue.md): intake → R1 baseline on BTC/ETH/SOL, 1d + 4h (+1h per card), 0.40% and 0.80%.
    Use alpha/tools/turtle_sim.py as the pattern for a fast standalone engine; cross-check R1 once against Freqtrade in the cloud workspace.
+1b. **Move Hunter track (parallel, owner request):** (a) catalog every ≥15% move within ≤10 days (up and down) on BTC/ETH/SOL 2014-2024, (b) pre-move snapshot of only what was knowable beforehand, (c) group by trigger type, (d) base-rate check: how often each precursor fired with no move, (e) top 2-3 precursors → new LONG/SHORT cards (develop 2021-24, validate 2025 once). Guard: hindsight bias; every precursor must be measurable in real time.
 2. Lessons ledger (lessons.csv, L-001..L-012) and scorecard.csv are filled through Turtle validation; keep adding a row per round. Note: scorecard has two duplicate R5 ETH/SOL rows from an earlier session (left as is).
    Gate review: the freeze/validation gate ran without the independent reviewer (TEAM.md); verdict was a fail, so the risk is low — use a reviewer at the next freeze.
 3. Turtle follow-up (later card, fresh data): Turtle entry + a "trending regime" ingredient (e.g., ADX / trend strength), since R5 failed only in the 2025 chop.
@@ -76,3 +77,29 @@ anything LIVE; any leverage or short selling with real money; deleting Ethan's f
 - Lessons: L-009 crypto 20-day breakdown shorts mostly snap back; the long/short asymmetry is drift, not the rule. L-010 breakout edges live on the daily
   scale; bar-count rules on 4h multiply fees and stop-outs. L-011 volatility sizing is a risk dial, not an edge. L-012 a strategy that only wins in trending
   years needs a regime gate; validate on a year unlike development (2025 was the test that mattered).
+
+## Update 2026-12-17 overnight — regime map, Turtle R12-R14, Supertrend card opened (R1, R2), chart tool
+- **Regime map (new macro ingredient):** research/regime_map.md (rule pre-registered before results) + regime_map.csv (every day, BTC/ETH/SOL) +
+  regime_summary_by_year.csv. Tool: tools/regime.py. 2022 = 84% bear on BTC; 2023-24 ≈ 75% bull. 2025-26 labelled descriptively only.
+- **Turtle R12 SHORT bear-only:** better than R9 in 4/4 but still negative on ETH/SOL; <10 trades in 3 of 4; 2021-24 gain is all 2022 → dropped as
+  standalone; "bear regime required" becomes a fixed rule for every future short.
+- **Turtle R13 LONG skip-bear: new leader (development only).** BTC 21-24 +294% vs +217% (DD 36.5% → 18.4%), ETH +509% vs +403% (DD 28% → 19%),
+  SOL +159% vs +149%; but BTC 2014-20 worse (+2,426% vs +3,299%) and excluding 2022 it trails R6 everywhere → crash insurance, not free edge.
+- **Turtle R14 long+short:** best on BTC 21-24 (+392%, DD 18%) but worse on ETH/SOL (DD 48-59%) → not adopted.
+- **Card #2 FT-03 Supertrend:** intake from the pinned upstream source (Bible repo not readable from this run). R1: 17 of 18 cases lose
+  (BTC 1d -26.5%, 1h -91.1%; only SOL 4h +11.6% at 0.40% with 92% DD). Freqtrade cross-check matches (1h -91.4% vs -91.1%; 1d -25.4% vs -26.5%).
+  R2: the fast ROI table (8.7% → 0% in ~37 h) is the leak; entries sit in trends but sell after a few %.
+- **Tools added:** tools/regime.py, regime_sim.py, r12_r14.py, supertrend_sim.py, st_rounds.py, round_chart.py (+ make_charts.py, cards/chart_spec.csv);
+  notify.py now has `--photo file.png --caption "..."` (Telegram sendPhoto).
+- **Charts:** cards/turtle_{BTC21,ETH21,SOL21}.png, cards/supertrend_R1_{BTC,ETH,SOL}.png.
+- **Lessons:** L-013 SMA200 regime lags turns · L-014 shorts need a bear regime but breakdown shorts stay weak · L-015 regime gate on longs = crash
+  insurance · L-016 a weak short leg adds drawdown · L-017 fast ROI tables can't pay 0.8-1.6% round trips · L-018 trailing-stop modelling vs Freqtrade.
+- Validation 2025 and holdout 2026 untouched in this session.
+
+## Next actions (2026-12-17)
+1. **Supertrend R3:** remove the ROI table (exit on the source's Supertrend exit + stop), one change vs R1, all 9 cases, 0.40%/0.80%. Then R4: 2xATR stop.
+2. **Owner decision — Turtle R13 test data:** 2025 was already used for Turtle R5, so it is not untouched for R13. Options: (a) semi-blind 2025 check;
+   (b) one run on the sealed Jan-Sep 2026 holdout (mostly bear-labelled — a real test of the gate); (c) wait for post-2026-09 data. Suggested: (b).
+3. Dedicated bear SHORT idea (failed rally to SMA20/50 inside bear regime) as a later card; bear regime required by rule (L-014).
+4. Move Hunter track (from 2026-12-16 list) still open.
+5. Access fix: add repo HIVE717/HIVE-alpha-claude-benchmark (read) to the scheduled task so future runs can read the Strategy Bible cards.

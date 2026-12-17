@@ -35,3 +35,9 @@ Write results to alpha/cards/<CARD>-rounds.md, update STATUS.md (what was done, 
    what ran, key results (net % vs original, W/L, drawdown), keep/drop, then NEXT / HELP / HOLD.
 3. Network: api.kraken.com, futures.kraken.com, api.alternative.me, FRED, GDELT and api.telegram.org are now allowed.
    FRED key: secrets/Fred_Key.txt.
+
+## Chart standard (owner request 2026-12-16) — use for every strategy comparison
+- Bar chart of net % after costs, one bar per version, in this order: Buy & hold first, then the original rule (R1), then R2, R3 ... in round order
+  (analysis-only rounds with no backtest get no bar; say so under the chart).
+- Every bar labelled with: net %, W/L, average days held, timeframe. Color: Buy & hold gray, kept/leader blue, original and dropped light gray.
+- One chart per market (or small multiples); title names coin, period and cost case. Send the PNG to Telegram with the summary and save it in cards/.

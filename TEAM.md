@@ -12,6 +12,7 @@ An agent's knowledge persists only through the records it writes (rounds files, 
 | Market intelligence analyst | News, social, on-chain, derivatives positioning, macro; tests whether intel adds value as filters | research/market_intel.md, intel experiments |
 | Data engineer | Data library, top-ups, quality reports | data manifest, gap reports |
 | Operations engineer | PAPER bot, Telegram alerts, monitoring, later the dashboard | running bot, alerts |
+| Move Hunter (missed-move analyst; owner request 2026-12-16) | Starts from the market, not a strategy: finds every big pump and dump (BTC/ETH/SOL first), studies what was visible BEFORE each move (price structure, volatility squeeze, volume, regime, funding/F&G, macro calendar, news), tests whether those precursors also fired WITHOUT a move (base rate), and turns real precursors into LONG and SHORT strategy cards that go through the normal lifecycle | research/move_hunter.md, moves_catalog.csv, new cards in strategy_queue.md |
 | Independent reviewer (fresh agent with no prior context; DOTS optional) | Challenges at gates: freeze, validation, holdout, PAPER, LIVE | written review per gate |
 
 Ethan: goals, money, accounts, LIVE and leverage approvals; weekly review.

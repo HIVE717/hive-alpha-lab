@@ -1,18 +1,34 @@
-"""Send a Telegram message to Ethan. Usage: python3 tools/notify.py "text"  (or pipe text on stdin).
-Reads secrets from ../secrets (never commit them). Learns the chat id from getUpdates the first time."""
-import json, sys, urllib.request, urllib.parse, pathlib
+"""Send a Telegram message or photo to Ethan.
+usage: python3 tools/notify.py "text"            (or pipe text on stdin)
+       python3 tools/notify.py --photo chart.png [--caption "text"]   (Telegram sendPhoto; caption max 1024 chars)
+Reads secrets from ../secrets (never commit or print them). Learns the chat id from getUpdates the first time."""
+import json, sys, uuid, urllib.request, urllib.parse, pathlib
 S = pathlib.Path(__file__).resolve().parents[2] / "secrets"
 tok = (S / "telegram_token.txt").read_text().strip()
 def call(m, **p):
     d = urllib.parse.urlencode(p).encode() if p else None
     return json.load(urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/{m}", d, timeout=20))
+def send_photo(cid, path, caption=""):
+    b = uuid.uuid4().hex; p = pathlib.Path(path); parts = []
+    for k, v in [("chat_id", cid), ("caption", caption[:1024])]:
+        parts.append(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+    parts.append(f'--{b}\r\nContent-Disposition: form-data; name="photo"; filename="{p.name}"\r\nContent-Type: image/png\r\n\r\n'.encode()
+                 + p.read_bytes() + f'\r\n--{b}--\r\n'.encode())
+    req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendPhoto", data=b"".join(parts),
+                                 headers={"Content-Type": f"multipart/form-data; boundary={b}"})
+    return json.load(urllib.request.urlopen(req, timeout=60))
 cid_f = S / "telegram_chat_id.txt"
 if not cid_f.exists():
     ups = [u for u in call("getUpdates")["result"] if "message" in u]
     if not ups: sys.exit("No chat yet: owner must open t.me/HiveAlphaBot, press START and send a message.")
     cid_f.write_text(str(ups[-1]["message"]["chat"]["id"]) + "\n")
 cid = cid_f.read_text().strip()
-text = " ".join(sys.argv[1:]) or sys.stdin.read()
+a = sys.argv[1:]
+if a and a[0] == "--photo":
+    cap = a[a.index("--caption")+1] if "--caption" in a else ""
+    r = send_photo(cid, a[1], cap); print("sent photo" if r.get("ok") else "failed: " + str(r.get("description")))
+    sys.exit(0)
+text = " ".join(a) or sys.stdin.read()
 for i in range(0, len(text), 4000):
     call("sendMessage", chat_id=cid, text=text[i:i+4000])
 print("sent")

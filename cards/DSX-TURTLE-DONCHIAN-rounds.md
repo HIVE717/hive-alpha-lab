@@ -287,3 +287,35 @@ Conditions status: (1) restated here, L-022 fixed ✔ (2) mark-to-market DD now 
 (4) data gap: live Kraken data covers the 77 days after the archive; live vs archive agree 100% on 423 overlapping days (prices, regime, entry signals) ✔;
 sizing 99% on both sides ✔ (5) PAPER pass criteria pre-stated in strategies/final/TURTLE-R13.md ✔ (6) semi-blind 2025 check → owner decision
 (7) no LIVE before ~20 forward trades or a fresh non-bear window ✔ (on the card).
+
+## Semi-blind 2025 check of frozen R13 (owner approved 2026-12-17; reviewer condition 6; recorded as is)
+"Semi-blind": 2025 had been seen before (R5 validation), so this is not an untouched test. Tables: turtle_R13_SEMIBLIND_2025.csv (+ trades).
+| 2025 | Buy & hold | R1 | R6 | **R13 frozen** | R13 @0.80% | R13 MTM DD |
+|---|---|---|---|---|---|---|
+| BTC | -7.0% | -28.0% | -14.0% | **-14.0%** (2W/4L; all entries bull-labelled, gate never acted) | -16.7% | 21.3% |
+| ETH | -11.6% | -17.6% | +2.3% | **-5.7%** (2W/3L; gate skipped one winner) | -8.3% | 29.9% |
+| SOL | -34.3% | -4.5% | -14.7% | **-35.5%** (1W/4L) | -37.1% | 42.4% |
+- 13 of R13's 16 losing trades in 2025 were stop-outs: breakouts in a choppy year fail, the stop is hit, each round trip pays fees.
+- Round line: Observed R13 loses on all 3 coins in choppy 2025 and is no better than R6 → Learned the gate protects in bear years but does nothing for
+  chop/false breakouts, which is R13's real weakness → Changed nothing (check) → Net -14.0% vs B&H -7.0% (BTC) → **Recorded: NOT PASSED.** PAPER continues as a
+  mechanics test only (unchanged; Strategy Card already says "not proven"). Next: chop filter / false-breakout ingredient.
+
+## Exit Lab (owner request: take-profit / tighter stops / fee awareness) — pre-registered in research/exit_lab.md; development only
+Table: exit_lab_table.csv. Same R13 entries; one exit change each; MTM drawdown; ret/DD = net ÷ MTM DD.
+| Variant | BTC 21-24 | ETH 21-24 | SOL 21-24 | BTC 14-20 | Beats R13 ret/DD in |
+|---|---|---|---|---|---|
+| R13 base | +294% (17 tr, fees $358, DD 31.8) | +509% (DD 32.1) | +159% (DD 52.6) | +2,426% (DD 51.2) | — |
+| X1a sell all at +10% | +14% (45 tr, 15 stops) | +233% (fees $1,393) | +46% | +342% | 0 of 4 |
+| X1b sell all at +20% | +86% | +276% | **+451%** | +729% | 1 of 4 |
+| X1c sell all at +30% | +46% | +222% | +68% | +2,246% | 0 of 4 |
+| X2 half at +15%, rest breakeven | +108% (DD 26.6) | +77% | +122% | +975% | 0 of 4 |
+| X3a stop 1.0×ATR | +369% | +139% (DD 64.5) | +107% | +1,681% | 1 of 4 |
+| **X3b stop 1.5×ATR** | **+323%** (DD 30.1) | **+559%** (DD 28.8) | **+186%** (DD 47.8) | +1,801% (DD 48.8) | **3 of 4** |
+| X4 breakeven after +1×ATR | +146% | +16% (DD 65.4) | +130% | +2,341% | 1 of 4 |
+| X5 trailing 3×ATR | +31% | +123% | +188% | +446% | 1 of 4 |
+- Fixed take-profits HURT in 3-4 of 4 markets: they add 2-3x more trades and stop-outs and cut the few big winners that pay for everything
+  (e.g. BTC 21-24 +294% → +14% with a +10% target). SOL +20% target is the lone exception (1 of 4 → luck risk, not adopted).
+- Tighter stop 1.5×ATR is the only variant meeting the pre-stated bar (3 of 4); it is worse on BTC 2014-20 (-625 pp). Earns a follow-up, not adoption.
+- Round line: Observed capping profits destroys a trend strategy's edge, and only a modestly tighter stop helps → Learned trend profits come from a few
+  long runs; the fix for chop is smarter ENTRIES (avoid false breakouts), not earlier exits → Changed exits (9 variants) → Net +323% vs +294% (Δ +29 pp, BTC 21-24,
+  X3b) → **Follow-up X3b (robustness 1.25/1.75×ATR, by market type); drop take-profit ideas for trend strategies.**

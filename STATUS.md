@@ -146,3 +146,12 @@ anything LIVE; any leverage or short selling with real money; deleting Ethan's f
   research/move_base_rates.csv. First read: the popular "volatility squeeze before a big move" is ANTI-predictive on daily crypto (lift 0.55-0.84 for pumps);
   only "close in bottom 10% of 20-day range → more dumps" passes the 2-of-3-coins rule (lift 1.42-1.54). Big moves cluster after big moves. Next: per-regime cut.
 - Owner decision open: one semi-blind 2025 run of R13 (reviewer condition 6).
+
+## Update 2026-12-17 ~08:00 — R13 semi-blind 2025 (NOT passed), Exit Lab
+- R13 on 2025 (semi-blind, owner approved): BTC -14.0% (B&H -7.0%), ETH -5.7% (B&H -11.6%), SOL -35.5% (B&H -34.3%). 13/16 losers were stop-outs.
+  The gate fixes bear years only; chop/false breakouts are R13's real weakness (L-026). PAPER continues unchanged as a mechanics test.
+- Exit Lab (research/exit_lab.md, pre-registered; tools/exit_lab.py; cards/exit_lab_table.csv): fixed and partial take-profits HURT (0-1 of 4 markets);
+  only stop 1.5xATR beats R13 in 3 of 4 (BTC21 +323%, ETH +559%, SOL +186%; worse BTC 14-20). Lessons L-027, L-028.
+- Next (priority): (1) chop / false-breakout ENTRY filter study for R13 (pre-registered, development only, scored by market type);
+  (2) X3b 1.5xATR robustness follow-up; (3) Move Hunter per-regime cut; (4) Supertrend R7.
+- Idea to put to owner: "core + satellite" (hold part buy & hold, trade the rest) — answers "buy & hold beats us in bull windows" structurally.

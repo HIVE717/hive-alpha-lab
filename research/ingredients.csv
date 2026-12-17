@@ -5,3 +5,6 @@ Let winners run (no fast ROI cap),FT-03 SUPERTREND R3,all 9 cases,—,next: chec
 Realistic stop accounting (1m worst fill + 0.80%),DSX-TURTLE R6,all,FT-03 SUPERTREND R1+,standard,—,L-006
 Daily > 4h for breakout rules,DSX-TURTLE R10,20/10-bar breakouts,—,not yet tested elsewhere,—,L-010
 Bear regime required for shorts,DSX-TURTLE R12,breakdown shorts,—,fixed rule for all shorts,—,L-014
+Fixed take-profit (sell all at +10/20/30%),—,—,DSX-TURTLE R13 Exit Lab,hurt 3-4 of 4,BTC21 +294% -> +14% (+10%),L-027
+Partial take-profit 50% at +15% + breakeven,—,—,DSX-TURTLE R13 Exit Lab,hurt 4 of 4,BTC21 +294% -> +108%,L-027
+Stop 1.5xATR (vs 2.0),DSX-TURTLE Exit Lab,daily breakout entries 2021-24,—,helped 3 of 4 (not BTC 2014-20),ETH21 +509% -> +559%,L-028

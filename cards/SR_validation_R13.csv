@@ -1,0 +1,13 @@
+test,item,ours,reference,tolerance,ok,note
+4 report R13,EW BTC+ETH 2017-24 ret/DD,389.44,389.44,0.01,True,
+4 report R13,EW BTC+ETH+SOL 2021-24 ret/DD,3.67,3.67,0.01,True,
+4 report R13,BTC fold median,29.7,29.7,0.1,True,
+4 report R13,BTC fold worst,-9.0,-9.0,0.1,True,
+4 report R13,BTC fold bull capture,0.32,0.32,0.01,True,
+4 report R13,ETH fold median,11.0,11.0,0.1,True,
+4 report R13,ETH fold worst,-18.4,-18.4,0.1,True,
+4 report R13,ETH fold bull capture,0.33,0.33,0.01,True,
+4 report R13,SOL fold median,0.0,0.0,0.1,True,
+4 report R13,SOL fold worst,-19.4,-19.4,0.1,True,
+4 report R13,SOL fold bull capture,0.01,0.01,0.01,True,
+4 report R13,breadth median net,3.5,3.5,1.0,True,10 unseen coins only; per-coin nets match the stored table exactly

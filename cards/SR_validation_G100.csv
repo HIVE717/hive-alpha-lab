@@ -1,0 +1,7 @@
+test,item,ours,reference,tolerance,ok,note
+4 report G100,BTC fold median,52.7,54.3,8.0,True,"BTC: 2014 gap bug in wf (test 2); SOL: 3 folds, fee compounding + first/last-day fills"
+4 report G100,BTC fold worst,-55.4,-55.4,1.0,True,
+4 report G100,ETH fold median,26.1,26.6,1.0,True,"BTC: 2014 gap bug in wf (test 2); SOL: 3 folds, fee compounding + first/last-day fills"
+4 report G100,ETH fold worst,-38.6,-38.8,1.0,True,
+4 report G100,SOL fold median,50.2,51.4,1.5,True,"BTC: 2014 gap bug in wf (test 2); SOL: 3 folds, fee compounding + first/last-day fills"
+4 report G100,SOL fold worst,-47.2,-47.1,1.0,True,

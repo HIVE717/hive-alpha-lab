@@ -48,3 +48,11 @@ then carry it into bread, and so on. In practice:
   Test each as its own one-change round; log every transfer result (helped / hurt / where) in ingredients.csv.
 - **Learning scoreboard:** rounds needed per card to beat its R1 by a clear margin; share of transferred ingredients that helped; fair-test pass rate.
   First data point: Supertrend reached +195 pp over R1 in its first test round (R3) thanks to R2 + L-017; Turtle needed 4 rounds (R5).
+
+## Every round: WHY + PREDICT before running (owner rule 2026-12-18)
+Before a round runs, the card must state, in writing:
+1. WHY this change: which lesson(s) / ingredient(s) it uses and what problem it targets.
+2. PREDICTION: "I think it will do X" — expected net %, ret/DD vs EW-G50, and where it should win or lose (coin / market type).
+After the round: score the prediction (right / partly / wrong) and write what that teaches. Prediction accuracy is tracked in scorecard.csv
+as the measure of whether the team's judgment is improving. If an approach fails, the next idea must say how it uses that failure.
+Keep going until results are good or the options are honestly exhausted — and say which.

@@ -1,0 +1,2 @@
+test,item,ours,reference,tolerance,ok,note
+5 placebo,MONDAY,1/9 checks,must FAIL,,True,twin pct same-dir 51/50/18; EW3 ret/DD -0.98

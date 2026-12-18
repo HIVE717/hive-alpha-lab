@@ -1,6 +1,6 @@
 # HIVE Alpha — STATUS (read this first every session)
 
-Owner: Ethan · Lead/builder: Claude · Last updated: 2026-12-17 ~21:30 PT (scheduled daily research session — see bottom)
+Owner: Ethan · Lead/builder: Claude · Last updated: 2026-12-18 ~13:50 PT (scheduled BUILD session: standard report, candles, briefing — see bottom)
 
 ## Goal
 A 24/7 crypto trading system that backtests, shadow-trades, paper-trades and trades live; learns from
@@ -312,3 +312,74 @@ anything LIVE; any leverage or short selling with real money; deleting Ethan's f
 5. Owner decision still open: none new this session.
 - Session note: GitHub push to HIVE717/hive-alpha-lab NOT done — that repo is not attached to this scheduled task (403). Laptop files are the record of truth;
   owner fix: in a new claude.ai chat, add both repos (hive-alpha-lab push + HIVE-alpha-claude-benchmark read) and recreate the scheduled task.
+
+## Update 2026-12-18 ~04:25 PT — scheduled mission: cards LONG-1 and SHORT-B, both FAIL (reviewed)
+- Start checks: Telegram inbox empty. DOTS/Hermes channels not read (mission rule). Dev data only; new tools/devdata.py truncates every file at 2025-01-01
+  (baselines reproduce exactly with it: EW-G50 5.45 / 531.7). turtle_sim.py, frozen cards, PAPER bots/state and scheduled tasks untouched.
+- **LONG-1 "bull capture" (research/long1_bull_capture.md, cards/LONG-1-rounds.md): FAIL.** 50-day high in bull regime, exit on close < SMA200, 3 knobs.
+  EW BTC+ETH+SOL ret÷DD 4.05 vs EW-G50 5.45 (FAIL); worst year better than B&H on 3/3 (pass); breadth 2/10 (FAIL); grid 1/9. Bull capture BTC/ETH 0.53/0.42
+  (R13 0.32/0.33) but with G100-sized worst years (-52%/-39%). It is a stricter subset of the gated core and loses to it on return and ret÷DD everywhere. Dropped.
+- **SHORT-B "bear-regime short" (research only; research/short_b_bear_short.md, cards/SHORT-B-rounds.md): FAIL.** 50-day low in bear, cover above SMA50,
+  0.80% + 0.03%/day carry. Bear stretches positive 5/6 and beats R12 4/6, but SOL full window -33% (bear-labelled 2023 rally), breadth 1/10, ex-best 3/6.
+  First legs: misses 36-62% of each big fall (bear label 3.7-6 months after clean tops). 2x guardrail model: SOL margin lost on one 1-minute wick (FTX week;
+  +81% without that print) → 2x results are fragile. Never PAPER/LIVE. Research short shadow (R12) unchanged.
+- Independent fresh reviewers: research/reviews/REVIEW-LONG-1.md and REVIEW-SHORT-B.md — both AGREE WITH CORRECTIONS; lead verified the key ones (SOL wick,
+  SOL window start 2021-08-26) and applied all (overclaims removed: "strictly worse", "same slow exit", "wiped out", lag "3-7 months", trade/carry counts).
+- Lessons L-091..L-095; ingredients.csv +2 rows; scorecard +6 rows. Charts: cards/mission_20261218_summary.png, long1_*.png, shortb_*.png.
+
+## Next actions (2026-12-18, supersedes earlier lists)
+1. Bull capture on ETH/SOL is still the open weak spot. Two tries now failed by changing entries (chop lab, LONG-1). Next idea must change the EXIT (L-091
+   hypothesis), pre-registered with breadth test built in — e.g. a G100 core whose exit is a faster trailing rule only after a big run-up. Owner to OK direction.
+2. Shorts: no gate-based short has passed (R9, R12, SHORT-B). Park short cards until a faster top signal exists (L-094); keep the R12 research shadow as is.
+   Leverage: per-coin worst-move check (L-095 proposal) before any future leverage discussion.
+3. DOTS advisory review of BOOK-WALKFORWARD Round C (baseline EW-G50) still open.
+4. PAPER unchanged (R13, G100, G50, research short). Validation/holdout untouched.
+5. GitHub push still blocked (hive-alpha-lab not attached to this scheduled task); laptop files remain the record.
+
+## Update 2026-12-18 07:30 PT — owner set the program goal
+- Goal 5-10 WINNERS from the library; WIN definition recorded in RUNBOOK (ret/DD > B&H at 0.80%, all market types, passes 2025 + 2026 holdout). Winners now: 0.
+- Owner OK'd next direction: EXIT-rule card on the G100 core (faster trailing exit only after a big run-up), with WHY + PREDICTION written first.
+- Today (lead): standard-report batch tool, analyst briefing, lesson review process, Telegram outbox log, plain-English chart labels with W/L, avg days, timeframe.
+
+## Update 2026-12-18 09:35 PT — owner approved GOLD card (queued after the G100 exit-rule card)
+- Data: kraken_ohlcvt/PAXGUSD_1440.csv (2019-10-29..2026-09-30) and XAUTUSD_1440.csv (2025-09 on; too short for dev). Finer timeframes in raw/ archive.
+- Splits: develop 2019-10..2024; 2025 validation; Jan-Sep 2026 sealed holdout. Same 0.80%/side headline cost.
+- Rounds (each with WHY + PREDICTION first): R1 PAXG B&H + frozen G100 / R13 copied as-is (prediction: R13 loses to B&H after fees — gold moves ~1/4 of crypto);
+  R2 "G100 with gold instead of cash" combo on BTC/ETH/SOL (prediction: smaller bear-year losses than cash); R3 optional: one simple pre-registered
+  confluence-vote test (gold_videos_adoption.md, low prior). Standard report incl. random-twin, ex-best-year, MAE, placebo (L-096..L-098).
+- Spot PAXG only; owner to check his Kraken account shows PAXG tradable (only matters for LIVE). Research/PAPER only.
+- 2026-12-18 09:40 PT: owner video intake — Wilder RSI failure swing -> card WILDER-FS queued (research/wilder_failure_swing_intake.md); prediction pre-written.
+- 2026-12-18 09:39 PT: owner confirmed PAX Gold (PAXG) is available in his Kraken account (spot). LIVE still needs owner approval.
+- 2026-12-18 09:50 PT: owner sent 8 more "Signal Coach" transcripts -> research/signal_coach_batch_intake.md: 7 TEST (batches A/B/C), 1 PARK, 1 ARCHIVE;
+  candle-anatomy ingredient library (tools/candles.py) queued; original-source rule research queued. Batches run through the standard report tool.
+- 2026-12-18 09:55 PT: owner OK'd retrofit idea -> plan in signal_coach_batch_intake.md (autopsy diagnostic first, then 4 new retrofit cards).
+
+## Update 2026-12-18 ~13:50 PT — scheduled BUILD session (tools and process; no new strategy results)
+- Rules kept: dev data only (devdata guard), turtle_sim.py / frozen cards / PAPER bots / state / scheduled tasks untouched, no secrets read.
+  Folder was not attached at start; access requested and granted once.
+- **1 tools/standard_report.py (DONE, reviewed).** One call = 0.80% headline (+0.40%), MTM DD, ret/DD vs B&H and vs EW-G50, yearly folds, bull/sideways/bear,
+  breadth 10 coins, ex-best-trade + ex-best-year, 6 clock offsets, random twins (500+500), 1-minute MAE, knobs, W/L, avg days, C0-C8 dev screen,
+  markdown + standard chart (cards/SR_<name>.*). Validation (cards/SR_validation.csv): R13 == exit_lab to 1e-12 (4 markets x 2 costs); EW-G50 rebuilt 5.42 vs 5.45
+  and 529.6 vs 531.7; R13 EW 3.67 / 389.44, folds and breadth (+3.5% median) exact; placebos COINFLIP and MONDAY FAIL (1/9 checks, only C0), twin percentiles at chance.
+  Frozen R13 and G100 both FAIL the new screen (R13: C2 baseline, C5 breadth, C6 SOL ex-best; G100: C3 folds, C5 breadth) — consistent with WIN count 0.
+- **Independent fresh reviewer** (research/reviews/REVIEW-STANDARD-REPORT.md): AGREE WITH CORRECTIONS, all numbers reproduced. Applied: F1 lookahead self-check
+  (a cheat rule passed 8/8 before; now C0 catches it 12/12 cuts), F4 incomplete runs can't PASS, bias notes (twins favour stop strategies ~5 pct-pts; lite breadth
+  stops; short carry not marked), pattern medians + doc fix. Open (low): low-turnover random placebo; walk_forward.py gap fix.
+- **Found:** walk_forward.sleeves regime lookup by date-1 -> 8 BTC 2014 days held in the bear; BTC 2014 fold G100 -45.1% (true -33.5%), G50 -22.6% (true -15.4%);
+  no verdict changed, EW baselines unaffected (L-099). R13 daily-clock spread BTC +46..+250% (L-100). Raw XMR bad open 0.01 on 2018-01-13 (stats use close-to-close).
+- **2 tools/candles.py (DONE, reviewed)** + 11/11 unit tests + research/pattern_stats.csv/.md (13 coins, descriptive). 8 of 22 cells outside the chance band (~1.1 expected).
+  On medians: buying climax +6.2 pp / strong bar +5.1 pp 20-day excess (13/13 coins) — textbook VSA says climax is bearish; hammer near a 20-day low -0.6 pp (1/13). Leads only (L-102).
+- **3 alpha/ANALYST-BRIEFING.md (DONE)**; RUNBOOK: every agent reads it first + lesson-review process. lessons.csv: new `status` column (2nd column; 11 old rows have
+  unquoted commas), first pass marked 13 lessons merged/superseded/refined (research/lesson_review_2026-12-18.md); 3 conflicts queued as pre-registered tests; L-099..L-102 added.
+- **4 tools/notify.py (DONE)**: every sent message / photo caption is appended to research/outbox.md with PT timestamp (no secrets). Backup of the old file kept outside the project.
+- **5 scorecard.csv (DONE)**: columns prediction, prediction_score, reviewer_errors_caught, dots_errors_caught (empty for old rows; fill from now on).
+- Housekeeping: the reviewer left 2 scratch CSVs in tools/ -> moved to alpha/_to_delete/ (owner may delete). GitHub push not done (not in this build list).
+
+## Next actions (2026-12-18 evening, supersedes earlier lists)
+1. TONIGHT: G100 EXIT-rule card (faster trailing exit only after a big run-up) — WHY + PREDICTION first, run through standard_report.py, reviewer before verdict.
+2. Then GOLD R1 (PAXG B&H + frozen G100/R13 copied as-is) through the standard report (PAXG dev window 2019-10..2024; offsets off: no 1h PAXG file staged yet).
+3. Then Signal Coach batch A (WILDER-FS, APPEL-MACD, LANE-DIV) + the trade-autopsy diagnostic with candles.py features.
+4. Small fixes queued: walk_forward.py gap fix as its own recorded change (re-state BTC 2014 folds); low-turnover random placebo in standard_report_validate.py;
+   repair the 11 malformed lessons.csv rows at the next lesson review.
+5. Still open: DOTS review of BOOK-WALKFORWARD Round C; GitHub push (hive-alpha-lab).
+- 2026-12-18 13:00 PT: owner YouTube links read via browser (works) -> research/youtube_batch_20261218_intake.md: BNF-DEV TEST (batch D), VWAP scalp ARCHIVE, PineWASM optimizer REJECT (plateau-check idea adopted, L-099).

@@ -1,0 +1,30 @@
+test,item,ours,reference,tolerance,ok,note
+1 R13 vs exit_lab,BTC21 0.008 net%,249.7,249.7,0.05,True,max equity diff 3.2e-12
+1 R13 vs exit_lab,BTC21 0.008 trades,17.0,17.0,0.0,True,
+1 R13 vs exit_lab,BTC21 0.004 net%,294.2,294.2,0.05,True,max equity diff 1.8e-12
+1 R13 vs exit_lab,BTC21 0.004 trades,17.0,17.0,0.0,True,
+1 R13 vs exit_lab,ETH21 0.008 net%,453.3,453.3,0.05,True,max equity diff 1.8e-12
+1 R13 vs exit_lab,ETH21 0.008 trades,14.0,14.0,0.0,True,
+1 R13 vs exit_lab,ETH21 0.004 net%,508.9,508.9,0.05,True,max equity diff 1.8e-12
+1 R13 vs exit_lab,ETH21 0.004 trades,14.0,14.0,0.0,True,
+1 R13 vs exit_lab,SOL21 0.008 net%,133.7,133.7,0.05,True,max equity diff 2.3e-12
+1 R13 vs exit_lab,SOL21 0.008 trades,15.0,15.0,0.0,True,
+1 R13 vs exit_lab,SOL21 0.004 net%,159.2,159.2,0.05,True,max equity diff 1.8e-12
+1 R13 vs exit_lab,SOL21 0.004 trades,15.0,15.0,0.0,True,
+1 R13 vs exit_lab,BTC14 0.008 net%,2011.2,2011.2,0.05,True,max equity diff 3.6e-12
+1 R13 vs exit_lab,BTC14 0.008 trades,26.0,26.0,0.0,True,
+1 R13 vs exit_lab,BTC14 0.004 net%,2426.3,2426.3,0.05,True,max equity diff 5.5e-12
+1 R13 vs exit_lab,BTC14 0.004 trades,26.0,26.0,0.0,True,
+2 G100 vs walk_forward,BTC net% (wf as stored),29348.9,24618.1,492.36287301060685,False,BTC differs: wf maps regime by date-1; 8 missing BTC 2014 bars -> day after a gap = hold
+2 G100 vs walk_forward,"BTC net% (wf, gap-fixed)",29348.9,29829.5,596.5902342752821,True,residual = fee compounding + exit fee at window end
+2 G100 vs walk_forward,BTC MTM DD,68.0,68.0,0.3,True,
+2 G100 vs walk_forward,ETH net% (wf as stored),36396.3,36537.9,730.7588463539478,True,BTC differs: wf maps regime by date-1; 8 missing BTC 2014 bars -> day after a gap = hold
+2 G100 vs walk_forward,"ETH net% (wf, gap-fixed)",36396.3,36537.9,730.7588463539478,True,residual = fee compounding + exit fee at window end
+2 G100 vs walk_forward,ETH MTM DD,85.1,85.1,0.3,True,
+2 G100 vs walk_forward,SOL net% (wf as stored),567.8,572.6,11.451582211631235,True,BTC differs: wf maps regime by date-1; 8 missing BTC 2014 bars -> day after a gap = hold
+2 G100 vs walk_forward,"SOL net% (wf, gap-fixed)",567.8,572.6,11.451582211631235,True,residual = fee compounding + exit fee at window end
+2 G100 vs walk_forward,SOL MTM DD,79.7,79.7,0.3,True,
+3 EW-G50 rebuilt,BTC+ETH 2017-24 0.008 ret/DD,529.61,531.69,5.3169,True,
+3 EW-G50 rebuilt,BTC+ETH+SOL 2021-24 0.008 ret/DD,5.42,5.45,0.0545,True,
+3 EW-G50 rebuilt,BTC+ETH 2017-24 0.004 ret/DD,651.63,653.01,6.5301,True,
+3 EW-G50 rebuilt,BTC+ETH+SOL 2021-24 0.004 ret/DD,6.3,6.32,0.0632,True,

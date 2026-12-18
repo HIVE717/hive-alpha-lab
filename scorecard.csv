@@ -1,90 +1,96 @@
-strategy,version,stage,coin,timeframe,period,trades,wins,losses,net_pct,max_dd_pct,fee_side,notes
-DSX-TURTLE-DONCHIAN,R1,dev,BTC/USD,1d,2021-2024,21,9,12,151.6,39.7,0.40%,original rules
-DSX-TURTLE-DONCHIAN,R5,dev,BTC/USD,1d,2021-2024,22,9,13,217.2,36.5,0.40% (+0.80% stops),2xATR stop; realistic stop fills (R6)
-DSX-TURTLE-DONCHIAN,R5,dev,ETH/USD,1d,2021-2024,21,10,11,403.2,28.1,0.40% (+0.80% stops),2xATR stop; realistic stop fills (R6)
-DSX-TURTLE-DONCHIAN,R5,dev,SOL/USD,1d,2021-08..2024,19,6,13,152.2,39.4,0.40% (+0.80% stops),2xATR stop; realistic stop fills (R6)
-DSX-TURTLE-DONCHIAN,R5,dev,BTC/USD,1d,2014-2020,34,15,19,3298.7,31.4,0.40% (+0.80% stops),stop worse than R1 here (R1 +5618.6%)
-DSX-TURTLE-DONCHIAN,R9 SHORT,dev,BTC/USD,1d,2021-2024,18,8,10,-21.2,41.8,0.40% (+0.80% stops),mirrored short; dropped
-DSX-TURTLE-DONCHIAN,R9 SHORT,dev,ETH/USD,1d,2021-2024,19,5,14,-59.0,66.4,0.40% (+0.80% stops),mirrored short; dropped
-DSX-TURTLE-DONCHIAN,R9 SHORT,dev,SOL/USD,1d,2021-08..2024,15,6,9,-15.1,53.0,0.40% (+0.80% stops),mirrored short; dropped
-DSX-TURTLE-DONCHIAN,R9 SHORT,dev,BTC/USD,1d,2014-2020,29,13,16,-2.1,57.1,0.40% (+0.80% stops),mirrored short; dropped
-DSX-TURTLE-DONCHIAN,R10 4h,dev,BTC/USD,4h,2021-2024,127,36,91,-13.3,59.6,0.40% (+0.80% stops),R5 rules on 4h; dropped
-DSX-TURTLE-DONCHIAN,R10 4h,dev,ETH/USD,4h,2021-2024,143,33,110,-73.9,85.5,0.40% (+0.80% stops),R5 rules on 4h; dropped
-DSX-TURTLE-DONCHIAN,R10 4h,dev,SOL/USD,4h,2021-08..2024,117,41,76,103.8,71.2,0.40% (+0.80% stops),R5 rules on 4h; dropped
-DSX-TURTLE-DONCHIAN,R10 4h,dev,BTC/USD,4h,2014-2020,205,72,133,108.2,72.6,0.40% (+0.80% stops),R5 rules on 4h; dropped
-DSX-TURTLE-DONCHIAN,R11 sizing,dev,BTC/USD,1d,2021-2024,22,9,13,62.1,11.5,0.40% (+0.80% stops),2% risk/trade; not adopted
-DSX-TURTLE-DONCHIAN,R11 sizing,dev,ETH/USD,1d,2021-2024,21,10,11,50.2,7.7,0.40% (+0.80% stops),2% risk/trade; not adopted
-DSX-TURTLE-DONCHIAN,R11 sizing,dev,SOL/USD,1d,2021-08..2024,19,6,13,42.8,8.2,0.40% (+0.80% stops),2% risk/trade; not adopted
-DSX-TURTLE-DONCHIAN,R11 sizing,dev,BTC/USD,1d,2014-2020,34,15,19,369.6,11.4,0.40% (+0.80% stops),2% risk/trade; not adopted
-DSX-TURTLE-DONCHIAN,R5 frozen,validation,BTC/USD,1d,2025,6,2,4,-14.0,15.8,0.40% (+0.80% stops),NOT PASSED; R1 -28.0%
-DSX-TURTLE-DONCHIAN,R5 frozen,validation,ETH/USD,1d,2025,6,3,3,2.3,18.9,0.40% (+0.80% stops),R1 -17.6%
-DSX-TURTLE-DONCHIAN,R5 frozen,validation,SOL/USD,1d,2025,5,2,3,-14.7,16.4,0.40% (+0.80% stops),R1 -4.5%
-DSX-TURTLE-DONCHIAN,R12 short bear-only,dev,BTC/USD,1d,2021-2024,5,3,2,24.7,13.3,0.40% (+0.80% stops),"SHORT only in bear regime; spot-price study; 0.80% net 20.7%; excl.2022 -13.3%; <10 trades"
-DSX-TURTLE-DONCHIAN,R12 short bear-only,dev,ETH/USD,1d,2021-2024,5,1,4,-12.9,43.2,0.40% (+0.80% stops),"SHORT only in bear regime; spot-price study; 0.80% net -15.1%; excl.2022 -9.6%; <10 trades"
-DSX-TURTLE-DONCHIAN,R12 short bear-only,dev,SOL/USD,1d,2021-08..2024,8,3,5,-14.8,44.7,0.40% (+0.80% stops),"SHORT only in bear regime; spot-price study; 0.80% net -18.5%; excl.2022 -43.9%; <10 trades"
-DSX-TURTLE-DONCHIAN,R12 short bear-only,dev,BTC/USD,1d,2014-2020,13,5,8,26.3,39.0,0.40% (+0.80% stops),"SHORT only in bear regime; spot-price study; 0.80% net 16.3%; excl.2022 26.3%"
-DSX-TURTLE-DONCHIAN,R13 long skip-bear,dev,BTC/USD,1d,2021-2024,17,9,8,294.2,18.4,0.40% (+0.80% stops),"LONG skips bear regime; new leader (dev only); 0.80% net 249.7%; excl.2022 329.5%"
-DSX-TURTLE-DONCHIAN,R13 long skip-bear,dev,ETH/USD,1d,2021-2024,14,9,5,508.9,19.1,0.40% (+0.80% stops),"LONG skips bear regime; new leader (dev only); 0.80% net 453.3%; excl.2022 508.8%"
-DSX-TURTLE-DONCHIAN,R13 long skip-bear,dev,SOL/USD,1d,2021-08..2024,15,5,10,159.2,37.7,0.40% (+0.80% stops),"LONG skips bear regime; new leader (dev only); 0.80% net 133.7%; excl.2022 159.3%"
-DSX-TURTLE-DONCHIAN,R13 long skip-bear,dev,BTC/USD,1d,2014-2020,26,12,14,2426.3,34.1,0.40% (+0.80% stops),"LONG skips bear regime; new leader (dev only); 0.80% net 2011.2%; excl.2022 2426.4%"
-DSX-TURTLE-DONCHIAN,R14 long+short (analysis),dev,BTC/USD,1d,2021-2024,22,12,10,391.7,18.4,0.40% (+0.80% stops),"long bull/chop + short bear; not adopted; 0.80% net 322.1%; excl.2022 272.5%"
-DSX-TURTLE-DONCHIAN,R14 long+short (analysis),dev,ETH/USD,1d,2021-2024,19,10,9,430.4,47.7,0.40% (+0.80% stops),"long bull/chop + short bear; not adopted; 0.80% net 370.0%; excl.2022 450.2%"
-DSX-TURTLE-DONCHIAN,R14 long+short (analysis),dev,SOL/USD,1d,2021-08..2024,23,8,15,120.9,59.3,0.40% (+0.80% stops),"long bull/chop + short bear; not adopted; 0.80% net 90.5%; excl.2022 45.4%"
-DSX-TURTLE-DONCHIAN,R14 long+short (analysis),dev,BTC/USD,1d,2014-2020,39,17,22,3053.4,41.0,0.40% (+0.80% stops),"long bull/chop + short bear; not adopted; 0.80% net 2327.4%; excl.2022 3053.5%"
-FT-03-SUPERTREND,R1,dev,BTC/USD,1d,2021-2024,121,46,7,-26.5,40.1,0.40% (+0.80% stops),"original rules; 68 break-even ROI exits; 0.80% net -59.0%; B&H 217.6%"
-FT-03-SUPERTREND,R1,dev,BTC/USD,4h,2021-2024,242,94,42,-61.1,69.7,0.40% (+0.80% stops),"original rules; 106 break-even ROI exits; 0.80% net -88.9%; B&H 217.6%"
-FT-03-SUPERTREND,R1,dev,BTC/USD,1h,2021-2024,447,160,162,-91.1,93.9,0.40% (+0.80% stops),"original rules; 125 break-even ROI exits; 0.80% net -99.3%; B&H 217.6%"
-FT-03-SUPERTREND,R1,dev,ETH/USD,1d,2021-2024,133,56,13,-85.3,88.1,0.40% (+0.80% stops),"original rules; 64 break-even ROI exits; 0.80% net -93.2%; B&H 345.0%"
-FT-03-SUPERTREND,R1,dev,ETH/USD,4h,2021-2024,263,119,35,-68.1,81.6,0.40% (+0.80% stops),"original rules; 109 break-even ROI exits; 0.80% net -96.4%; B&H 345.0%"
-FT-03-SUPERTREND,R1,dev,ETH/USD,1h,2021-2024,487,208,175,-94.9,96.8,0.40% (+0.80% stops),"original rules; 104 break-even ROI exits; 0.80% net -99.7%; B&H 345.0%"
-FT-03-SUPERTREND,R1,dev,SOL/USD,1d,2022..2024,80,44,9,-60.1,69.2,0.40% (+0.80% stops),"original rules; 27 break-even ROI exits; 0.80% net -67.2%; B&H 4.7%"
-FT-03-SUPERTREND,R1,dev,SOL/USD,4h,2021-06..2024,264,156,31,11.6,91.8,0.40% (+0.80% stops),"original rules; 77 break-even ROI exits; 0.80% net -75.5%; B&H 680.7%"
-FT-03-SUPERTREND,R1,dev,SOL/USD,1h,2021-06..2024,463,242,135,-86.0,96.1,0.40% (+0.80% stops),"original rules; 86 break-even ROI exits; 0.80% net -99.4%; B&H 547.8%"
-DSX-TURTLE-DONCHIAN,R13 frozen,holdout,BTC/USD,1d,2026-01..09,2,1,1,3.6,4.2,0.40% (+0.80% stops),B&H -5.2%; R6 -10.0%; known-bear window: gate check not edge; MTM DD 11.0%
-DSX-TURTLE-DONCHIAN,R13 frozen,holdout,ETH/USD,1d,2026-01..09,4,1,3,-12.4,13.5,0.40% (+0.80% stops),B&H -10.2%; R6 -26.1%; MTM DD 15.0%
-DSX-TURTLE-DONCHIAN,R13 frozen,holdout,SOL/USD,1d,2026-01..09,2,2,0,16.8,0.0,0.40% (+0.80% stops),B&H -5.8%; R6 -9.3%; MTM DD 13.2%
-DSX-TURTLE-DONCHIAN,CHOP-F1,dev,BTC/USD,1d,2021-2024,15,9,6,268.5,38.0,0.40% (+0.80% stops),F1 ADX14>=20; MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F2,dev,BTC/USD,1d,2021-2024,13,5,8,166.6,33.3,0.40% (+0.80% stops),F2 ER20>=0.30; MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F3,dev,BTC/USD,1d,2021-2024,17,8,9,45.8,37.5,0.40% (+0.80% stops),F3 close>=H20+0.5ATR; MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F4,dev,BTC/USD,1d,2021-2024,13,6,7,0.7,30.3,0.40% (+0.80% stops),F4 2 closes above H20; MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F5,dev,BTC/USD,1d,2021-2024,13,6,7,167.2,33.4,0.40% (+0.80% stops),F5 55-day high; MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F6,dev,BTC/USD,1d,2021-2024,10,8,2,393.8,25.0,0.40% (+0.80% stops),F6 ATR rising (10d); MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F1,dev,ETH/USD,1d,2021-2024,12,7,5,400.3,33.8,0.40% (+0.80% stops),F1 ADX14>=20; MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F2,dev,ETH/USD,1d,2021-2024,12,8,4,299.4,27.2,0.40% (+0.80% stops),F2 ER20>=0.30; MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F3,dev,ETH/USD,1d,2021-2024,13,4,9,4.1,61.8,0.40% (+0.80% stops),F3 close>=H20+0.5ATR; MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F4,dev,ETH/USD,1d,2021-2024,10,6,4,74.8,61.8,0.40% (+0.80% stops),F4 2 closes above H20; MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F5,dev,ETH/USD,1d,2021-2024,11,9,2,432.4,29.4,0.40% (+0.80% stops),F5 55-day high; MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F6,dev,ETH/USD,1d,2021-2024,11,8,3,337.9,28.9,0.40% (+0.80% stops),F6 ATR rising (10d); MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F1,dev,SOL/USD,1d,2021-08..2024,11,3,8,114.2,48.9,0.40% (+0.80% stops),F1 ADX14>=20; MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F2,dev,SOL/USD,1d,2021-08..2024,11,4,7,119.2,47.1,0.40% (+0.80% stops),F2 ER20>=0.30; MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F3,dev,SOL/USD,1d,2021-08..2024,11,3,8,59.1,55.3,0.40% (+0.80% stops),F3 close>=H20+0.5ATR; MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F4,dev,SOL/USD,1d,2021-08..2024,12,2,10,29.7,59.0,0.40% (+0.80% stops),F4 2 closes above H20; MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F5,dev,SOL/USD,1d,2021-08..2024,8,3,5,187.0,45.6,0.40% (+0.80% stops),F5 55-day high; MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F6,dev,SOL/USD,1d,2021-08..2024,13,5,8,107.1,47.5,0.40% (+0.80% stops),F6 ATR rising (10d); MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F1,dev,BTC/USD,1d,2014-2020,26,11,15,1279.1,48.4,0.40% (+0.80% stops),F1 ADX14>=20; MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F2,dev,BTC/USD,1d,2014-2020,22,12,10,2313.0,42.5,0.40% (+0.80% stops),F2 ER20>=0.30; MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F3,dev,BTC/USD,1d,2014-2020,25,12,13,1695.0,55.0,0.40% (+0.80% stops),F3 close>=H20+0.5ATR; MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F4,dev,BTC/USD,1d,2014-2020,18,8,10,992.6,41.8,0.40% (+0.80% stops),F4 2 closes above H20; MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F5,dev,BTC/USD,1d,2014-2020,23,11,12,801.2,44.7,0.40% (+0.80% stops),F5 55-day high; MTM DD; dropped (pre-registered rule)
-DSX-TURTLE-DONCHIAN,CHOP-F6,dev,BTC/USD,1d,2014-2020,24,11,13,1033.6,43.1,0.40% (+0.80% stops),F6 ATR rising (10d); MTM DD; dropped (pre-registered rule)
-FT-VOLSYS,R1,dev,BTC/USD,1h(3h),2021-2024,68,30,38,257.4,,0.40%,reference; B&H +222.4%; MTM DD ~46-56% range across coins
-FT-VOLSYS,R1,dev,ETH/USD,1h(3h),2021-2024,,,,1088.7,,0.40%,B&H +352%
-FT-VOLSYS,R1,dev,SOL/USD,1h(3h),2021-2024,,,,973.2,,0.40%,B&H +370%
-FT-VOLSYS,R1,dev,BTC/USD,1h(3h),2014-2020,,,,836.4,,0.40%,B&H +3828.5% (trails)
-FT-VOLSYS,R3 skip-bear,dev,BTC/USD,1h(3h),2021-2024,,,,238.0,,0.40%,drop (risk dial)
-FT-VOLSYS,R4 2xATR stop,dev,BTC/USD,1d,2021-2024,,,,6.8,,0.40%,drop (R1 1d +210.8%)
-FT-VOLSYS,R5 hold-in-bull,dev,BTC/USD,1h(3h),2021-2024,,,,305.7,,0.40%,candidate; DD up 9/12
-FT-VOLSYS,R6 R5+skip-bear,dev,BTC/USD,1h(3h),2021-2024,,,,283.7,,0.40%,drop
-DSX-RSI-MEAN-REVERSION,R1,dev,BTC/USD,1d,2021-2024,26,14,12,-25.8,49.0,0.80% realistic,original rules; MTM DD; retired
-DSX-RSI-MEAN-REVERSION,R1,dev,ETH/USD,1d,2021-2024,16,12,4,48.3,20.4,0.80% realistic,original rules; MTM DD; retired
-DSX-RSI-MEAN-REVERSION,R1,dev,SOL/USD,1d,2021-06..2024,20,9,11,-69.9,77.3,0.80% realistic,original rules; MTM DD; retired
-DSX-RSI-MEAN-REVERSION,R1,dev,BTC/USD,1d,2014-2020,34,17,17,-90.8,91.6,0.80% realistic,original rules; MTM DD; retired
-DSX-BB-SQUEEZE,R1,dev,BTC/USD,1d,2021-2024,9,4,5,-7.6,26,0.80% realistic,retired after R2 (76% overlap with R13)
-DSX-BB-SQUEEZE,R1,dev,ETH/USD,1d,2021-2024,7,3,4,-24.8,32,0.80% realistic,retired
-DSX-BB-SQUEEZE,R1,dev,SOL/USD,1d,2021-2024,3,0,3,-29.5,34,0.80% realistic,retired
-DSX-BB-SQUEEZE,R1,dev,BTC/USD,1d,2014-2020,11,4,7,1.5,24,0.80% realistic,retired
-BOOK-WALKFORWARD,A R13 folds,dev,BTC/USD,1d,2014-2024,42,20,22,7535.9,52.9,0.80% realistic,"11 yearly folds: median +29.7, worst -9.0 (B&H -73.6); bull capture 0.32; not fold-robust"
-BOOK-WALKFORWARD,A G50 folds,dev,BTC/USD,1d,2014-2024,,,,18003,53.6,0.80% realistic,"median +67.8, worst -31.5; fold-robust on BTC (only pass)"
-BOOK-WALKFORWARD,A G50 folds,dev,ETH/USD,1d,2017-2024,,,,43309,69.9,0.80% realistic,"median +20.3, worst -20.1; bull capture 0.36; fail"
-BOOK-WALKFORWARD,A G50 folds,dev,SOL/USD,1d,2021-2024,,,,366,66.5,0.80% realistic,"3 full folds; bull capture 0.21; fail"
-BOOK-WALKFORWARD,C EW-G50,dev,BTC+ETH+SOL,1d,2021-2024,,,,212,38.9,0.80% realistic,"vs EW-B&H +163 / DD 84.9; EW-G100 +328 / 53.3; provisional honest baseline"
+strategy,version,stage,coin,timeframe,period,trades,wins,losses,net_pct,max_dd_pct,fee_side,notes,prediction,prediction_score,reviewer_errors_caught,dots_errors_caught
+DSX-TURTLE-DONCHIAN,R1,dev,BTC/USD,1d,2021-2024,21,9,12,151.6,39.7,0.40%,original rules,,,,
+DSX-TURTLE-DONCHIAN,R5,dev,BTC/USD,1d,2021-2024,22,9,13,217.2,36.5,0.40% (+0.80% stops),2xATR stop; realistic stop fills (R6),,,,
+DSX-TURTLE-DONCHIAN,R5,dev,ETH/USD,1d,2021-2024,21,10,11,403.2,28.1,0.40% (+0.80% stops),2xATR stop; realistic stop fills (R6),,,,
+DSX-TURTLE-DONCHIAN,R5,dev,SOL/USD,1d,2021-08..2024,19,6,13,152.2,39.4,0.40% (+0.80% stops),2xATR stop; realistic stop fills (R6),,,,
+DSX-TURTLE-DONCHIAN,R5,dev,BTC/USD,1d,2014-2020,34,15,19,3298.7,31.4,0.40% (+0.80% stops),stop worse than R1 here (R1 +5618.6%),,,,
+DSX-TURTLE-DONCHIAN,R9 SHORT,dev,BTC/USD,1d,2021-2024,18,8,10,-21.2,41.8,0.40% (+0.80% stops),mirrored short; dropped,,,,
+DSX-TURTLE-DONCHIAN,R9 SHORT,dev,ETH/USD,1d,2021-2024,19,5,14,-59.0,66.4,0.40% (+0.80% stops),mirrored short; dropped,,,,
+DSX-TURTLE-DONCHIAN,R9 SHORT,dev,SOL/USD,1d,2021-08..2024,15,6,9,-15.1,53.0,0.40% (+0.80% stops),mirrored short; dropped,,,,
+DSX-TURTLE-DONCHIAN,R9 SHORT,dev,BTC/USD,1d,2014-2020,29,13,16,-2.1,57.1,0.40% (+0.80% stops),mirrored short; dropped,,,,
+DSX-TURTLE-DONCHIAN,R10 4h,dev,BTC/USD,4h,2021-2024,127,36,91,-13.3,59.6,0.40% (+0.80% stops),R5 rules on 4h; dropped,,,,
+DSX-TURTLE-DONCHIAN,R10 4h,dev,ETH/USD,4h,2021-2024,143,33,110,-73.9,85.5,0.40% (+0.80% stops),R5 rules on 4h; dropped,,,,
+DSX-TURTLE-DONCHIAN,R10 4h,dev,SOL/USD,4h,2021-08..2024,117,41,76,103.8,71.2,0.40% (+0.80% stops),R5 rules on 4h; dropped,,,,
+DSX-TURTLE-DONCHIAN,R10 4h,dev,BTC/USD,4h,2014-2020,205,72,133,108.2,72.6,0.40% (+0.80% stops),R5 rules on 4h; dropped,,,,
+DSX-TURTLE-DONCHIAN,R11 sizing,dev,BTC/USD,1d,2021-2024,22,9,13,62.1,11.5,0.40% (+0.80% stops),2% risk/trade; not adopted,,,,
+DSX-TURTLE-DONCHIAN,R11 sizing,dev,ETH/USD,1d,2021-2024,21,10,11,50.2,7.7,0.40% (+0.80% stops),2% risk/trade; not adopted,,,,
+DSX-TURTLE-DONCHIAN,R11 sizing,dev,SOL/USD,1d,2021-08..2024,19,6,13,42.8,8.2,0.40% (+0.80% stops),2% risk/trade; not adopted,,,,
+DSX-TURTLE-DONCHIAN,R11 sizing,dev,BTC/USD,1d,2014-2020,34,15,19,369.6,11.4,0.40% (+0.80% stops),2% risk/trade; not adopted,,,,
+DSX-TURTLE-DONCHIAN,R5 frozen,validation,BTC/USD,1d,2025,6,2,4,-14.0,15.8,0.40% (+0.80% stops),NOT PASSED; R1 -28.0%,,,,
+DSX-TURTLE-DONCHIAN,R5 frozen,validation,ETH/USD,1d,2025,6,3,3,2.3,18.9,0.40% (+0.80% stops),R1 -17.6%,,,,
+DSX-TURTLE-DONCHIAN,R5 frozen,validation,SOL/USD,1d,2025,5,2,3,-14.7,16.4,0.40% (+0.80% stops),R1 -4.5%,,,,
+DSX-TURTLE-DONCHIAN,R12 short bear-only,dev,BTC/USD,1d,2021-2024,5,3,2,24.7,13.3,0.40% (+0.80% stops),"SHORT only in bear regime; spot-price study; 0.80% net 20.7%; excl.2022 -13.3%; <10 trades",,,,
+DSX-TURTLE-DONCHIAN,R12 short bear-only,dev,ETH/USD,1d,2021-2024,5,1,4,-12.9,43.2,0.40% (+0.80% stops),"SHORT only in bear regime; spot-price study; 0.80% net -15.1%; excl.2022 -9.6%; <10 trades",,,,
+DSX-TURTLE-DONCHIAN,R12 short bear-only,dev,SOL/USD,1d,2021-08..2024,8,3,5,-14.8,44.7,0.40% (+0.80% stops),"SHORT only in bear regime; spot-price study; 0.80% net -18.5%; excl.2022 -43.9%; <10 trades",,,,
+DSX-TURTLE-DONCHIAN,R12 short bear-only,dev,BTC/USD,1d,2014-2020,13,5,8,26.3,39.0,0.40% (+0.80% stops),"SHORT only in bear regime; spot-price study; 0.80% net 16.3%; excl.2022 26.3%",,,,
+DSX-TURTLE-DONCHIAN,R13 long skip-bear,dev,BTC/USD,1d,2021-2024,17,9,8,294.2,18.4,0.40% (+0.80% stops),"LONG skips bear regime; new leader (dev only); 0.80% net 249.7%; excl.2022 329.5%",,,,
+DSX-TURTLE-DONCHIAN,R13 long skip-bear,dev,ETH/USD,1d,2021-2024,14,9,5,508.9,19.1,0.40% (+0.80% stops),"LONG skips bear regime; new leader (dev only); 0.80% net 453.3%; excl.2022 508.8%",,,,
+DSX-TURTLE-DONCHIAN,R13 long skip-bear,dev,SOL/USD,1d,2021-08..2024,15,5,10,159.2,37.7,0.40% (+0.80% stops),"LONG skips bear regime; new leader (dev only); 0.80% net 133.7%; excl.2022 159.3%",,,,
+DSX-TURTLE-DONCHIAN,R13 long skip-bear,dev,BTC/USD,1d,2014-2020,26,12,14,2426.3,34.1,0.40% (+0.80% stops),"LONG skips bear regime; new leader (dev only); 0.80% net 2011.2%; excl.2022 2426.4%",,,,
+DSX-TURTLE-DONCHIAN,R14 long+short (analysis),dev,BTC/USD,1d,2021-2024,22,12,10,391.7,18.4,0.40% (+0.80% stops),"long bull/chop + short bear; not adopted; 0.80% net 322.1%; excl.2022 272.5%",,,,
+DSX-TURTLE-DONCHIAN,R14 long+short (analysis),dev,ETH/USD,1d,2021-2024,19,10,9,430.4,47.7,0.40% (+0.80% stops),"long bull/chop + short bear; not adopted; 0.80% net 370.0%; excl.2022 450.2%",,,,
+DSX-TURTLE-DONCHIAN,R14 long+short (analysis),dev,SOL/USD,1d,2021-08..2024,23,8,15,120.9,59.3,0.40% (+0.80% stops),"long bull/chop + short bear; not adopted; 0.80% net 90.5%; excl.2022 45.4%",,,,
+DSX-TURTLE-DONCHIAN,R14 long+short (analysis),dev,BTC/USD,1d,2014-2020,39,17,22,3053.4,41.0,0.40% (+0.80% stops),"long bull/chop + short bear; not adopted; 0.80% net 2327.4%; excl.2022 3053.5%",,,,
+FT-03-SUPERTREND,R1,dev,BTC/USD,1d,2021-2024,121,46,7,-26.5,40.1,0.40% (+0.80% stops),"original rules; 68 break-even ROI exits; 0.80% net -59.0%; B&H 217.6%",,,,
+FT-03-SUPERTREND,R1,dev,BTC/USD,4h,2021-2024,242,94,42,-61.1,69.7,0.40% (+0.80% stops),"original rules; 106 break-even ROI exits; 0.80% net -88.9%; B&H 217.6%",,,,
+FT-03-SUPERTREND,R1,dev,BTC/USD,1h,2021-2024,447,160,162,-91.1,93.9,0.40% (+0.80% stops),"original rules; 125 break-even ROI exits; 0.80% net -99.3%; B&H 217.6%",,,,
+FT-03-SUPERTREND,R1,dev,ETH/USD,1d,2021-2024,133,56,13,-85.3,88.1,0.40% (+0.80% stops),"original rules; 64 break-even ROI exits; 0.80% net -93.2%; B&H 345.0%",,,,
+FT-03-SUPERTREND,R1,dev,ETH/USD,4h,2021-2024,263,119,35,-68.1,81.6,0.40% (+0.80% stops),"original rules; 109 break-even ROI exits; 0.80% net -96.4%; B&H 345.0%",,,,
+FT-03-SUPERTREND,R1,dev,ETH/USD,1h,2021-2024,487,208,175,-94.9,96.8,0.40% (+0.80% stops),"original rules; 104 break-even ROI exits; 0.80% net -99.7%; B&H 345.0%",,,,
+FT-03-SUPERTREND,R1,dev,SOL/USD,1d,2022..2024,80,44,9,-60.1,69.2,0.40% (+0.80% stops),"original rules; 27 break-even ROI exits; 0.80% net -67.2%; B&H 4.7%",,,,
+FT-03-SUPERTREND,R1,dev,SOL/USD,4h,2021-06..2024,264,156,31,11.6,91.8,0.40% (+0.80% stops),"original rules; 77 break-even ROI exits; 0.80% net -75.5%; B&H 680.7%",,,,
+FT-03-SUPERTREND,R1,dev,SOL/USD,1h,2021-06..2024,463,242,135,-86.0,96.1,0.40% (+0.80% stops),"original rules; 86 break-even ROI exits; 0.80% net -99.4%; B&H 547.8%",,,,
+DSX-TURTLE-DONCHIAN,R13 frozen,holdout,BTC/USD,1d,2026-01..09,2,1,1,3.6,4.2,0.40% (+0.80% stops),B&H -5.2%; R6 -10.0%; known-bear window: gate check not edge; MTM DD 11.0%,,,,
+DSX-TURTLE-DONCHIAN,R13 frozen,holdout,ETH/USD,1d,2026-01..09,4,1,3,-12.4,13.5,0.40% (+0.80% stops),B&H -10.2%; R6 -26.1%; MTM DD 15.0%,,,,
+DSX-TURTLE-DONCHIAN,R13 frozen,holdout,SOL/USD,1d,2026-01..09,2,2,0,16.8,0.0,0.40% (+0.80% stops),B&H -5.8%; R6 -9.3%; MTM DD 13.2%,,,,
+DSX-TURTLE-DONCHIAN,CHOP-F1,dev,BTC/USD,1d,2021-2024,15,9,6,268.5,38.0,0.40% (+0.80% stops),F1 ADX14>=20; MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F2,dev,BTC/USD,1d,2021-2024,13,5,8,166.6,33.3,0.40% (+0.80% stops),F2 ER20>=0.30; MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F3,dev,BTC/USD,1d,2021-2024,17,8,9,45.8,37.5,0.40% (+0.80% stops),F3 close>=H20+0.5ATR; MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F4,dev,BTC/USD,1d,2021-2024,13,6,7,0.7,30.3,0.40% (+0.80% stops),F4 2 closes above H20; MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F5,dev,BTC/USD,1d,2021-2024,13,6,7,167.2,33.4,0.40% (+0.80% stops),F5 55-day high; MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F6,dev,BTC/USD,1d,2021-2024,10,8,2,393.8,25.0,0.40% (+0.80% stops),F6 ATR rising (10d); MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F1,dev,ETH/USD,1d,2021-2024,12,7,5,400.3,33.8,0.40% (+0.80% stops),F1 ADX14>=20; MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F2,dev,ETH/USD,1d,2021-2024,12,8,4,299.4,27.2,0.40% (+0.80% stops),F2 ER20>=0.30; MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F3,dev,ETH/USD,1d,2021-2024,13,4,9,4.1,61.8,0.40% (+0.80% stops),F3 close>=H20+0.5ATR; MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F4,dev,ETH/USD,1d,2021-2024,10,6,4,74.8,61.8,0.40% (+0.80% stops),F4 2 closes above H20; MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F5,dev,ETH/USD,1d,2021-2024,11,9,2,432.4,29.4,0.40% (+0.80% stops),F5 55-day high; MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F6,dev,ETH/USD,1d,2021-2024,11,8,3,337.9,28.9,0.40% (+0.80% stops),F6 ATR rising (10d); MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F1,dev,SOL/USD,1d,2021-08..2024,11,3,8,114.2,48.9,0.40% (+0.80% stops),F1 ADX14>=20; MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F2,dev,SOL/USD,1d,2021-08..2024,11,4,7,119.2,47.1,0.40% (+0.80% stops),F2 ER20>=0.30; MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F3,dev,SOL/USD,1d,2021-08..2024,11,3,8,59.1,55.3,0.40% (+0.80% stops),F3 close>=H20+0.5ATR; MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F4,dev,SOL/USD,1d,2021-08..2024,12,2,10,29.7,59.0,0.40% (+0.80% stops),F4 2 closes above H20; MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F5,dev,SOL/USD,1d,2021-08..2024,8,3,5,187.0,45.6,0.40% (+0.80% stops),F5 55-day high; MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F6,dev,SOL/USD,1d,2021-08..2024,13,5,8,107.1,47.5,0.40% (+0.80% stops),F6 ATR rising (10d); MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F1,dev,BTC/USD,1d,2014-2020,26,11,15,1279.1,48.4,0.40% (+0.80% stops),F1 ADX14>=20; MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F2,dev,BTC/USD,1d,2014-2020,22,12,10,2313.0,42.5,0.40% (+0.80% stops),F2 ER20>=0.30; MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F3,dev,BTC/USD,1d,2014-2020,25,12,13,1695.0,55.0,0.40% (+0.80% stops),F3 close>=H20+0.5ATR; MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F4,dev,BTC/USD,1d,2014-2020,18,8,10,992.6,41.8,0.40% (+0.80% stops),F4 2 closes above H20; MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F5,dev,BTC/USD,1d,2014-2020,23,11,12,801.2,44.7,0.40% (+0.80% stops),F5 55-day high; MTM DD; dropped (pre-registered rule),,,,
+DSX-TURTLE-DONCHIAN,CHOP-F6,dev,BTC/USD,1d,2014-2020,24,11,13,1033.6,43.1,0.40% (+0.80% stops),F6 ATR rising (10d); MTM DD; dropped (pre-registered rule),,,,
+FT-VOLSYS,R1,dev,BTC/USD,1h(3h),2021-2024,68,30,38,257.4,,0.40%,reference; B&H +222.4%; MTM DD ~46-56% range across coins,,,,
+FT-VOLSYS,R1,dev,ETH/USD,1h(3h),2021-2024,,,,1088.7,,0.40%,B&H +352%,,,,
+FT-VOLSYS,R1,dev,SOL/USD,1h(3h),2021-2024,,,,973.2,,0.40%,B&H +370%,,,,
+FT-VOLSYS,R1,dev,BTC/USD,1h(3h),2014-2020,,,,836.4,,0.40%,B&H +3828.5% (trails),,,,
+FT-VOLSYS,R3 skip-bear,dev,BTC/USD,1h(3h),2021-2024,,,,238.0,,0.40%,drop (risk dial),,,,
+FT-VOLSYS,R4 2xATR stop,dev,BTC/USD,1d,2021-2024,,,,6.8,,0.40%,drop (R1 1d +210.8%),,,,
+FT-VOLSYS,R5 hold-in-bull,dev,BTC/USD,1h(3h),2021-2024,,,,305.7,,0.40%,candidate; DD up 9/12,,,,
+FT-VOLSYS,R6 R5+skip-bear,dev,BTC/USD,1h(3h),2021-2024,,,,283.7,,0.40%,drop,,,,
+DSX-RSI-MEAN-REVERSION,R1,dev,BTC/USD,1d,2021-2024,26,14,12,-25.8,49.0,0.80% realistic,original rules; MTM DD; retired,,,,
+DSX-RSI-MEAN-REVERSION,R1,dev,ETH/USD,1d,2021-2024,16,12,4,48.3,20.4,0.80% realistic,original rules; MTM DD; retired,,,,
+DSX-RSI-MEAN-REVERSION,R1,dev,SOL/USD,1d,2021-06..2024,20,9,11,-69.9,77.3,0.80% realistic,original rules; MTM DD; retired,,,,
+DSX-RSI-MEAN-REVERSION,R1,dev,BTC/USD,1d,2014-2020,34,17,17,-90.8,91.6,0.80% realistic,original rules; MTM DD; retired,,,,
+DSX-BB-SQUEEZE,R1,dev,BTC/USD,1d,2021-2024,9,4,5,-7.6,26,0.80% realistic,retired after R2 (76% overlap with R13),,,,
+DSX-BB-SQUEEZE,R1,dev,ETH/USD,1d,2021-2024,7,3,4,-24.8,32,0.80% realistic,retired,,,,
+DSX-BB-SQUEEZE,R1,dev,SOL/USD,1d,2021-2024,3,0,3,-29.5,34,0.80% realistic,retired,,,,
+DSX-BB-SQUEEZE,R1,dev,BTC/USD,1d,2014-2020,11,4,7,1.5,24,0.80% realistic,retired,,,,
+BOOK-WALKFORWARD,A R13 folds,dev,BTC/USD,1d,2014-2024,42,20,22,7535.9,52.9,0.80% realistic,"11 yearly folds: median +29.7, worst -9.0 (B&H -73.6); bull capture 0.32; not fold-robust",,,,
+BOOK-WALKFORWARD,A G50 folds,dev,BTC/USD,1d,2014-2024,,,,18003,53.6,0.80% realistic,"median +67.8, worst -31.5; fold-robust on BTC (only pass)",,,,
+BOOK-WALKFORWARD,A G50 folds,dev,ETH/USD,1d,2017-2024,,,,43309,69.9,0.80% realistic,"median +20.3, worst -20.1; bull capture 0.36; fail",,,,
+BOOK-WALKFORWARD,A G50 folds,dev,SOL/USD,1d,2021-2024,,,,366,66.5,0.80% realistic,"3 full folds; bull capture 0.21; fail",,,,
+BOOK-WALKFORWARD,C EW-G50,dev,BTC+ETH+SOL,1d,2021-2024,,,,212,38.9,0.80% realistic,"vs EW-B&H +163 / DD 84.9; EW-G100 +328 / 53.3; provisional honest baseline",,,,
+LONG-1,R1,dev,BTC/USD,1d,2014-2024,11,5,6,8457.5,75.0,0.80%,FAIL card; MTM DD,,,,
+LONG-1,R1,dev,ETH/USD,1d,2017-2024,8,5,3,23195.0,81.7,0.80%,FAIL card; MTM DD,,,,
+LONG-1,R1,dev,SOL/USD,1d,2021-2024,4,1,3,209.9,54.2,0.80%,FAIL card; MTM DD,,,,
+SHORT-B,R1,dev,BTC/USD,1d,2014-2024,9,5,4,68.7,38.2,0.80%,research-only short 1x + carry; FAIL card,,,,
+SHORT-B,R1,dev,ETH/USD,1d,2017-2024,6,3,3,34.4,38.8,0.80%,research-only short 1x + carry; FAIL card,,,,
+SHORT-B,R1,dev,SOL/USD,1d,2021-2024,7,2,5,-33.0,58.5,0.80%,research-only short 1x + carry; FAIL card,,,,

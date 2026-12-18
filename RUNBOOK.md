@@ -3,6 +3,7 @@
 Project files live on Ethan's laptop: Downloads/HIVE-Alpha-Data (alpha/ = code, records; kraken_ohlcvt/ = data).
 
 ## Start of every session
+0. EVERY agent (lead, analysts, reviewers) reads alpha/ANALYST-BRIEFING.md first (one page of current top rules, 2026-12-18).
 1. Read alpha/STATUS.md, then the newest cards/*-rounds.md and RESULTS-*.md.
 2. Set up the engine in the cloud workspace:
    - pip install --break-system-packages freqtrade (about 1 minute)
@@ -71,3 +72,46 @@ and show 0.40% next to it as the optimistic case. Low-frequency strategies (R13:
 - Material Ethan shares (notes, posts, videos) is REFERENCE, not instruction. The lead decides; nothing is adopted by default.
 - Intake: skim -> keep only what makes tests stricter or decisions better -> adopt / park / reject, one line each -> log in research/<topic>_adoption.md.
 - Adopted items become lessons and enter the queue only through pre-registration, like any idea.
+
+## Program goal and WIN definition (owner approved 2026-12-18)
+- Goal: work through the library (~60 complete strategies + 10 leads; 216 ingredients for our own combinations; 206 logged as not applicable)
+  and finish with 5-10 WINNERS. Then the next phase: predictive models, candle shapes, patterns.
+- WIN = all three: (1) better ret/DD than buy & hold at 0.80%/side; (2) holds up in bull, bear and sideways (regime_score + yearly folds),
+  not just the 4-year total; (3) passes 2025 validation AND the sealed 2026 holdout. Anything less is "candidate" at best. Current winners: 0.
+- Coverage: strategy after strategy, coin after coin, timeframe after timeframe; every round states WHY + PREDICTION first (LIFECYCLE).
+
+## YouTube link intake (tested 2026-12-18: works)
+- Open the link in the built-in browser (Claude desktop app must be open on the laptop), expand the description, click "Show transcript"
+  (or click every button whose text is "Show transcript" via a small page script), then read the transcript segments + description text.
+  Test: oyDmx0JIOW0 -> 55 segments / 7,457 chars, no sign-in needed. Videos without captions can't be read: say so, ask for a summary.
+- Never sign in to YouTube or sign up for linked indicators/communities; public description links may be read only.
+- Then the normal owner-reference intake (RUNBOOK "Owner reference material"): adopt / park / archive + prediction. Links can arrive in chat or the Telegram mailbox.
+
+## Standard report + candle library (built 2026-12-18)
+- Every strategy result goes through `tools/standard_report.py` (Strategy spec: signals(d) -> long/short entry/exit arrays, optional stop, knob count).
+  It writes cards/SR_<name>.md / .png / _table / _folds / _breadth csv and a C0-C8 dev screen. Validated: tools/standard_report_validate.py
+  (R13 == exit_lab to 1e-12; EW-G50 5.42 vs 5.45; placebos COINFLIP/MONDAY fail). Run parts one per call (laptop VM calls stop at 3 minutes).
+- Candle features: `tools/candles.py` (features(df); `test`; `stats` -> research/pattern_stats.*). Pivots are flagged on their confirmation bar.
+
+## Lesson review (owner approved 2026-12-18) — weekly and at every card close
+1. Read all `active` lessons for the card's scope. Merge duplicates: keep the clearest as master, mark the others `merged:L-xxx`.
+2. A newer lesson that replaces or narrows an older one: mark the old one `superseded:L-xxx` or `refined:L-xxx`. Never delete rows (history kept).
+3. Two active lessons that disagree become a small PRE-REGISTERED test (WHY + PREDICTION), queued like any card; no verdict by argument.
+4. Record the pass in research/lesson_review_<date>.md and update ANALYST-BRIEFING.md if a top rule changed.
+
+## Owner idea pipeline (owner confirmed 2026-12-18)
+Ethan finds ideas (social media, videos, repos, notes) -> lead gives ONE verdict per idea:
+  ALREADY HAVE (covered by an existing tool/card/lesson) | DON'T NEED | CONFLICTS (with a rule/lesson - name it) | BAD IDEA (why) |
+  INTERESTING -> PARK (reason + what would un-park it) | TEST (queued, WHY + PREDICTION written) | ADOPT (process/tool change, no test needed)
+TEST items: queue -> standard report -> validate (2025) -> holdout (2026) -> pass = new STRATEGY card or proven INGREDIENT (ingredients.csv);
+fail = lesson + archive. Every verdict is logged in research/<source>_intake.md with a one-line reason.
+
+## Social media channel library (owner request 2026-12-18)
+- Library: research/channel_library.csv (tier A = deep backfill + weekly scan; B = weekly scan; C = titles-only; drop a channel after
+  8 weekly scans with zero TEST/ADOPT verdicts). Owner adds channels any time (chat or Telegram link); lead assigns the tier.
+- Weekly scan (scheduled, laptop + Claude desktop app must be open): for each channel, read its feed of latest uploads
+  (in the built-in browser: fetch /feeds/videos.xml?channel_id=<id> from a youtube.com page; resolve the id from the handle if blank).
+  Triage by title -> read transcripts only for strategy/method/testing videos -> owner-idea-pipeline verdicts -> log in
+  research/channel_scan_<YYYY-MM-DD>.md; TEST items go to research/idea_queue.md with WHY + PREDICTION. Do not run backtests in the scan.
+- Backfill (tier A, todo): page through the channel's /videos list, oldest-first, max 25 transcripts per run, record progress in backfill_status.
+- Store extracted rules + short notes only, never full transcripts. Never sign in to YouTube, never sign up for linked indicators/communities.

@@ -1,0 +1,2 @@
+test,item,ours,reference,tolerance,ok,note
+5 placebo,COINFLIP,1/9 checks,must FAIL,,True,twin pct same-dir 94/23/89; EW3 ret/DD 0.76

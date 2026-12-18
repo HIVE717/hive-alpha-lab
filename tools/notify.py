@@ -2,7 +2,18 @@
 usage: python3 tools/notify.py "text"            (or pipe text on stdin)
        python3 tools/notify.py --photo chart.png [--caption "text"]   (Telegram sendPhoto; caption max 1024 chars)
 Reads secrets from ../secrets (never commit or print them). Learns the chat id from getUpdates the first time."""
-import json, sys, uuid, urllib.request, urllib.parse, pathlib
+import json, sys, uuid, urllib.request, urllib.parse, pathlib, datetime
+OUTBOX = pathlib.Path(__file__).resolve().parents[1] / "research" / "outbox.md"
+def log_out(kind, text):
+    """Append every SENT message / photo caption to research/outbox.md (owner request 2026-12-18). Text only; never secrets."""
+    try:
+        from zoneinfo import ZoneInfo; now = datetime.datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d %H:%M PT")
+    except Exception:
+        now = datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
+    new = not OUTBOX.exists()
+    with open(OUTBOX, "a", encoding="utf-8") as f:
+        if new: f.write("# Telegram outbox — every message HIVE Alpha sent to Ethan (written by tools/notify.py)\n\n")
+        f.write(f"## {now} — {kind}\n\n{text.strip()}\n\n")
 S = pathlib.Path(__file__).resolve().parents[2] / "secrets"
 tok = (S / "telegram_token.txt").read_text().strip()
 def call(m, **p):
@@ -27,8 +38,10 @@ a = sys.argv[1:]
 if a and a[0] == "--photo":
     cap = a[a.index("--caption")+1] if "--caption" in a else ""
     r = send_photo(cid, a[1], cap); print("sent photo" if r.get("ok") else "failed: " + str(r.get("description")))
+    if r.get("ok"): log_out(f"photo {pathlib.Path(a[1]).name}", cap or "(no caption)")
     sys.exit(0)
 text = " ".join(a) or sys.stdin.read()
 for i in range(0, len(text), 4000):
     call("sendMessage", chat_id=cid, text=text[i:i+4000])
+log_out("message", text)
 print("sent")

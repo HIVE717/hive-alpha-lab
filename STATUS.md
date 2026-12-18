@@ -1,6 +1,6 @@
 # HIVE Alpha — STATUS (read this first every session)
 
-Owner: Ethan · Lead/builder: Claude · Last updated: 2026-12-17 (overnight scheduled session — see bottom)
+Owner: Ethan · Lead/builder: Claude · Last updated: 2026-12-17 ~21:30 PT (scheduled daily research session — see bottom)
 
 ## Goal
 A 24/7 crypto trading system that backtests, shadow-trades, paper-trades and trades live; learns from
@@ -281,3 +281,34 @@ anything LIVE; any leverage or short selling with real money; deleting Ethan's f
   ingredient). No return edge has passed breadth + review yet. Open: sideways weak spot (Hermes asked for ideas, #22); alt-specific risk control.
 - Next (nightly/tomorrow): (1) read Hermes #22 + DOTS; (2) a "simple core" check: gated equal-weight BTC+ETH(+SOL) core vs G50 vs B&H on development and
   breadth, as the honest baseline portfolio; (3) only pre-registered new ideas with breadth tests built in.
+
+## Update 2026-12-17 ~18:50 — owner ML notes reviewed; 4 process upgrades adopted
+- Ethan sent 20 pages of ML/DL notes. Memo: research/ml_notes_adoption.md. Lessons L-082..L-085.
+- ADOPTED: walk-forward yearly folds; knob count on every card; confusion matrix for signals; threshold sweeps.
+- PARKED: one pre-registered small model (logistic/random forest) for big-move prediction, walk-forward only, low prior.
+- REJECTED for now: deep learning, LSTM, RL, NLP (too little data / no feed).
+- Next (nightly): (1) walk-forward folds for R13, G100 and the gated core on BTC 2014-24, ETH 2017-24, SOL 2021-24 (development data only);
+  (2) confusion matrix for the bear gate (drawdowns avoided vs rallies missed). Then the "simple core" baseline as planned.
+
+## Update 2026-12-17 ~21:30 PT — scheduled daily session: walk-forward folds, gate confusion matrix, honest baseline (card BOOK-WALKFORWARD)
+- Start checks: Telegram inbox empty; DOTS only acked (waiting for a rotation freeze packet that will not come — rotation FAILED); Hermes posted Idea 1
+  (#22: keep chop-day R13 entries only when close > SMA200). Lead decision: PARKED, not run — R13 tuning on development data is closed (L-048); eligible later
+  only as a NEW card on breadth coins / post-Sep-2026 data with Hermes's pre-registration as written. Replies posted on both channels.
+- Pre-registered first: research/walk_forward.md. New tools: walk_forward.py, gate_confusion.py, simple_core.py. Card: cards/BOOK-WALKFORWARD-rounds.md.
+- **A Walk-forward folds (0.80%):** no frozen sleeve is fold-robust on all 3 coins; G50 passes on BTC only (11 folds). R13 worst year -9/-18/-19% vs B&H
+  -74/-83/-94% but keeps ~1/3 of up years; G100 lost 55% in BTC 2018. Weak spot = bull capture on ETH/SOL. (L-086)
+- **B Bear-gate confusion matrix:** lift 1.2-1.4, recall ~40%, sits out 22-30% of good 30-day windows; median ≥30% drawdown avoided = 0% (never the first leg
+  off a top); first rallies out of bears missed. SMA sweep 50-300: no better length on all 3 → SMA200 stays. Gate = "bear-tail insurance". (L-087, L-088)
+- **C Simple-core baseline:** EW gated portfolios beat EW B&H on ret/DD in both windows (3 coins 2021-24 at 0.80%: EW-G50 +212% / DD 38.9%, EW-G100 +328% / 53.3%,
+  EW-B&H +163% / 84.9%). Rule split by window → lead picks **EW-G50 as provisional honest baseline** (EW-G100 shown beside it); for DOTS advisory review. (L-089)
+- Process: episode-definition bug fixed before reading results and recorded in the pre-registration (L-090). 2025 and the 2026 holdout untouched. PAPER unchanged.
+
+## Next actions (2026-12-17 night, supersedes earlier lists)
+1. DOTS advisory review of BOOK-WALKFORWARD Round C (baseline choice EW-G50 vs EW-G100) — packet posted on the Jetpost note.
+2. New-card intake must now report: yearly folds (median + worst), ret/DD vs EW-G50 baseline, breadth test, knob count.
+3. Bull/sideways capture on ETH/SOL is the open weak spot: only pre-registered NEW cards (not R13 tuning). Candidates: Hermes Idea 1 as a breadth-coin card;
+   LONG-1 bull momentum hold (Move Hunter queue).
+4. Shorts: bear-regime short card on 2014-15, 2018, 2022 (still open). Note from Round B: a bear-gated short also misses first legs off a top.
+5. Owner decision still open: none new this session.
+- Session note: GitHub push to HIVE717/hive-alpha-lab NOT done — that repo is not attached to this scheduled task (403). Laptop files are the record of truth;
+  owner fix: in a new claude.ai chat, add both repos (hive-alpha-lab push + HIVE-alpha-claude-benchmark read) and recreate the scheduled task.

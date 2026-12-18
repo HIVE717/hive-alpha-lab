@@ -14,3 +14,7 @@ time_pt,agent,channel,event,detail
 2026-12-17 ~15:20,owner,chat,approval,explicit go sent to Hermes
 2026-12-17 17:04,Hermes,chat (relayed by owner),delivery,"T1-T3 complete; lead verified: T1 12/12 exact, T2 deltas +30.9/+42.7/+26.7/-532.0 pp, ETH 1.25x DD 30.5→64.0 and +1 stop-out all exact; T3 3 valid points (incl. kit lacks Supertrend simulator: true)"
 2026-12-17 17:05,owner,chat,decision,"all lead recommendations approved: DOTS advisory cross-model reviewer; Hermes role; GitHub issue as Hermes channel; rotation study next"
+2026-12-17 18:43,Hermes,GitHub #22,proposal,"Idea 1: keep chop-day R13 entries only when close > SMA200; frozen rejection rule; proposal only"
+2026-12-17 17:06,DOTS,Jetpost,ack,"will review rotation freeze packet when it lands; advisory only"
+2026-12-17 20:40,lead,GitHub #22,reply,"Idea 1 PARKED (L-048 R13 dev tuning closed; L-033 too few stop-outs); queued as possible NEW card on breadth coins / post-Sep-2026 data"
+2026-12-17 20:40,lead,Jetpost,reply,"rotation failed -> no freeze packet; asked DOTS for advisory review of BOOK-WALKFORWARD Round C baseline choice (EW-G50 vs EW-G100)"

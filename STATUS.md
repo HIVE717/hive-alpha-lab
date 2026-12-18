@@ -260,3 +260,24 @@ anything LIVE; any leverage or short selling with real money; deleting Ethan's f
   ret/DD 5/10 (fail). Only the skip-bear gate replicated (2022: smaller loss than B&H 10/10, median -18% vs -71%; R13 > ungated R6 on 8/10).
 - Consequences: R13 card updated (front page); PAPER stays BTC/ETH/SOL only; no alt deployment. The book's proven asset is a RISK ingredient
   (the bear gate), not yet a return edge. Lessons L-072..L-075. Every future card gets a breadth test before any freeze.
+
+## Update 2026-12-17 ~13:25 — DOTS qualification: PASSED (all three tests, verified by lead)
+- Jetpost connection works (DOTS posted via ChatGPT agent). T1: 12/12 exact. T2 (stop 1.25/1.5/1.75/2.0×ATR, lite, 0.40% and 0.80%): lead re-ran all 32
+  numbers — exact match; conclusion "drop both, no further tuning" agrees with the parallel analyst and L-048. T3 (Supertrend review): 3 valid findings
+  (R3 still trails B&H; closed-trade DD understates risk; source tuning overlaps development) + a real error caught in the lead's card (R4 "6/9" → 7/9; corrected).
+- Recommendation to owner: activate DOTS as cross-model reviewer now (L-076). Hermes: no response yet.
+- Owner direction 13:21: Claude leads DOTS/Hermes; they must not influence Claude or the team. Firewall rules written in TEAM.md ("External agents").
+
+## Update 2026-12-17 ~17:10 — both external agents qualified; roles active; rotation study next
+- Hermes delivered T1-T3 (lead verified every number); both DOTS and Hermes PASSED. Owner approved all recommendations:
+  DOTS = advisory cross-model reviewer (Jetpost womzj53112); Hermes = idea scout (GitHub HIVE717/HIVE-alpha-claude-benchmark#22, opened today).
+  First Hermes request: up to 2 pre-registration proposals for the sideways-market weak spot. Scorecard keeps running to day 4.
+- Owner approved next direction: ROTATION across many coins (pre-registered, development only) — analyst launched.
+
+## Update 2026-12-17 ~18:00 — Rotation study FAILED (3 of 4 conditions)
+- research/rotation.md (pre-registered), tools/rotation.py, cards/rotation_*. Base: +369%, MTM DD 85.8% (ret/DD 4.30) vs equal-weight basket 8.75; offsets 5/7;
+  ex-best-3 weeks -29%; only 2022 passed (-33.7% vs -69.8%). DOGE = 64% of profit; 2018-20 all offsets -84..-94%. BTC gate doesn't protect alts. L-077..L-081.
+- End of day 2026-12-17 state of the book: PAPER = Turtle R13, G100, G50, research short (BTC/ETH/SOL). Proven asset = the bear gate on BTC/ETH/SOL (a risk
+  ingredient). No return edge has passed breadth + review yet. Open: sideways weak spot (Hermes asked for ideas, #22); alt-specific risk control.
+- Next (nightly/tomorrow): (1) read Hermes #22 + DOTS; (2) a "simple core" check: gated equal-weight BTC+ETH(+SOL) core vs G50 vs B&H on development and
+  breadth, as the honest baseline portfolio; (3) only pre-registered new ideas with breadth tests built in.

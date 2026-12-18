@@ -1,5 +1,5 @@
 ingredient,proven_on,conditions_where_proven,tried_on,result,net_effect,lesson
-2xATR(14) initial stop,DSX-TURTLE R5,1d breakout entries BTC/ETH/SOL,FT-03 SUPERTREND R4,hurt 6/9 (helped ETH/SOL 1d),BTC 1d +168.7% -> +8.1%,L-020
+2xATR(14) initial stop,DSX-TURTLE R5,1d breakout entries BTC/ETH/SOL,FT-03 SUPERTREND R4,hurt 7/9 (helped ETH/SOL 1d; corrected by DOTS),BTC 1d +168.7% -> +8.1%,L-020
 Skip-bear regime gate (SMA200 rule),DSX-TURTLE R13,1d breakout longs,FT-03 SUPERTREND R6,helped 6/9,SOL 4h +132.6% -> +298.8%; BTC 1d -14.4 pp,L-021
 Let winners run (no fast ROI cap),FT-03 SUPERTREND R3,all 9 cases,—,next: check every new card's profit caps first,BTC 1d -26.5% -> +168.7%,L-019
 Realistic stop accounting (1m worst fill + 0.80%),DSX-TURTLE R6,all,FT-03 SUPERTREND R1+,standard,—,L-006

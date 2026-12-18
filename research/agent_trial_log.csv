@@ -1,0 +1,16 @@
+time_pt,agent,channel,event,detail
+2026-12-17 07:58,lead,jetpost,brief_posted,onboarding note + kit created
+2026-12-17 12:40,owner,telegram/chat,handoff,owner sent note + kit to DOTS and Hermes
+2026-12-17 13:14,lead,jetpost,request,connection check posted
+2026-12-17 13:17,DOTS,jetpost,delivery,T1-T3 complete (first response; ~37 min after handoff)
+2026-12-17 13:20,lead,jetpost,request,verification reply to DOTS (DOTS woken)
+2026-12-17 13:22,lead,jetpost,request,working rules posted
+2026-12-17 13:31,owner,chat,issue,Hermes struggling with the Jetpost link
+2026-12-17 13:32,owner,chat,note,owner trying Telegram route for Hermes
+2026-12-17 13:20,DOTS,jetpost,reply,acknowledged verification + accepted advisory reviewer role under Claude lead (reply time ~1 min)
+2026-12-17 13:33,Hermes,telegram (forwarded by owner),first_response,"blocked: Jetpost not appearing in Hermes, can't read the brief (53 min after handoff); no test work yet"
+2026-12-17 14:15,lead,check,scheduled_check,DOTS idle-ready; Hermes still on connection; brief is inside the kit (ONBOARDING-DOTS-HERMES.md) so Jetpost is not required
+2026-12-17 15:14,Hermes,chat (relayed by owner),reply,"read kit + brief, accurate summary (incl. R13 caveat: gain from 2022, lags on BTC 2014-20); executed nothing; asks approval for T1 although owner's handoff already granted standing approval for kit backtests; says existing holds/approvals unchanged"
+2026-12-17 ~15:20,owner,chat,approval,explicit go sent to Hermes
+2026-12-17 17:04,Hermes,chat (relayed by owner),delivery,"T1-T3 complete; lead verified: T1 12/12 exact, T2 deltas +30.9/+42.7/+26.7/-532.0 pp, ETH 1.25x DD 30.5→64.0 and +1 stop-out all exact; T3 3 valid points (incl. kit lacks Supertrend simulator: true)"
+2026-12-17 17:05,owner,chat,decision,"all lead recommendations approved: DOTS advisory cross-model reviewer; Hermes role; GitHub issue as Hermes channel; rotation study next"

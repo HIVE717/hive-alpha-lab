@@ -93,9 +93,9 @@ Tables: supertrend_R3_R5_table.csv, supertrend_R6_table.csv (+ trades). Developm
   → Changed ROI table removed → Net +168.7% vs -26.5% (Δ +195.2 pp, BTC 1d) → **Keep. New base.** Still below buy & hold on every coin except relative DD.
 
 ## R4 · One change vs R3: Turtle's 2xATR(14) initial stop instead of the -26.5% stop (ingredient transfer test)
-- Observed worse in 6 of 9 (better only ETH/SOL 1d). Intraday ATR is tiny, so 2xATR on 1h/4h sits inside normal noise: BTC 1h 227 stop-outs.
+- Observed worse in 7 of 9 (better only ETH/SOL 1d). [Corrected 2026-12-17: originally written as "6 of 9"; error caught by DOTS (cross-model reviewer, qualification T3).] Intraday ATR is tiny, so 2xATR on 1h/4h sits inside normal noise: BTC 1h 227 stop-outs.
   Even on BTC 1d it cut +168.7% to +8.1% (19 stop-outs): Supertrend enters after the flip, when price is already extended, so a tight stop gets hit on pullbacks.
-- Round line: Observed the Turtle stop hurts Supertrend on 6/9 cases → Learned an ingredient transfers only under the conditions where it was proven
+- Round line: Observed the Turtle stop hurts Supertrend on 7/9 cases → Learned an ingredient transfers only under the conditions where it was proven
   (daily breakout entries); entries that buy extension need room → Changed -26.5% stop → 2xATR → Net +8.1% vs +168.7% (Δ -160.6 pp, BTC 1d) → **Drop.**
 - R5 (R4 + skip-bear) stacked on a dropped base → recorded for completeness, **dropped**.
 

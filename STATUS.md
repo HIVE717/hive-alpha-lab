@@ -383,3 +383,4 @@ anything LIVE; any leverage or short selling with real money; deleting Ethan's f
    repair the 11 malformed lessons.csv rows at the next lesson review.
 5. Still open: DOTS review of BOOK-WALKFORWARD Round C; GitHub push (hive-alpha-lab).
 - 2026-12-18 13:00 PT: owner YouTube links read via browser (works) -> research/youtube_batch_20261218_intake.md: BNF-DEV TEST (batch D), VWAP scalp ARCHIVE, PineWASM optimizer REJECT (plateau-check idea adopted, L-099).
+- 2026-12-18 14:00 PT: CHANNEL DEEP REVIEW done (13 channels, 23 transcripts, 5 repo pages, no installs/backtests) -> research/channel_review_2026-12-18.md; 6 TEST cards queued in idea_queue.md (BREAKOUT-ENSEMBLE first), 8 ADOPT ops items in ops_ideas.md (O1-O8); tiers: Algovibes A; CodeTrading/Gosu/Wallga/Miles B; BacktestAI/Archive/Michael/DaviddTech C; AI Edge/Trading Notes/Humbled/Creator Magic DROP.

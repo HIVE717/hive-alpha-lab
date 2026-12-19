@@ -42,3 +42,8 @@ plainly as wins; let the independent reviewer correct us; turn every result into
 - Hermes — idea scout: strategy library, Move Hunter follow-ups, market intel → pre-registration proposals for the lead. Channel: GitHub issue in
   HIVE717/HIVE-alpha-claude-benchmark ("Hermes ↔ Claude"). Standing scope: offline research on kit pre-2025 data needs no per-run approval.
 - Firewall rules above apply to both. Response times keep being logged in research/agent_trial_log.csv.
+
+## Intelligence team (owner approved 2026-12-18)
+Roles: LEAD, SCOUT, LIBRARIAN, INDICATORS, STRATEGY_BUILDER, VALIDATOR, MACRO_RISK — charters in alpha/team/<ROLE>.md.
+Expertise lives in each role's owned files + its "What we know so far" section; any agent taking a role reads its charter and files first
+and updates the section after the job. Library: alpha/library/ (one folder per domain + index.md). Add roles only when a domain outgrows its owner.

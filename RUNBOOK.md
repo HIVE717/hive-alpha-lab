@@ -115,3 +115,23 @@ fail = lesson + archive. Every verdict is logged in research/<source>_intake.md 
   research/channel_scan_<YYYY-MM-DD>.md; TEST items go to research/idea_queue.md with WHY + PREDICTION. Do not run backtests in the scan.
 - Backfill (tier A, todo): page through the channel's /videos list, oldest-first, max 25 transcripts per run, record progress in backfill_status.
 - Store extracted rules + short notes only, never full transcripts. Never sign in to YouTube, never sign up for linked indicators/communities.
+
+## FULL channel sweep (owner request 2026-12-18: evaluate EVERY video of each saved channel)
+1. CATALOG: for each non-DROP channel, page through /videos (and /shorts skipped) to list ALL uploads -> research/video_catalog.csv
+   (channel, video_id, title, date, duration if shown, status=new). Cheap: titles only.
+2. TRIAGE every row by title+description: strategy | testing-method | tool/ops | education | noise (shorts, memes, live, news, hype). Noise is closed
+   with a one-word reason. Everything else -> status=to_read.
+3. READ in batches (sweep sessions, ~30-40 transcripts each, priority: tier A first, then backtests/audits, then strategies, then tools),
+   verdict per video via the owner idea pipeline; TEST -> idea_queue.md, ops/tools -> ops_ideas.md; status=done + one-line verdict in catalog.
+4. Sweep sessions repeat until no to_read rows remain; then channels fall back to the Saturday weekly scan (new uploads only).
+Progress = counts by status in the catalog; each session sends one short Telegram line.
+- Sweep notes (owner 2026-12-18): the Videos tab lists all long-form uploads (use it). Skip Shorts, Courses (paid), Posts; Playlists only regroup the
+  same videos; Live = past streams, catalog titles but read only if clearly a strategy/backtest walkthrough.
+- Channels can be added to channel_library.csv at ANY time during the sweep; the next session catalogs and triages them, and reading follows tier priority.
+- Sweep priority (owner 2026-12-18): tier A* = OWNER TOP PRIORITY channels, catalogued and read FIRST, then A, B, C.
+- Non-strategy videos also get a disposition (owner 2026-12-18):
+  LEARN = durable trading knowledge (risk, sizing, psychology, process, how markets work) -> key takeaways in research/knowledge_notes.md
+          (tagged by topic; the lead promotes the best into ANALYST-BRIEFING / lessons after review).
+  INTEL = macro trends / market views / regime commentary -> dated entry in research/market_intel.md (opinion, perishable; never a trade signal;
+          a recurring INTEL theme can become a TEST of a data-based macro filter).
+  NOISE = no reusable value.

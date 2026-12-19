@@ -2,7 +2,7 @@
  "BTC": {
   "eq": 1000.0,
   "start": "2026-12-16",
-  "last_ts": 1797465600,
+  "last_ts": 1797552000,
   "pos": null,
   "pend_in": null,
   "pend_out": false
@@ -10,7 +10,7 @@
  "ETH": {
   "eq": 1000.0,
   "start": "2026-12-16",
-  "last_ts": 1797465600,
+  "last_ts": 1797552000,
   "pos": null,
   "pend_in": null,
   "pend_out": false
@@ -18,7 +18,7 @@
  "SOL": {
   "eq": 1000.0,
   "start": "2026-12-16",
-  "last_ts": 1797465600,
+  "last_ts": 1797552000,
   "pos": null,
   "pend_in": null,
   "pend_out": false
